@@ -17,7 +17,7 @@
       "environment": "preview",
       "env": {
         "EXPO_PUBLIC_AI_ENABLED": "true",
-        "EXPO_PUBLIC_AI_API_URL": "https://scango-ai-server.onrender.com/",
+        "EXPO_PUBLIC_AI_API_URL": "https://scango-ai-server-us.onrender.com/",
         "EXPO_PUBLIC_AI_UPLOAD_NOTICE": "This photo is sent to our server and to Google Gemini to read it. It is not stored on our server. On the free tier Google may use it to improve its products, so do not use real patient prescriptions."
       },
       "channel": "preview"
