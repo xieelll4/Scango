@@ -36,7 +36,6 @@ import { buildInstructionsHtml } from '../utils/instructions';
 import { persistPhotos } from '../services/photoStore';
 import StoredImage from '../components/StoredImage';
 import CopyablePhoto from '../components/CopyablePhoto';
-import HandwritingHelper from '../components/HandwritingHelper';
 import PinPrompt from '../components/PinPrompt';
 import { useLanguage, useT } from '../i18n';
 import { getDrugs } from '../data/drugRegistry';
@@ -140,15 +139,12 @@ export default function ResultScreen({ navigation, route }) {
   const [ocrProgress, setOcrProgress] = useState(null);
   // Set from the error card when the pharmacist asks for the demo sample.
   const [forceDemo, setForceDemo] = useState(false);
-  // Text copied from this photo with the phone's own reader (Live Text or
-  // Google Lens), which handles handwriting. It replaces the app's reading.
-  const [copiedText, setCopiedText] = useState('');
-  const sourceText = copiedText || pastedText || ocrRead?.text || record?.sourceText || '';
-  const fromText = Boolean(copiedText || pastedText) || record?.extractionSource === 'pasted_text';
+  const sourceText = pastedText || ocrRead?.text || record?.sourceText || '';
+  const fromText = Boolean(pastedText) || record?.extractionSource === 'pasted_text';
   const fromCamera = Boolean(ocrRead) || record?.extractionSource === 'device_ocr';
   const ocrQuality = ocrRead?.confidence ?? record?.ocrConfidence ?? null;
   // A new photo with AI reading off is read on this phone.
-  const readingOnDevice = !record && !textId && !aiReviewService.isEnabled() && !forceDemo && !copiedText;
+  const readingOnDevice = !record && !textId && !aiReviewService.isEnabled() && !forceDemo;
   const [editLog, setEditLog] = useState([]);
   const [patientContext, setPatientContext] = useState({ records: [], allergies: [] });
   const [exporting, setExporting] = useState(false);
@@ -187,13 +183,6 @@ export default function ResultScreen({ navigation, route }) {
         if (record.status === 'Reviewed' && !record.isSample) setVerified(true);
         setFields(fieldsFromRecord(record));
         setMedications(Array.isArray(record.medications) ? record.medications : []);
-      } else if (copiedText) {
-        const result = parsePrescriptionText(copiedText, { source: 'pasted_text' });
-        setDemoMode(false);
-        setAiGenerated(false);
-        setAnalysisWarnings([]);
-        setAnalysisMetadata(null);
-        setFields(result.fields);
       } else if (textId) {
         // Pasted text is read on the device; it is never sent to the AI server.
         if (!pastedText) throw new Error('The pasted text is no longer available. Go back and paste it again.');
@@ -262,7 +251,7 @@ export default function ResultScreen({ navigation, route }) {
     } finally {
       setLoading(false);
     }
-  }, [imageUri, pages, record, textId, pastedText, forceDemo, copiedText]);
+  }, [imageUri, pages, record, textId, pastedText, forceDemo]);
 
   useFocusEffect(
     useCallback(() => {
@@ -648,16 +637,6 @@ export default function ResultScreen({ navigation, route }) {
     setEditKey(firstAttentionField?.key || FIELDS[0].key);
   };
 
-  // A new photo not read by AI can be re-read with the phone's own reader,
-  // which handles handwriting. Suggested strongly when the reading was weak.
-  const showHandwritingHelp =
-    !record && Boolean(imageUri) && !aiGenerated && !copiedText && !loading && !consentRequired;
-  const readingWasWeak =
-    Boolean(error) ||
-    demoMode ||
-    (ocrQuality != null && ocrQuality < 75) ||
-    (Boolean(fields) && fieldsToVerifyCount >= 3);
-
   // The text the fields were filled from: pasted, or found in the photo.
   const sourceCard = (
     <View style={styles.section}>
@@ -790,22 +769,6 @@ export default function ResultScreen({ navigation, route }) {
         ) : null}
 
         {sourceText && imageUri && !loading ? sourceCard : null}
-
-        {showHandwritingHelp ? (
-          <HandwritingHelper
-            photoUri={shownImage}
-            prominent={readingWasWeak}
-            onOpenPhoto={() => setPreviewVisible(true)}
-            onText={(text) => {
-              // Show the loading state until load() re-reads from this text;
-              // after a failed reading there are no fields to show yet.
-              setLoading(true);
-              setError(null);
-              setOcrRead(null);
-              setCopiedText(text);
-            }}
-          />
-        ) : null}
 
         {demoMode && !loading && fields ? (
           <Pressable
@@ -1401,21 +1364,6 @@ export default function ResultScreen({ navigation, route }) {
               accessible
               accessibilityLabel="Expanded original prescription image"
             />
-            {Platform.OS === 'ios' ? (
-              <View style={styles.liveTextBar}>
-                <Text style={styles.liveTextHint}>
-                  To copy the words, touch and hold them (or tap the Live Text button), then Select All and Copy.
-                </Text>
-                <Pressable
-                  style={({ pressed }) => [styles.liveTextDone, pressed && styles.toolPressed]}
-                  onPress={() => setPreviewVisible(false)}
-                  accessibilityRole="button"
-                  accessibilityLabel="Done, go back to paste the text"
-                >
-                  <Text style={styles.liveTextDoneText}>Done</Text>
-                </Pressable>
-              </View>
-            ) : null}
           </SafeAreaView>
         </View>
       </Modal>
@@ -1929,24 +1877,4 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       width: '100%',
       marginBottom: spacing.md,
     },
-    liveTextBar: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.sm,
-      padding: spacing.sm,
-      paddingLeft: spacing.md,
-      marginBottom: spacing.sm,
-      borderRadius: radius.card,
-      backgroundColor: 'rgba(255,255,255,0.12)',
-    },
-    liveTextHint: { flex: 1, fontSize: typography.size.small, lineHeight: typography.lineHeight.small, color: '#FFFFFF' },
-    liveTextDone: {
-      minHeight: 44,
-      paddingHorizontal: spacing.md,
-      borderRadius: radius.full,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.tiles.green.bg,
-    },
-    liveTextDoneText: { fontSize: typography.size.small, fontWeight: typography.weight.bold, color: colors.tiles.green.fg },
   });

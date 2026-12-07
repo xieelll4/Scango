@@ -503,7 +503,7 @@ export default function UploadScreen({ navigation, route }) {
               onPress={() => navigation.navigate('PasteText')}
               accessibilityRole="button"
               accessibilityLabel="Paste prescription text instead"
-              accessibilityHint="Read a prescription from text copied with Live Text"
+              accessibilityHint="Read a prescription from typed or copied text"
             >
               <ClipboardPaste size={15} color="#FFFFFF" strokeWidth={2.2} />
               <Text style={styles.pastePillText}>Paste text instead</Text>

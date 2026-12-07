@@ -2,10 +2,10 @@
 # Render reads this file when you choose New > Blueprint and pick this repository.
 services:
   - type: web
-    name: scango-ai-server
+    name: scango-ai-server-us
     runtime: docker
     plan: free            # sleeps after 15 min without use; the app wakes it up
-    region: singapore     # closest Render region to the Philippines
+    region: oregon        # Gemini refuses free-tier requests from Render Singapore ("location not supported")
     # The AI server lives in server/; only changes there trigger a redeploy.
     dockerContext: ./server
     dockerfilePath: ./server/Dockerfile

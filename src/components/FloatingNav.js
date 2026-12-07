@@ -70,24 +70,25 @@ export default function FloatingNav({ state, navigation }) {
           };
 
           if (name === 'Scan') {
+            // Only the green circle is tappable. The space either side of it
+            // is a dead zone, so a tap meant for Scan doesn't open Flow or
+            // History, and the other way round.
             return (
-              <Pressable
-                key={name}
-                {...commonProps}
-                style={[styles.scanTab, focusedTab === name && styles.focused]}
-              >
-                {({ pressed, hovered }) => (
-                  <View
-                    style={[
-                      styles.scanButton,
-                      hovered && styles.scanButtonHovered,
-                      pressed && styles.scanButtonPressed,
-                    ]}
-                  >
-                    <Icon size={26} color={theme.colors.tiles.green.fg} strokeWidth={2.4} />
-                  </View>
-                )}
-              </Pressable>
+              <View key={name} style={styles.scanSlot} pointerEvents="box-none">
+                <Pressable {...commonProps} style={[styles.scanTab, focusedTab === name && styles.focused]}>
+                  {({ pressed, hovered }) => (
+                    <View
+                      style={[
+                        styles.scanButton,
+                        hovered && styles.scanButtonHovered,
+                        pressed && styles.scanButtonPressed,
+                      ]}
+                    >
+                      <Icon size={26} color={theme.colors.tiles.green.fg} strokeWidth={2.4} />
+                    </View>
+                  )}
+                </Pressable>
+              </View>
             );
           }
 
@@ -176,10 +177,18 @@ const createStyles = ({ colors, radius, layout, motion }) =>
     tabPressed: { transform: [{ scale: 0.88 }] },
     dot: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: 'transparent' },
     dotActive: { backgroundColor: colors.tiles.green.bg },
-    // The round green Scan button sits in the middle of the pill. Its slot is
-    // wider so the gaps either side match the gaps between the other icons.
+    // The round green Scan button sits in the middle of the pill, in a wider
+    // slot: on a phone that leaves about 20 dp of untappable space on each
+    // side, so Flow and History are not hit by mistake.
+    scanSlot: {
+      flex: 1.7,
+      height: '100%',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     scanTab: {
-      flex: 1.45,
+      width: SCAN_SIZE,
+      height: SCAN_SIZE,
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: SCAN_SIZE / 2,

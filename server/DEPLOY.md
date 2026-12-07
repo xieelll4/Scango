@@ -2,8 +2,9 @@
 
 On your computer, `npm run dev:ai` runs this server next to Expo. An installed APK
 can't reach your computer, so for AI reading in the APK the server must be online
-over HTTPS. This guide uses **Render** (free plan, HTTPS included, closest region
-Singapore). The Gemini key stays on Render and never goes into the app.
+over HTTPS. This guide uses **Render** (free plan, HTTPS included, region Oregon: Google
+refuses free-tier Gemini requests from Render's Singapore region). The Gemini key
+stays on Render and never goes into the app.
 
 ## 1. The code on GitHub
 
@@ -18,7 +19,7 @@ The whole project is on GitHub (`xieelll4/Scango`). `.gitignore` keeps `server/.
 3. When it asks for **GEMINI_API_KEY**, paste your key. It is stored only on Render.
 4. Click **Apply** and wait for the deploy to show **Live** (a few minutes).
 5. Open the service and copy:
-   - its address, e.g. `https://scango-ai-server.onrender.com`
+   - its address, e.g. `https://scango-ai-server-us.onrender.com`
    - **Environment → AI_SERVER_TOKEN** (Render generated it)
 
 Check it in a browser: `https://YOUR-ADDRESS/health` should show `"provider":"gemini"`.
