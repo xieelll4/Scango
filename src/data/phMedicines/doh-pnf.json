@@ -1,0 +1,3890 @@
+{
+ "source": "Department of Health (Philippines) - Philippine National Formulary, Essential Medicines List, Vol. I, 8th Ed. (as of 02 Nov 2022)",
+ "sourceUrl": "https://www.philhealth.gov.ph/partners/providers/pdf/PNF-EML_11022022.pdf",
+ "importedAt": "2026-12-07",
+ "note": "Names for recognising medicines only. Not dosing advice. Check the current edition at pnf.doh.gov.ph.",
+ "count": 668,
+ "medicines": [
+  {
+   "name": "Abacavir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Acetated Ringer’s Solution",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Acetazolamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Acetylcysteine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Aciclovir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Activated Charcoal",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Adenosine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Adrenaline",
+   "aliases": [
+    "see Epinephrine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Albendazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Albumin, Human",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Alcohol, Ethyl",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Alendronate",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Alendronate + Cholecalciferol",
+   "aliases": [
+    "vitamin D3"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Alfuzosin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "All-in-one Admixtures",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Allopurinol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Alprazolam",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Aluminum Hydroxide + Magnesium Hydroxide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amikacin",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Amino Acid + carbohydrate + multivitamins + electrolytes",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amino Acid + glucose + electrolytes + vitamin B1",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amino Acid Solutions for",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Immunonutrition / Immunoenhancement",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amino Acid Solutions for Infants",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amino Acid Solutions for Renal",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Condition",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amino Acid Solutions for Hepatic",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Failure",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Amino Acids, Crystalline",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Aminophylline",
+   "aliases": [
+    "theophylline ethylenediamine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Amiodarone",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Amlodipine",
+   "aliases": [],
+   "salts": [
+    "besilate/camsylate"
+   ]
+  },
+  {
+   "name": "Amoxicillin",
+   "aliases": [],
+   "salts": [
+    "trihydrate"
+   ]
+  },
+  {
+   "name": "Amoxicillin + Potassium",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clavulanate",
+   "aliases": [
+    "see Co-Amoxiclav"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Amphotericin B",
+   "aliases": [
+    "Lipid Complex"
+   ],
+   "salts": [
+    "cholesteryl complex, colloidal dispersion"
+   ]
+  },
+  {
+   "name": "Reserve Antimicrobial",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ampicillin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Ampicillin + Sulbactam",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Anastrazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Anti-D Immunoglobulin",
+   "aliases": [
+    "human anti-D immunoglobulin"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Antilymphocyte Immunoglobulin",
+   "aliases": [
+    "ALG",
+    "equine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Antithymocyte Immunoglobulin",
+   "aliases": [
+    "ATG",
+    "rabbit"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Anti-rabies serum",
+   "aliases": [
+    "equine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Anti-tetanus serum",
+   "aliases": [
+    "equine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Aripiprazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Artemether + Lumefantrin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Artesunate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ascorbic Acid",
+   "aliases": [
+    "vitamin C"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Asparaginase",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Aspirin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Atenolol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Atorvastatin calcium",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Atracurium",
+   "aliases": [],
+   "salts": [
+    "besilate"
+   ]
+  },
+  {
+   "name": "Atropine",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Azathioprine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Azithromycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Aztreonam",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bacitracin + Neomycin + Polymixin B",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Baclofen",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Balanced Multiple Maintenance Solution",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Balanced Multiple Replacement Solution",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Balanced Multiple Replacement Solution w/ pH 7.4",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Barium Sulfate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Basiliximab",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "BCG Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bedaquiline fumarate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Benzoyl Peroxide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Benzyl Benzoate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Beractant",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Betahistine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride/ dihydrochloride"
+   ]
+  },
+  {
+   "name": "Betamethasone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Betaxolol",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Bicalutamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Biperiden",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Biphasic Isophane Human",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Insulin 70/30",
+   "aliases": [
+    "recombinant DNA"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Bisacodyl",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bisoprolol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bleomycin",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Brimonidine",
+   "aliases": [],
+   "salts": [
+    "tartrate"
+   ]
+  },
+  {
+   "name": "Brinzolamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bromazepam",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Bromocriptine",
+   "aliases": [],
+   "salts": [
+    "mesilate"
+   ]
+  },
+  {
+   "name": "Budesonide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Budesonide + Formoterol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bumetanide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Bupivacaine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Butamirate",
+   "aliases": [],
+   "salts": [
+    "citrate"
+   ]
+  },
+  {
+   "name": "Butorphanol",
+   "aliases": [
+    "A1"
+   ],
+   "salts": [
+    "tartrate"
+   ]
+  },
+  {
+   "name": "Calamine, Plain",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcipotriol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcipotriol + Betamethasone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcitriol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcium",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcium Carbonate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcium Carbonate + Cholecalciferol",
+   "aliases": [
+    "vitamin D3"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Calcium Folinate",
+   "aliases": [
+    "leucovorin calcium"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Calcium Gluconate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Calcium Sennosides",
+   "aliases": [
+    "equivalent to Standardized Senna concentrate"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Capecitabine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Capreomycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Captopril",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Carbachol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Carbamazepine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Carbetocin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Carboplatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Carboprost",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Carboxymethylcellulose",
+   "aliases": [],
+   "salts": [
+    "sodium"
+   ]
+  },
+  {
+   "name": "Carvedilol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Castor Oil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cefalexin",
+   "aliases": [],
+   "salts": [
+    "monohydrate"
+   ]
+  },
+  {
+   "name": "Cefazolin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Cefepime",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Cefixime",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cefotaxime",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Cefoxitin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ceftaxidime",
+   "aliases": [
+    "Ceftazidime"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Ceftriaxone",
+   "aliases": [],
+   "salts": [
+    "disodium/sodium salt"
+   ]
+  },
+  {
+   "name": "Cefuroxime",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Celecoxib",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cetirizine",
+   "aliases": [],
+   "salts": [
+    "dihydrochloride"
+   ]
+  },
+  {
+   "name": "Chlorambucil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Chloramphenicol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Chlorhexidine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Chloroquine",
+   "aliases": [],
+   "salts": [
+    "phosphate or diphosphate"
+   ]
+  },
+  {
+   "name": "Chlorphenamine",
+   "aliases": [
+    "Chlopheniramine"
+   ],
+   "salts": [
+    "maleate"
+   ]
+  },
+  {
+   "name": "Chlorpheniramine",
+   "aliases": [
+    "see Chlorphenamine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Chlorpromazine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Ciclosporin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cilostazol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cinnarizine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ciprofloxacin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cisplatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clarithromycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clindamycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clobetasol",
+   "aliases": [],
+   "salts": [
+    "propionate"
+   ]
+  },
+  {
+   "name": "Clofazimine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clomifene",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clonazepam",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Clonidine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clopidogrel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Clotrimazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cloxacillin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Clozapine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Co-Amoxiclav",
+   "aliases": [
+    "amoxicillin + potassium clavulanate"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Cobra Antivenin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Codeine",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Colchicine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Colistin Combined Glucose-Amino Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Solutions",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Conjugated Estrogen",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cotrimoxazole",
+   "aliases": [
+    "sulfamethoxazole + trimethoprim"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Crotamiton",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cyclophosphamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cycloserine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Cyproterone",
+   "aliases": [],
+   "salts": [
+    "acetate"
+   ]
+  },
+  {
+   "name": "Cytarabine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dacarbazine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Daclatasvir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dactinomycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Danazol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dantrolene",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Dapsone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Deferiprone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Deferasirox",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Deferoxamine",
+   "aliases": [],
+   "salts": [
+    "mesilate"
+   ]
+  },
+  {
+   "name": "Delamanid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Desflurane",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Desmopressin",
+   "aliases": [],
+   "salts": [
+    "acetate"
+   ]
+  },
+  {
+   "name": "Dexamethasone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dextran, High Molecular Weight",
+   "aliases": [
+    "Dextran 70"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Dextromethorphan",
+   "aliases": [],
+   "salts": [
+    "hydrobromide"
+   ]
+  },
+  {
+   "name": "5% Dextrose in 0.3% Sodium Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "5% Dextrose in 0.45% Sodium Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "5% Dextrose in 0.9% Sodium Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "5% Dextrose in Lactated Ringers",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "5% Dextrose in Water",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "10% Dextrose in Water",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Diazepam",
+   "aliases": [
+    "1, A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Diclofenac",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dicycloverine",
+   "aliases": [
+    "Dicyclomine"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Diethylcarbamazine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Digoxin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Diloxanide",
+   "aliases": [],
+   "salts": [
+    "furoate"
+   ]
+  },
+  {
+   "name": "Diltiazem",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Dimeglumine Gadopentetate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dimercaprol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dimercaptopropane-sulphonate",
+   "aliases": [
+    "DMPS"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Diphenhydramine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Diphtheria Antitoxin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Diphtheria, Tetanus, Pertussis, Hepatitis B Recombinant and Haemophilus Influenza Type B",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Combined Vaccine",
+   "aliases": [
+    "Hib"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Diphtheria-Tetanus Toxoids",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Diphtheria-Tetanus Toxoids and Acellular Pertussis Vaccines",
+   "aliases": [
+    "DTaP"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Diphtheria-Tetanus Toxoids and Pertussis Vaccine",
+   "aliases": [
+    "DTP"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Dipyridamole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Divalproex Sodium",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Valproate + Valproic",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dobutamine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Docetaxel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dolutegravir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Domperidone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Donepezil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dopamine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Dorzolamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Doxorubicin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Doxycycline",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "DTaP + Hib",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "DTP + Hepatitis B Vaccine",
+   "aliases": [
+    "recombinant"
+   ],
+   "salts": []
+  },
+  {
+   "name": "DTP + Hib",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "DTP + Inactivated Polio Vaccine",
+   "aliases": [
+    "IPV"
+   ],
+   "salts": []
+  },
+  {
+   "name": "DTP + IPV + Hib",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Dydrogesterone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Efavirenz",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Emtricitabine + Tenofovir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Disoproxil Fumarate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enalapril",
+   "aliases": [],
+   "salts": [
+    "maleate"
+   ]
+  },
+  {
+   "name": "Enalapril + Hydrochlorothiazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enoxaparin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Entecavir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enteral Nutrition - Adult Polymeric",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enteral Nutrition - Disease",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Specific",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enteral Nutrition - Fiber",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Containing",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enteral Nutrition - Modular",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enteral Nutrition - Pediatric",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Polymeric",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Enteral Nutrition - Semi- Elemental",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ephedrine",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Eperisone hydrochloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Epinephrine",
+   "aliases": [
+    "adrenaline"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Epirubicin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Epoetin Alfa",
+   "aliases": [
+    "recombinant human erythropoietin"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Epoetin Beta",
+   "aliases": [
+    "recombinant erythropoietin"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Ergotamine",
+   "aliases": [
+    "1, 2, A2"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Ertapenem",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Erythromycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Escitalopram",
+   "aliases": [],
+   "salts": [
+    "oxalate"
+   ]
+  },
+  {
+   "name": "Esmolol",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Ethambutol",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Ethinylestradiol + Desogestrel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ethinylestradiol + Levonorgestrel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ethinylestradiol + Norethisterone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ethinylestradiol + Norgestrel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Etonogestrel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Etoposide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Everolimus",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Factor IX Complex Concentrate",
+   "aliases": [
+    "coagulation factors II, VII, IX, X"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Factor VIII Concentrate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Famotidine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Felodipine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fenofibrate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fentanyl",
+   "aliases": [
+    "A1"
+   ],
+   "salts": [
+    "citrate"
+   ]
+  },
+  {
+   "name": "Ferrous Salt",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ferrous Salt + Folic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Filgrastim",
+   "aliases": [
+    "G-CSF"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Finasteride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fluconazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Flucytosine",
+   "aliases": [
+    "5-fluorocytosine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Flumazenil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Flunarizine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Fluocinonide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fluorescein",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Fluorouracil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fluoxetine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Flupentixol",
+   "aliases": [],
+   "salts": [
+    "decanoate"
+   ]
+  },
+  {
+   "name": "Fluphenazine",
+   "aliases": [],
+   "salts": [
+    "decanoate"
+   ]
+  },
+  {
+   "name": "Flutamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fluticasone",
+   "aliases": [],
+   "salts": [
+    "propionate"
+   ]
+  },
+  {
+   "name": "Fluticasone + Formoterol",
+   "aliases": [],
+   "salts": [
+    "propionate",
+    "fumarate dihydrate"
+   ]
+  },
+  {
+   "name": "Fluticasone + Salmeterol",
+   "aliases": [],
+   "salts": [
+    "propionate",
+    "xinafoate"
+   ]
+  },
+  {
+   "name": "Folic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fomepizole",
+   "aliases": [
+    "4 – methylprazole"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Fondaparinux",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Formoterol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fosfomycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Furosemide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Fusidate Sodium / Fusidic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Gabapentin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Gadobutrol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Gadoteric acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ganciclovir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Gas Forming Agent",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Gemcitabine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Gentamicin",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Gliclazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Glucagon",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Glucose",
+   "aliases": [
+    "dextrose"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Glycerin",
+   "aliases": [
+    "see Glycerol"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Glycerol",
+   "aliases": [
+    "glycerin"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Glyceryl trinitrate",
+   "aliases": [
+    "nitroglycerin"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Goserelin",
+   "aliases": [],
+   "salts": [
+    "acetate"
+   ]
+  },
+  {
+   "name": "Haloperidol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Halothane",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hemodialysis Solution",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hemophilus Influenzae type B",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Conjugated Vaccine",
+   "aliases": [
+    "Hib"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Heparin",
+   "aliases": [
+    "unfractionated"
+   ],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Hepatitis A Inactivated Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hepatitis B Immunoglobulin",
+   "aliases": [
+    "human"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Hepatitis B Vaccine",
+   "aliases": [
+    "recombinant DNA"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Human Papillomavirus quadrivalent recombinant vaccine",
+   "aliases": [
+    "types 6, 11, 16, 18"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Human Papillomavirus vaccine types 16 and 18",
+   "aliases": [
+    "Recombinant, AS04 Adjuvanted"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Human Recombinant Tissue Type Plasminogen Activator",
+   "aliases": [
+    "Alteplase"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Hydralazine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Hydrochlorothiazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hydrocortisone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hydrogen Peroxide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hydroxychloroquine",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Hydroxyethyl Starch",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hydroxyurea",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Hydroxyzine",
+   "aliases": [],
+   "salts": [
+    "dihydrochloride"
+   ]
+  },
+  {
+   "name": "Hyoscine",
+   "aliases": [],
+   "salts": [
+    "N-butyl bromide"
+   ]
+  },
+  {
+   "name": "Hypertonic lactate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "3% Hypertonic Saline Solution",
+   "aliases": [
+    "for diagnosis of pulmonary tuberculosis"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Hypromellose",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ibuprofen",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Idarubicin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Ifosfamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Imatinib",
+   "aliases": [],
+   "salts": [
+    "mesilate"
+   ]
+  },
+  {
+   "name": "Imiglucerase",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Imiquimod",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Immunoglobulin Normal, Human",
+   "aliases": [
+    "IGIM"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Inactivated Polio Vaccine , Salk",
+   "aliases": [
+    "Types 1, 2, and 3"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Inactivated Poliomyelitis Vaccine",
+   "aliases": [
+    "Types 1, 2 and 3"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Indacaterol + glycopyrronium",
+   "aliases": [],
+   "salts": [
+    "maleate",
+    "bromide"
+   ]
+  },
+  {
+   "name": "Indapamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Influenza Polyvalent Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Insulin Glargine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Interferon Alfa 2B",
+   "aliases": [
+    "human"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Intraocular Irrigating Solution",
+   "aliases": [
+    "balanced salt solution"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Iodine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Iodixanol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Iodized Oil Fluid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Iohexol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Iopamidol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Iopromide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Iothalamate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ioversol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ipratropium",
+   "aliases": [],
+   "salts": [
+    "bromide"
+   ]
+  },
+  {
+   "name": "Ipratropium + Fenoterol",
+   "aliases": [],
+   "salts": [
+    "bromide",
+    "hydrobromide"
+   ]
+  },
+  {
+   "name": "Ipratropium + Salbutamol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Irbesartan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Irbesartan + Hydrochlorothiazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Irinotecan",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Iron sucrose",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoflurane",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoniazid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoniazid + Rifampicin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoniazid + Rifampicin + Ethambutol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoniazid + Rifampicin + Pyrazinamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoniazid + Rifampicin + Pyrazinamide + Ethambutol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isophane Insulin Human",
+   "aliases": [
+    "recombinant DNA"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Isosorbide Dinitrate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isosorbide-5-Mononitrate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isotonic electrolyte solution for IV infusion",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Isoxsuprine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Itraconazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ivermectin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Kanamycin",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Ketamine",
+   "aliases": [
+    "1, A1"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Ketoconazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ketoprofen",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ketorolac",
+   "aliases": [],
+   "salts": [
+    "tromethamol"
+   ]
+  },
+  {
+   "name": "Lactated Ringer's Solution",
+   "aliases": [
+    "Ringer's Lactate"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Lactulose",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lagundi",
+   "aliases": [
+    "Vitex negundo"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Lamivudine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lamivudine + Efavirenz + Tenofovir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lamivudine +Tenofovir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lamivudine + Zidovudine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lamivudine + Zidovudine + Nevirapine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lamotrigine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lansoprazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Latanoprost",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Latanoporst + Timolol maleate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Letrozole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Leucovorin Calcium",
+   "aliases": [
+    "see Calcium Folinate"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Leuproreline",
+   "aliases": [],
+   "salts": [
+    "acetate"
+   ]
+  },
+  {
+   "name": "Levetiracetam",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Levobupivacaine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Levodopa + Carbidopa",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Levofloxacin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Levothyroxine",
+   "aliases": [],
+   "salts": [
+    "sodium/anhydrous sodium"
+   ]
+  },
+  {
+   "name": "Lidocaine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Linezolid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lipids",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lithium Carbonate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Bivalent Oral",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Polio Vaccine",
+   "aliases": [
+    "Type 1 and 3"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Measles Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Measles, Mumps and Rubella Vaccine",
+   "aliases": [
+    "MMR"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Measles and Rubella Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Mumps Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Rubella Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Live Attenuated Varicella Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Loperamide",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Lopinavir + Ritonavir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Loratadine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Losartan",
+   "aliases": [],
+   "salts": [
+    "potassium salt"
+   ]
+  },
+  {
+   "name": "Losartan + Hydrochlorothiazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Lynestrenol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Magnesium Sulfate",
+   "aliases": [],
+   "salts": [
+    "heptahydrate"
+   ]
+  },
+  {
+   "name": "Mannitol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mebendazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mebeverine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Mecobalamin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Medroxyprogesterone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mefenamic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mefloquine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Megestrol",
+   "aliases": [],
+   "salts": [
+    "acetate"
+   ]
+  },
+  {
+   "name": "Melphalan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Memantine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Meningococcal polysaccharide vaccine",
+   "aliases": [
+    "Neisseria meningitidis"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Mercaptopurine",
+   "aliases": [
+    "1, 2, B"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Meropenem",
+   "aliases": [],
+   "salts": [
+    "trihydrate"
+   ]
+  },
+  {
+   "name": "Mesalazine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mesna",
+   "aliases": [
+    "sodium-2- mercaptoethanesulphonate"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Metformin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Methimazole",
+   "aliases": [
+    "thiamazole"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Methotrexate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Methyldopa",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Methylene Blue",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Methylergometrine",
+   "aliases": [
+    "methylergonovine",
+    "A2"
+   ],
+   "salts": [
+    "hydrogen maleate or maleate"
+   ]
+  },
+  {
+   "name": "Methylergonovine",
+   "aliases": [
+    "see Methylergometrine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Methylphenidate",
+   "aliases": [
+    "1, 2, A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Methylprednisolone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Metoclopramide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Metoprolol",
+   "aliases": [],
+   "salts": [
+    "tartrate"
+   ]
+  },
+  {
+   "name": "Metronidazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Micafungin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Miconazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Micronutrient Powder",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Midazolam",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Mitoxantrone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Modified Fluid Gelatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Monobasic/Dibasic Sodium",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Phosphate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Montelukast",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Morphine",
+   "aliases": [
+    "A1"
+   ],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Moxifloxacin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Multivitamins",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mupirocin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mycophenolate Mofetil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Mycophenolic Acid",
+   "aliases": [],
+   "salts": [
+    "Mycophenolate Sodium"
+   ]
+  },
+  {
+   "name": "N-acetyl Penicillamine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nalbuphine",
+   "aliases": [
+    "A1"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Nalidixic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Naloxone",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Naltrexone",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Naproxen",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Neomycin + Polymixin B + Fluocinolone Acetonide",
+   "aliases": [],
+   "salts": [
+    "sulfate",
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Neostigmine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nepafenac",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nevirapine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nicardipine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Nicotine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nicotine transdermal therapeutic system",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nifedipine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nimodipine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nitrofurantoin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Nitroglycerin",
+   "aliases": [
+    "see Glyceryl Trinitrate"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Nitrous Oxide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Norepinephrine",
+   "aliases": [],
+   "salts": [
+    "bitartrate"
+   ]
+  },
+  {
+   "name": "Norethisterone",
+   "aliases": [],
+   "salts": [
+    "acetate and as base"
+   ]
+  },
+  {
+   "name": "Nystatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Octreotide",
+   "aliases": [],
+   "salts": [
+    "acetate"
+   ]
+  },
+  {
+   "name": "Ofloxacin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Olanzapine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Olodaterol",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Omeprazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ondansetron",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Oral Rehydration Salts",
+   "aliases": [
+    "ORS 75- replacement"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Oseltamivir",
+   "aliases": [],
+   "salts": [
+    "phosphate"
+   ]
+  },
+  {
+   "name": "Oxacillin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Oxaliplatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Oxcarbazepine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Oxycodone",
+   "aliases": [
+    "A1"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Oxycodone + Naloxone",
+   "aliases": [],
+   "salts": [
+    "hydrochloride",
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Oxygen",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Oxymetazoline",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Oxytocin",
+   "aliases": [
+    "synthetic"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Paclitaxel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Paliperidone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Pancuronium",
+   "aliases": [],
+   "salts": [
+    "bromide"
+   ]
+  },
+  {
+   "name": "Pantoprazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Para-amino salicylic acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Paracetamol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Peginterferon Alfa 2A",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Penicillin G Benzathine",
+   "aliases": [
+    "benzathine benzylpenicillin"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Penicillin G Crystalline",
+   "aliases": [
+    "benyzylpenicillin"
+   ],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Peritoneal Dialysis Solution",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Permethrin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Pethidine",
+   "aliases": [
+    "meperidine",
+    "A1"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Petrolatum/ petroleum",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Phenobarbital",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Phenoxymethyl Penicillin",
+   "aliases": [
+    "penicillin V"
+   ],
+   "salts": [
+    "potassium salt"
+   ]
+  },
+  {
+   "name": "Phenylephrine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Phenytoin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Phospholipid fraction from bovine lung",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Physostigmine",
+   "aliases": [],
+   "salts": [
+    "salicylate"
+   ]
+  },
+  {
+   "name": "Phytomenadione",
+   "aliases": [
+    "phytonadione, vitamin K1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Pilocarpine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Piperacillin + Tazobactam",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Pneumococcal Conjugate Vaccine",
+   "aliases": [
+    "PCV"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Pneumococcal Polyvalent Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Polymyxin B",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Poractant alfa",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Potassium",
+   "aliases": [],
+   "salts": [
+    "citrate"
+   ]
+  },
+  {
+   "name": "Potassium Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Potassium Phosphate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Povidone Iodine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Pralidoxime Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Praziquantel",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Prednisolone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Prednisone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Primaquine",
+   "aliases": [],
+   "salts": [
+    "diphosphate"
+   ]
+  },
+  {
+   "name": "Propofol",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Propranolol",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Propylthiouracil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Protamine Sulfate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Prothionamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Proxymetacaine",
+   "aliases": [
+    "proparacaine"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Pyrazinamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Pyridostigmine",
+   "aliases": [],
+   "salts": [
+    "bromide"
+   ]
+  },
+  {
+   "name": "Pyridoxine",
+   "aliases": [
+    "vitamin B6"
+   ],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Pyrimethamine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Quetiapine",
+   "aliases": [],
+   "salts": [
+    "fumarate"
+   ]
+  },
+  {
+   "name": "Quinine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rabeprazole sodium",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rabies Immunoglobulin",
+   "aliases": [
+    "human"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Rabies vaccine, Chick Embryo",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rabies vaccine, Vero Cell",
+   "aliases": [
+    "purified"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Ranitidine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Regular, Insulin",
+   "aliases": [
+    "recombinant DNA human"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Remifentanil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Retinol",
+   "aliases": [
+    "vitamin A"
+   ],
+   "salts": [
+    "palmitate"
+   ]
+  },
+  {
+   "name": "Ribavirin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rifabutin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rifampicin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rifapentine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rifaximin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rilpivirine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Risperidone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rituximab",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Rivastigmine",
+   "aliases": [],
+   "salts": [
+    "hydrogen tartrate"
+   ]
+  },
+  {
+   "name": "Rocuronium",
+   "aliases": [],
+   "salts": [
+    "bromide"
+   ]
+  },
+  {
+   "name": "Ropivacaine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Rosuvastatin",
+   "aliases": [],
+   "salts": [
+    "calcium salt"
+   ]
+  },
+  {
+   "name": "Sacubitril/Valsartan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Salbutamol",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Salicylic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sambong",
+   "aliases": [
+    "Blumea balsamifera"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Selegiline",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Selenium Sulfide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sertraline",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Sevelamer carbonate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sevoflurane",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Silver Sulfadiazine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Simvastatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sirolimus",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Bicarbonate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Calcium Edetate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "0.9% Sodium Chloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Dichloroisocyanurate",
+   "aliases": [
+    "to be used for water purification"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Sodium Hyaluronate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Hypochlorite",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Iodide 1311",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Nitrite",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Nitroprusside",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Sulfate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Thiosulfate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sodium Valproate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sofosbuvir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sofosbuvir + ledipasvir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sofosbuvir + velpatasvir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Somatostatin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Soya bean oil + Medium chain triglycerides + Olive oil + Purified fish oil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Spectinomycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Spironolactone",
+   "aliases": [
+    "K-sparer",
+    "2, B"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Standard Senna Concentrate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sterile Water for Injection",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Streptokinase",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Streptomycin",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Succimer",
+   "aliases": [
+    "dimercapto succinic acid, DMSA"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Sucralfate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sugammadex",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sulfacetamide + Prednisolone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sulfamethoxazole + Trimethoprim",
+   "aliases": [
+    "see Cotrimoxazole"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Sulfur",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Sumatriptan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Suxamethonium",
+   "aliases": [
+    "succinylcholine"
+   ],
+   "salts": [
+    "chloride"
+   ]
+  },
+  {
+   "name": "Tacrolimus",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tafluprost",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tamoxifen",
+   "aliases": [],
+   "salts": [
+    "citrate"
+   ]
+  },
+  {
+   "name": "Tamsulosin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tegafur + Uracil",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Telmisartan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Telmisartan + Hydrochlorothiazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tenofovir alafenamide fumarate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tenofovir disoproxil fumarate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tenofovir + Lamivudine + Dolutegravir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Terazosin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Terbinafine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Terbutaline",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Testosterone",
+   "aliases": [],
+   "salts": [
+    "undecanoate"
+   ]
+  },
+  {
+   "name": "Tetanus Immunoglobulin",
+   "aliases": [
+    "human"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Tetanus Toxoid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tetracaine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tetracycline",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Theophylline",
+   "aliases": [
+    "anhydrous"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Thiamine",
+   "aliases": [
+    "Vitamin B1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Thiopental Sodium",
+   "aliases": [
+    "1, A1"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Timolol",
+   "aliases": [],
+   "salts": [
+    "maleate"
+   ]
+  },
+  {
+   "name": "Tinzaparin",
+   "aliases": [],
+   "salts": [
+    "sodium"
+   ]
+  },
+  {
+   "name": "Tiotropium",
+   "aliases": [],
+   "salts": [
+    "bromide"
+   ]
+  },
+  {
+   "name": "Tobramycin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tobramycin + Dexamethasone",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tocilizumab",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tolvaptan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Topiramate",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Trace Elements",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tramadol",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Tranexamic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Trastuzumab",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Travoprost",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Triclabendazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Trimetazidine",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Tropicamide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tropicamide + phenylephrine hydrochloride",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Tsaang Gubat",
+   "aliases": [
+    "Carmona retusa"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Tuberculin, Purified Protein",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Derivative",
+   "aliases": [
+    "PPD"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Typhoid Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Ursodeoxycholic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Valaciclovir",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Valganciclovir",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Valproic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Valsartan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Valsartan + Hydrochlorothiazide",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Vancomycin",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Varenicline",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Varicella Zoster Immunoglobulin",
+   "aliases": [
+    "VZIG"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Vasopressin",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Vecuronium",
+   "aliases": [],
+   "salts": [
+    "bromide"
+   ]
+  },
+  {
+   "name": "Verapamil",
+   "aliases": [],
+   "salts": [
+    "hydrochloride"
+   ]
+  },
+  {
+   "name": "Vinblastine",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Vincristine",
+   "aliases": [],
+   "salts": [
+    "sulfate"
+   ]
+  },
+  {
+   "name": "Vitamin A",
+   "aliases": [
+    "see Retinol"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Vitamin B1 B6 B12",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Vitamin B6",
+   "aliases": [
+    "see Pyridoxine"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Vitamin C",
+   "aliases": [
+    "see Ascorbic Acid"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Vitamin Intravenous, Fat-Soluble",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Vitamin Intravenous, Water- Soluble",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Vitamin K1",
+   "aliases": [
+    "see Phytomenadione"
+   ],
+   "salts": []
+  },
+  {
+   "name": "Voriconazole",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Antimicrobial",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Warfarin",
+   "aliases": [],
+   "salts": [
+    "sodium salt"
+   ]
+  },
+  {
+   "name": "Yellow Fever Vaccine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Zidovudine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Zidovudine + Lamivudine",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Zinc",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Zoledronic Acid",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Zolmitriptan",
+   "aliases": [],
+   "salts": []
+  },
+  {
+   "name": "Zolpidem",
+   "aliases": [
+    "A1"
+   ],
+   "salts": []
+  }
+ ]
+}

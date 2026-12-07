@@ -1,0 +1,35 @@
+# Files NOT uploaded to Expo's build servers by `eas build`.
+# (When this file exists, EAS uses it instead of .gitignore, so it repeats those rules.)
+
+# Secrets: never upload
+.env
+**/.env
+.env*.local
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+
+# The AI server (deployed separately; holds the Gemini key in server/.env)
+server/
+
+# Not needed to build the app
+node_modules/
+.expo/
+dist/
+web-build/
+__tests__/
+*.log
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+expo-env.d.ts
+*.tsbuildinfo
+.kotlin/
+*.orig.*
+/ios
+/android

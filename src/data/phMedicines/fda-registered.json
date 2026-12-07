@@ -1,0 +1,7 @@
+{
+  "source": "Not imported yet. Export the FDA Philippines registered drug list and run: node scripts/import-fda.mjs <file.csv>",
+  "sourceUrl": "https://verification.fda.gov.ph/ALL_DrugProductslist.php",
+  "importedAt": null,
+  "count": 0,
+  "medicines": []
+}

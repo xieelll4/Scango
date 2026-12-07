@@ -1,0 +1,35 @@
+# Render Blueprint: puts the AI server online with HTTPS.
+# Render reads this file when you choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: scango-ai-server
+    runtime: docker
+    plan: free            # sleeps after 15 min without use; the app wakes it up
+    region: singapore     # closest Render region to the Philippines
+    # The AI server lives in server/; only changes there trigger a redeploy.
+    dockerContext: ./server
+    dockerfilePath: ./server/Dockerfile
+    buildFilter:
+      paths:
+        - server/**
+    healthCheckPath: /health
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      # Render asks you to paste this when you create the service. It stays on Render only.
+      - key: GEMINI_API_KEY
+        sync: false
+      # Render makes a long random value. Copy it into the app (see DEPLOY.md, step 3).
+      - key: AI_SERVER_TOKEN
+        generateValue: true
+      # Set to true ONLY after billing is turned on for your Gemini key.
+      - key: GEMINI_PAID_TIER
+        value: "false"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8787"
