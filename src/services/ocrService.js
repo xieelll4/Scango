@@ -7,7 +7,7 @@ import { findOfficialMedicine, getOfficialMedicineNames } from '../data/phMedici
  * - processPrescription(uri): demo mode. The image is not read; a sample
  *   prescription is returned and clearly labelled as demo data.
  * - processPrescription(null, { rawText }): real reading of text the
- *   pharmacist pasted (for example copied with iPhone Live Text). It runs on
+ *   pharmacist pasted (typed, or copied from a message). It runs on
  *   the device and nothing is uploaded.
  * Camera photos are read on the phone by onDeviceOcr.js, and the text it
  * finds goes through parsePrescriptionText below.

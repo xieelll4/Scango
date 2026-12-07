@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { KeyRound, LockKeyhole, ShieldCheck } from 'lucide-react-native';
+import { KeyRound, ShieldCheck } from 'lucide-react-native';
 import { useAppTheme } from '../theme/colors';
 import Header from '../components/Header';
 import Card from '../components/Card';
@@ -11,10 +11,9 @@ import PinPrompt from '../components/PinPrompt';
 import Toast from '../components/Toast';
 import { useProfile } from '../hooks/useProfile';
 import { sessionService } from '../services/sessionService';
-import { lockService } from '../services/lockService';
 import { isEncryptionAvailable } from '../services/secureStorage';
 
-/** Sign-off PIN, app lock and storage encryption, in one place. */
+/** Sign-off PIN and storage encryption, in one place. */
 export default function SecurityScreen({ navigation }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
@@ -23,39 +22,16 @@ export default function SecurityScreen({ navigation }) {
   const currentPinRef = useRef('');
   const [toast, setToast] = useState(null);
   const [encrypted, setEncrypted] = useState(null);
-  const [lockEnabled, setLockEnabled] = useState(false);
-  const [lockCapability, setLockCapability] = useState(null);
-  const [lockBusy, setLockBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
-    Promise.all([isEncryptionAvailable(), lockService.getSettings(), lockService.getCapability()]).then(
-      ([isEncrypted, settings, capability]) => {
-        if (!active) return;
-        setEncrypted(isEncrypted);
-        setLockEnabled(settings.lockEnabled);
-        setLockCapability(capability);
-      }
-    );
+    isEncryptionAvailable().then((isEncrypted) => {
+      if (active) setEncrypted(isEncrypted);
+    });
     return () => {
       active = false;
     };
   }, []);
-
-  const toggleLock = async (next) => {
-    setLockBusy(true);
-    try {
-      const changed = await lockService.setLockEnabled(next);
-      if (changed) {
-        setLockEnabled(next);
-        setToast({ id: Date.now(), message: next ? 'App lock is on.' : 'App lock is off.' });
-      }
-    } catch (error) {
-      setToast({ id: Date.now(), message: error?.message || 'App lock could not be changed.' });
-    } finally {
-      setLockBusy(false);
-    }
-  };
 
   // PIN: set (new), change (current, then new) or remove (current).
   const startPin = (remove = false) => {
@@ -108,27 +84,6 @@ export default function SecurityScreen({ navigation }) {
           <View style={styles.divider} />
 
           <View style={styles.row}>
-            <IconTile icon={LockKeyhole} tone="blue" />
-            <View style={styles.copy}>
-              <Text style={styles.title}>
-                App lock{lockCapability?.supported ? ` · ${lockCapability.label}` : ''}
-              </Text>
-              <Text style={styles.subtitle}>
-                {lockCapability && !lockCapability.supported ? 'Not available on this device' : 'Face ID or passcode when the app opens'}
-              </Text>
-            </View>
-            <Switch
-              value={lockEnabled && Boolean(lockCapability?.supported)}
-              onValueChange={(next) => void toggleLock(next)}
-              disabled={lockBusy || !lockCapability?.supported}
-              trackColor={{ true: theme.colors.primary, false: theme.colors.border }}
-              accessibilityLabel="App lock"
-            />
-          </View>
-
-          <View style={styles.divider} />
-
-          <View style={styles.row}>
             <IconTile icon={ShieldCheck} tone={encrypted ? 'green' : 'neutral'} />
             <View style={styles.copy}>
               <Text style={styles.title}>{encrypted === null ? 'Checking encryption…' : 'Encryption'}</Text>
@@ -144,8 +99,7 @@ export default function SecurityScreen({ navigation }) {
         </Card>
 
         <Text style={styles.note}>
-          The sign-off PIN is asked for each time a prescription is signed off, so only you can sign as you. App lock uses
-          your phone&apos;s Face ID, fingerprint or passcode.
+          The sign-off PIN is asked for each time a prescription is signed off, so only you can sign as you.
         </Text>
       </ScrollView>
 

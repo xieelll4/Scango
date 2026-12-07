@@ -26,12 +26,12 @@
         "android.permission.CAMERA",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
-      ],
-      "blockedPermissions": [
-        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -67,12 +67,6 @@
       ],
       "expo-font",
       "expo-secure-store",
-      [
-        "expo-local-authentication",
-        {
-          "faceIDPermission": "Prescription Reader uses Face ID to unlock your prescription records."
-        }
-      ],
       "expo-image"
     ],
     "extra": {
@@ -87,7 +81,7 @@
     "updates": {
       "url": "https://u.expo.dev/9a7c9fd4-dd2f-40c5-b739-7d08685606f7",
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 5000
     }
   }
 }

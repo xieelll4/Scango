@@ -7,7 +7,7 @@
  * without loading an image file.
  *
  * Keep the security text TRUE: it describes what the app actually does
- * (see services/secureStorage.js, photoStore.js, lockService.js and
+ * (see services/secureStorage.js, photoStore.js and
  * server/README.md). Update it whenever that behaviour changes.
  */
 
@@ -71,7 +71,7 @@ export function dataSecurityItems({ platform, provider } = {}) {
     ai
       ? { text: `This prescription was read by ${ai} AI. The photo was sent to the AI service to be read; the app\'s server keeps it in memory only for that request and does not save it. ${provider === 'gemini' ? 'On the Gemini free tier, Google may use uploaded images to improve its products.' : ''}`.trim(), warn: provider === 'gemini' }
       : { text: 'The text was read on this device (or typed/pasted). The photo was not uploaded anywhere.' },
-    { text: web ? 'App lock (PIN, fingerprint or Face ID) is available in the phone app.' : 'The app can be locked with a PIN, fingerprint or Face ID (Profile > Security).' },
+    { text: 'A sign-off PIN can be required before a prescription is signed off (All services > Security).' },
     { text: 'This document contains personal health information. Share it only with the patient, their doctor or pharmacist, and delete copies you no longer need.' },
   ];
   return items;

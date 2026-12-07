@@ -24,6 +24,7 @@ import { isEncryptionAvailable } from '../services/secureStorage';
 import { pickBackupFile, saveBackupFile } from '../utils/backupFiles';
 import { isMockRecord } from '../data/mockRecords';
 import { LANGUAGES, useLanguage, useT } from '../i18n';
+import AppUpdateCard from '../components/AppUpdateCard';
 
 const APPEARANCE_OPTIONS = [
   { value: 'system', label: 'System', Icon: SunMoon },
@@ -427,6 +428,13 @@ export default function ProfileScreen({ navigation }) {
               {appearanceError}
             </Text>
           ) : null}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel} accessibilityRole="header">
+            App
+          </Text>
+          <AppUpdateCard onMessage={(message) => setToast({ id: Date.now(), message })} />
         </View>
 
         <View style={styles.section}>

@@ -146,21 +146,6 @@ export const HELP_CATEGORIES = [
         ],
       },
       {
-        label: 'App lock',
-        articles: [
-          {
-            id: 'lock-what',
-            q: 'What does App lock do?',
-            a: "It shows an unlock screen when the app opens. Tap the Face ID or fingerprint icon, or choose Other login methods to use your phone's passcode. App lock is on by default; turn it off in All services › Security.",
-          },
-          {
-            id: 'lock-unavailable',
-            q: "Why don't I see the unlock screen?",
-            a: 'App lock needs the iOS or Android app on a phone that has a passcode set. It is not available in a web browser.',
-          },
-        ],
-      },
-      {
         label: 'Your profile',
         articles: [
           {

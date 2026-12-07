@@ -20,30 +20,18 @@ Amoxicillin 500mg cap
 Sig: 1 cap TID x 7 days
 Dr. Ana Reyes, MD`;
 
-// The phone's own text reader also handles handwriting.
-const GUIDE =
-  Platform.OS === 'android'
-    ? {
-        title: 'Copy it with Google Lens',
-        steps: [
-          'Open the prescription photo in Google Photos and tap Lens, or open the Google Lens app and point it at the slip.',
-          'Tap Text, then Select all, then Copy text. Lens reads handwriting too, but it sends the photo to Google to do so.',
-          'Come back here and tap Paste. The app fills in the fields for you to check.',
-        ],
-      }
-    : {
-        title: 'Copy it with Live Text',
-        steps: [
-          'Open the prescription photo in Photos, or point the iPhone Camera at the slip.',
-          'Tap the Live Text button (or touch and hold the words), then Select All and Copy. It reads handwriting too.',
-          'Come back here and tap Paste. The app fills in the fields for you to check.',
-        ],
-      };
+const GUIDE = {
+  title: 'Type or paste the prescription',
+  steps: [
+    'Type the prescription as it is written, or paste text you copied from a message or document.',
+    'Tap Paste to bring in copied text, or type in the box below.',
+    'Continue. The app fills in the fields for you to check.',
+  ],
+};
 
 /**
- * Free, on-device reading: the pharmacist pastes text copied with iPhone Live
- * Text or Google Lens on Android (or typed), and the Result screen fills in
- * the fields from it. Nothing is uploaded.
+ * Free, on-device reading: the user types or pastes the prescription text, and
+ * the Result screen fills in the fields from it. Nothing is uploaded.
  */
 export default function PasteTextScreen({ navigation }) {
   const theme = useAppTheme();

@@ -29,7 +29,6 @@ import ProfileScreen from './src/screens/ProfileScreen';
 import NotFoundScreen from './src/screens/NotFoundScreen';
 import PatientsScreen from './src/screens/PatientsScreen';
 import PatientDetailScreen from './src/screens/PatientDetailScreen';
-import LockGate from './src/components/LockGate';
 import InsightsScreen from './src/screens/InsightsScreen';
 import ServicesScreen from './src/screens/ServicesScreen';
 import FlowScreen from './src/screens/FlowScreen';
@@ -193,7 +192,6 @@ function AppContent() {
       <SafeAreaProvider>
         <StatusBar style={theme.isDark ? 'light' : 'dark'} />
         <ErrorBoundary>
-          <LockGate promptReady={openingComplete}>
           <NavigationContainer
             theme={navigationTheme}
             linking={linking}
@@ -224,7 +222,6 @@ function AppContent() {
               <Stack.Screen name="NotFound" component={NotFoundScreen} />
             </Stack.Navigator>
           </NavigationContainer>
-          </LockGate>
         </ErrorBoundary>
       </SafeAreaProvider>
       {/* Hidden; reads prescription photos on the phone once a scan asks for it. */}

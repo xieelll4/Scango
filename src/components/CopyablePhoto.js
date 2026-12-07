@@ -5,7 +5,7 @@ import { usePhoto } from '../hooks/usePhoto';
 
 /**
  * A prescription photo whose words can be selected and copied with iPhone
- * Live Text (iOS 16+): touch and hold the text, or tap the Live Text button
+ * On iPhone (iOS 16+) the text in the photo can be selected by touching and holding it
  * in the corner. Apple's reader handles handwriting far better than the
  * app's own reader. Elsewhere it is a plain image.
  */
