@@ -1,6 +1,8 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
+import { File } from 'expo-file-system';
+import { buildMultipartBody } from '../utils/multipart';
 
 /**
  * EXPO_PUBLIC_AI_API_URL=auto (development): send AI requests to /ai/ on the
@@ -243,20 +245,40 @@ async function prepareUpload(uri) {
 
 const MAX_PAGES = 5;
 
-async function createFormData(sourceUris) {
-  const formData = new FormData();
+/**
+ * The upload body and its Content-Type header. The browser gets a normal
+ * FormData. On phones the photo bytes are read and the multipart body is built
+ * by hand: Expo's fetch rejects React Native's { uri, name, type } form parts
+ * ("Unsupported FormDataPart implementation").
+ */
+async function createUploadBody(sourceUris) {
+  const pages = [];
   for (const [index, sourceUri] of sourceUris.slice(0, MAX_PAGES).entries()) {
-    const uri = await prepareUpload(sourceUri);
-    const name = `prescription-page-${index + 1}.jpg`;
-    if (Platform.OS === 'web') {
-      const imageResponse = await fetch(uri);
-      if (!imageResponse.ok) throw new Error('The selected image could not be prepared for upload.');
-      formData.append('image', await imageResponse.blob(), name);
-    } else {
-      formData.append('image', { uri, name, type: 'image/jpeg' });
-    }
+    pages.push({ uri: await prepareUpload(sourceUri), name: `prescription-page-${index + 1}.jpg` });
   }
-  return formData;
+
+  if (Platform.OS === 'web') {
+    const formData = new FormData();
+    for (const page of pages) {
+      const imageResponse = await fetch(page.uri);
+      if (!imageResponse.ok) throw new Error('The selected image could not be prepared for upload.');
+      formData.append('image', await imageResponse.blob(), page.name);
+    }
+    return { body: formData, contentType: null }; // the browser adds the boundary itself
+  }
+
+  const files = [];
+  for (const page of pages) {
+    let bytes;
+    try {
+      bytes = await new File(page.uri).bytes();
+    } catch {
+      throw new Error('The photo could not be read for upload. Try taking it again.');
+    }
+    if (!bytes?.length) throw new Error('The photo could not be read for upload. Try taking it again.');
+    files.push({ field: 'image', filename: page.name, type: 'image/jpeg', bytes });
+  }
+  return buildMultipartBody(files);
 }
 
 /**
@@ -272,7 +294,7 @@ async function uploadPages(path, uriOrPages, { consent = false } = {}) {
   const configurationError = getConfigurationError();
   if (configurationError) throw new Error(configurationError);
 
-  const formData = await createFormData(uris);
+  const upload = await createUploadBody(uris);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -281,10 +303,13 @@ async function uploadPages(path, uriOrPages, { consent = false } = {}) {
     const base = resolveAiBaseUrl().replace(/\/?$/, '/');
     const endpoint = new URL(path, base).toString();
     const token = process.env.EXPO_PUBLIC_AI_API_TOKEN?.trim();
+    const headers = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    if (upload.contentType) headers['Content-Type'] = upload.contentType;
     const response = await fetch(endpoint, {
       method: 'POST',
-      body: formData,
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      body: upload.body,
+      headers,
       signal: controller.signal,
     });
 

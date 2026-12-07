@@ -112,8 +112,19 @@ function toRecognitionError(error) {
   if (error instanceof ApiError) {
     const body = errorBody(error);
     const reason = JSON.stringify(body?.details || '') + (body?.message || '');
-    if (error.status === 401 || error.status === 403 || /API_KEY_INVALID|API key not valid/i.test(reason)) {
-      return new RecognitionError('AI_PROVIDER_AUTH', 'The server\'s Gemini API key was rejected. Check GEMINI_API_KEY in server/.env.', 503);
+    if (error.status !== 429) {
+      // Google's reason, for the server log. It never contains the API key or the image.
+      console.error(`[gemini] ${error.status}: ${String(body?.message || error.message).slice(0, 300)}`);
+    }
+    if (/location is not supported|not available in your country|FAILED_PRECONDITION/i.test(reason)) {
+      return new RecognitionError(
+        'AI_REGION_NOT_SUPPORTED',
+        'Google does not allow the free Gemini tier from this server\'s location. Turn on billing for the key, or move the server to another region.',
+        503
+      );
+    }
+    if (error.status === 401 || error.status === 403 || /API_KEY_INVALID|API key not valid|API key expired/i.test(reason)) {
+      return new RecognitionError('AI_PROVIDER_AUTH', 'The server\'s Gemini API key was rejected. Check GEMINI_API_KEY in the server settings (server/.env, or Environment on Render).', 503);
     }
     if (error.status === 429) {
       return isDailyQuota(error)
@@ -124,7 +135,8 @@ function toRecognitionError(error) {
       return new RecognitionError('AI_MODEL_NOT_FOUND', 'The Gemini model in GEMINI_MODEL does not exist or is not available to this key.', 503);
     }
     if (error.status === 400) {
-      return new RecognitionError('AI_BAD_REQUEST', 'The reading service could not use this image. Try another photo.', 422);
+      const detail = String(body?.message || '').replace(/[^\w\s.,:;'()/-]/g, '').slice(0, 160);
+      return new RecognitionError('AI_BAD_REQUEST', `The reading service could not use this image. Try another photo.${detail ? ` (Google: ${detail})` : ''}`, 422);
     }
     if (error.status >= 500) {
       return new RecognitionError('AI_PROVIDER_UNAVAILABLE', 'The reading service is having problems. Try again in a few minutes.', 503);

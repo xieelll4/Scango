@@ -12,6 +12,12 @@ module.exports = defineConfig([
     },
   },
   {
+    // The AI server runs in Node and writes its own logs.
+    files: ['server/**/*.js'],
+    languageOptions: { globals: { ...globals.node } },
+    rules: { 'no-console': 'off' },
+  },
+  {
     files: ['__tests__/**/*.js'],
     languageOptions: { globals: { ...globals.jest, ...globals.node } },
   },
