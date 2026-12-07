@@ -249,6 +249,15 @@ function createServer({
       return;
     }
 
+    // Opening the plain address in a browser: say it is running instead of "Not found".
+    if (request.method === 'GET' && request.url === '/') {
+      sendJson(response, 200, {
+        status: 'ok',
+        message: 'Prescription Reader AI server is running. The app sends photos to /api/scan; details are at /health.',
+      });
+      return;
+    }
+
     if (request.method === 'GET' && request.url === '/health') {
       sendJson(response, 200, {
         status: 'ok',

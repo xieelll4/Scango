@@ -91,3 +91,11 @@ test('accuracy scoring ignores case, spacing and punctuation', () => {
   const scores = scoreCase({ drugName: 'Amoxicillin', strength: '500 mg' }, { fields: { drugName: { value: 'amoxicillin', confidence: 90 }, strength: { value: '250 mg', confidence: 40 } } });
   expect(scores.map((s) => s.correct)).toEqual([true, false]);
 });
+
+test('the plain address says the server is running', async () => {
+  await withServer({ extractor: fakeExtractor, token: 'secret' }, async (port) => {
+    const res = await request(port, { method: 'GET', path: '/' });
+    expect(res.status).toBe(200);
+    expect(res.json.message).toMatch(/is running/);
+  });
+});
