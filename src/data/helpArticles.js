@@ -161,12 +161,12 @@ export const HELP_CATEGORIES = [
         ],
       },
       {
-        label: 'Pharmacists',
+        label: 'Your profile',
         articles: [
           {
             id: 'team',
-            q: 'Can more than one pharmacist use the app?',
-            a: 'Yes. Add each pharmacist in Settings › Pharmacists. Each one can have their own licence number and sign-off PIN.',
+            q: 'Do I need an account?',
+            a: 'No. Anyone can use the app. It starts as "Guest"; you can change the name in Settings › Edit profile. Your records stay on this phone.',
           },
         ],
       },

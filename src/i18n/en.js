@@ -120,6 +120,5 @@ export default {
   'result.signPin': 'Enter your PIN to sign',
 
   'profile.language': 'Language',
-  'profile.pharmacists': 'Pharmacists',
   'profile.appearance': 'Appearance',
 };

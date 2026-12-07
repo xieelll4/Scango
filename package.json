@@ -31,6 +31,7 @@
     "expo-sharing": "~58.0.24",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
+    "expo-updates": "~58.0.23",
     "jpeg-js": "^0.4.4",
     "lucide-react-native": "^1.70.0",
     "react": "19.3.0",
@@ -61,7 +62,8 @@
     "test": "jest",
     "ai:eval": "node server/eval/run-eval.js",
     "apk:connect": "node scripts/connect-apk-ai.mjs",
-    "apk:build": "eas build -p android --profile preview"
+    "apk:build": "node scripts/fix-readonly-folders.mjs && eas build -p android --profile preview",
+    "apk:update": "node scripts/apk-update.mjs"
   },
   "private": true,
   "overrides": {

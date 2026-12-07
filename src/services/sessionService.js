@@ -1,8 +1,8 @@
 /**
- * Pharmacist accounts on this device.
+ * The person using the app on this device. Anyone can use it: it starts as
+ * "Guest" and the name can be changed in Settings.
  *
- * Each account has a name, an optional licence number and an optional
- * sign-off PIN. The PIN is stored only as a salted PBKDF2-SHA256 hash, and the
+ * The account has a name and an optional sign-off PIN. The PIN is stored only as a salted PBKDF2-SHA256 hash, and the
  * account list itself is kept in encrypted storage on iOS/Android.
  *
  * The rest of the app reads the signed-in account through getUser(), which
@@ -28,7 +28,7 @@ const PERMISSIONS = {
 
 const DEFAULT_ACCOUNT = {
   id: 'acct_default',
-  name: 'Dr. Reyes',
+  name: 'Guest',
   role: 'pharmacist',
   licenseNo: '',
   pin: null,
@@ -88,7 +88,10 @@ export const sessionService = {
     try {
       const stored = await readJson(ACCOUNTS_KEY);
       if (Array.isArray(stored) && stored.length) {
-        accounts = stored;
+        // Older versions started everyone as "Dr. Reyes"; nobody chose that name.
+        accounts = stored.map((account) =>
+          account.id === DEFAULT_ACCOUNT.id && account.name === 'Dr. Reyes' ? { ...account, name: DEFAULT_ACCOUNT.name } : account
+        );
       } else {
         // First run on this version: carry over the old single display name.
         const legacy = JSON.parse((await AsyncStorage.getItem(LEGACY_USER_KEY)) || 'null');
@@ -105,7 +108,7 @@ export const sessionService = {
     return publicView(current());
   },
 
-  /** Updates the signed-in pharmacist's name, role or licence number. */
+  /** Updates the user's name. */
   async setUser(user) {
     const name = cleanName(user?.name) || current().name;
     accounts = accounts.map((account) =>

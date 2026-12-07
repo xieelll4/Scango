@@ -127,7 +127,7 @@ export default function LockGate({ children, promptReady = true }) {
   const covered = state !== 'open';
   const MainIcon = !biometric ? KeyRound : /face/i.test(method) ? ScanFace : Fingerprint;
   const mainLabel = biometric ? `Tap to unlock with ${method}` : 'Tap to unlock with your phone passcode';
-  const name = profile?.name?.trim() || 'Pharmacist';
+  const name = profile?.name?.trim() || 'Guest';
 
   return (
     <View style={styles.root}>

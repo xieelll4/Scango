@@ -80,6 +80,14 @@
         "projectId": "9a7c9fd4-dd2f-40c5-b739-7d08685606f7"
       }
     },
-    "owner": "xel_4444"
+    "owner": "xel_4444",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/9a7c9fd4-dd2f-40c5-b739-7d08685606f7",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

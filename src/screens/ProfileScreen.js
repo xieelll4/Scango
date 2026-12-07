@@ -23,7 +23,6 @@ import { notificationService } from '../services/notificationService';
 import { isEncryptionAvailable } from '../services/secureStorage';
 import { pickBackupFile, saveBackupFile } from '../utils/backupFiles';
 import { isMockRecord } from '../data/mockRecords';
-import AccountsPanel from '../components/AccountsPanel';
 import { LANGUAGES, useLanguage, useT } from '../i18n';
 
 const APPEARANCE_OPTIONS = [
@@ -66,7 +65,6 @@ export default function ProfileScreen({ navigation }) {
   const t = useT();
   const { language, setLanguage } = useLanguage();
   const [draftName, setDraftName] = useState(null);
-  const [draftLicense, setDraftLicense] = useState(null);
   const [saving, setSaving] = useState(false);
   const [validationError, setValidationError] = useState('');
   const [appearanceError, setAppearanceError] = useState('');
@@ -176,8 +174,7 @@ export default function ProfileScreen({ navigation }) {
   };
 
   const name = draftName ?? profile.name;
-  const license = draftLicense ?? (profile.licenseNo || '');
-  const dirty = name.trim() !== profile.name || license.trim() !== (profile.licenseNo || '');
+  const dirty = name.trim() !== profile.name;
 
   const handleRefresh = async () => {
     const loaded = await refresh();
@@ -188,15 +185,14 @@ export default function ProfileScreen({ navigation }) {
 
   const handleSave = async () => {
     if (!name.trim()) {
-      setValidationError('Display name is required.');
+      setValidationError('Enter a name, or keep "Guest".');
       return;
     }
     setValidationError('');
     setSaving(true);
     try {
-      await saveProfile({ name, role: profile.role, licenseNo: license });
+      await saveProfile({ name, role: profile.role, licenseNo: '' });
       setDraftName(null);
-      setDraftLicense(null);
       animateNextLayout();
       setEditing(false);
       setToast({ id: Date.now(), message: 'Profile saved.' });
@@ -263,7 +259,7 @@ export default function ProfileScreen({ navigation }) {
             </View>
             <View style={styles.heroTag}>
               <View style={styles.heroTagDot} />
-              <Text style={styles.heroTagText}>Local workspace</Text>
+              <Text style={styles.heroTagText}>On this phone</Text>
             </View>
           </View>
           <View style={styles.heroCopy}>
@@ -278,7 +274,7 @@ export default function ProfileScreen({ navigation }) {
                   {profile.name}
                 </Text>
                 <Text style={styles.workspaceText}>
-                  {profile.licenseNo ? `Pharmacist · Lic. ${profile.licenseNo}` : 'Pharmacist · No licence no. yet'}
+                  Your records stay on this phone
                 </Text>
               </>
             )}
@@ -349,30 +345,15 @@ export default function ProfileScreen({ navigation }) {
                     disabled={!dirty || saving}
                     loading={saving}
                     style={styles.saveButton}
-                    accessibilityLabel="Save display name and licence number"
+                    accessibilityLabel="Save display name"
                   />
                 </View>
-                <Text style={[styles.fieldLabel, styles.licenseLabel]}>PRC licence no.</Text>
-                <TextInput
-                  style={styles.licenseInput}
-                  value={license}
-                  onChangeText={setDraftLicense}
-                  returnKeyType="done"
-                  onSubmitEditing={() => {
-                    if (dirty) void handleSave();
-                  }}
-                  placeholder="e.g. 0123456"
-                  placeholderTextColor={theme.colors.gray}
-                  autoCapitalize="characters"
-                  autoCorrect={false}
-                  accessibilityLabel="Licence number"
-                />
                 {validationError ? (
                   <Text style={styles.validationError} accessibilityRole="alert">
                     {validationError}
                   </Text>
                 ) : (
-                  <Text style={styles.helperText}>Shown on sign-offs and PDF summaries.</Text>
+                  <Text style={styles.helperText}>Optional. Shown on your checks and PDF summaries.</Text>
                 )}
               </View>
             </Card>
@@ -446,13 +427,6 @@ export default function ProfileScreen({ navigation }) {
               {appearanceError}
             </Text>
           ) : null}
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionLabel} accessibilityRole="header">
-            {t('profile.pharmacists')}
-          </Text>
-          <AccountsPanel onMessage={(message) => setToast({ id: Date.now(), message })} />
         </View>
 
         <View style={styles.section}>
@@ -803,19 +777,6 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       fontSize: typography.size.body,
     },
     inputError: { borderColor: colors.red },
-    licenseInput: {
-      alignSelf: 'stretch',
-      height: layout.inputHeight,
-      minHeight: layout.inputHeight,
-      borderWidth: layout.hairline,
-      borderColor: colors.borderStrong,
-      borderRadius: radius.control,
-      backgroundColor: colors.background,
-      paddingHorizontal: spacing.sm,
-      color: colors.text,
-      fontSize: typography.size.body,
-    },
-    licenseLabel: { marginTop: spacing.xs },
     saveButton: { minWidth: 84 },
     helperText: {
       fontSize: typography.size.caption,

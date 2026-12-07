@@ -204,10 +204,10 @@ export async function buildPrescriptionHtml(record, { safety = [], includeImages
   <h2>Safety checks</h2>
   ${safetyHtml}
 
-  <h2>Pharmacist sign-off</h2>
+  <h2>Sign-off</h2>
   <div class="signoff">
     <div class="box">
-      <div class="label">Reviewed by</div>
+      <div class="label">Checked by</div>
       <div class="value">${signedOff ? `<span class="signature">${escapeHtml(record.confirmedBy)}</span>` : '<span class="muted">Not signed off</span>'}</div>
       ${record.confirmedLicense ? `<div class="label">Licence no. ${escapeHtml(record.confirmedLicense)}</div>` : ''}
       ${signedOff && record.pinVerified ? '<div class="label">Confirmed with PIN</div>' : ''}

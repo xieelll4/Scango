@@ -535,7 +535,6 @@ export default function ResultScreen({ navigation, route }) {
         at: now,
         by,
         accountId: user.id,
-        licenseNo: user.licenseNo || undefined,
         pinVerified,
         alerts: highAlerts,
         action: flagIssue ? 'flagged' : 'reviewed',
@@ -596,7 +595,6 @@ export default function ResultScreen({ navigation, route }) {
         verified: true,
         confirmedBy: by,
         confirmedById: user.id,
-        confirmedLicense: user.licenseNo || '',
         pinVerified,
         confirmedAt: now,
         audit: auditTrail,
@@ -623,7 +621,6 @@ export default function ResultScreen({ navigation, route }) {
           verified: true,
           confirmedBy: by,
           confirmedById: user.id,
-          confirmedLicense: user.licenseNo || '',
           pinVerified,
           confirmedAt: now,
           audit: auditTrail,
@@ -1102,7 +1099,7 @@ export default function ResultScreen({ navigation, route }) {
             {record?.verified && record?.confirmedBy ? (
               <View style={styles.section}>
                 <Text style={styles.sectionLabel} accessibilityRole="header">
-                  Pharmacist sign-off
+                  Sign-off
                 </Text>
                 <View style={styles.signOffCard}>
                   <View style={styles.signOffTop}>

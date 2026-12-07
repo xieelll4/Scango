@@ -120,6 +120,5 @@ export default {
   'result.signPin': 'Ilagay ang iyong PIN para pumirma',
 
   'profile.language': 'Wika',
-  'profile.pharmacists': 'Mga parmasyutiko',
   'profile.appearance': 'Itsura',
 };

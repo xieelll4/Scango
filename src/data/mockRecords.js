@@ -37,9 +37,9 @@ const field = (value, confidence, edited = false) => ({ value, confidence, edite
 
 /**
  * @param {number} now
- * @param {string} pharmacist who "signed off" the reviewed ones
+ * @param {string} pharmacist who "signed off" the reviewed ones (the app user)
  */
-export function buildMockRecords(now = Date.now(), pharmacist = 'Pharmacist') {
+export function buildMockRecords(now = Date.now(), pharmacist = 'Guest') {
   return ROWS.map(([patient, drug, strength, form, frequency, quantity, prescriber, status, ago, reviewSeconds, edit], index) => {
     const created = now - ago;
     const iso = (time) => new Date(time).toISOString();

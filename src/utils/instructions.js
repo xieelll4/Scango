@@ -36,7 +36,7 @@ const TEXT = {
     patient: 'For',
     doctor: 'Prescribed by',
     questions: 'Questions? Ask your pharmacist.',
-    pharmacist: 'Pharmacist',
+    checkedBy: 'Checked by',
     when: 'When to take it',
   },
   fil: {
@@ -54,7 +54,7 @@ const TEXT = {
     patient: 'Para kay',
     doctor: 'Inireseta ni',
     questions: 'May tanong? Magtanong sa inyong parmasyutiko.',
-    pharmacist: 'Parmasyutiko',
+    checkedBy: 'Sinuri ni',
     when: 'Kailan iinumin',
   },
 };
@@ -198,7 +198,7 @@ export function buildInstructionsHtml(record, language = 'en') {
   }</p>
   ${medicines.map(medicineHtml).join('')}
   <div class="footer">${escapeHtml(words.questions)}${
-    record?.confirmedBy ? ` · ${escapeHtml(words.pharmacist)}: ${escapeHtml(record.confirmedBy)}` : ''
+    record?.confirmedBy ? ` · ${escapeHtml(words.checkedBy)} ${escapeHtml(record.confirmedBy)}` : ''
   }</div>
   <div class="privacy">🔒 ${escapeHtml(PATIENT_PRIVACY_NOTE[lang] || PATIENT_PRIVACY_NOTE.en)}</div>
 </body>

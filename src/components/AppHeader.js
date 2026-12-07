@@ -109,9 +109,9 @@ export default function AppHeader({
             onBlur={() => setFocusedAction(null)}
             hitSlop={4}
             accessibilityRole="button"
-            accessibilityLabel={`Profile of ${userName || 'Pharmacist'}`}
+            accessibilityLabel={`Profile of ${userName || 'Guest'}`}
           >
-            <Avatar name={userName || 'Pharmacist'} size={40} />
+            <Avatar name={userName || 'Guest'} size={40} />
           </Pressable>
         ) : null}
       </View>

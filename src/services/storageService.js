@@ -140,7 +140,7 @@ export const storageService = {
   /** Adds the mock records (replacing any already added). Returns how many were added. */
   async addMockRecords() {
     const history = (await this.getHistory()).filter((item) => !isMockRecord(item));
-    const mock = buildMockRecords(Date.now(), sessionService.getUser()?.name || 'Pharmacist');
+    const mock = buildMockRecords(Date.now(), sessionService.getUser()?.name || 'Guest');
     const merged = [...mock, ...history].sort(
       (a, b) => Date.parse(b.createdAt || b.date || 0) - Date.parse(a.createdAt || a.date || 0)
     );
