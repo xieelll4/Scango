@@ -7,14 +7,31 @@
  *   3. keep the largest light region that does not fill the whole frame,
  *   4. take its four extreme points as the corners of the sheet.
  *
+ * A bright patch is not enough (windows, lamps, white walls and shirts are
+ * bright too), so the region must also pass these checks:
+ *   5. it looks like paper: white or off-white, not strongly coloured,
+ *   6. it is a whole sheet: it does not run off two or more sides of the picture,
+ *   7. it has a paper-like shape: four sensible corners and angles,
+ *   8. it has writing on it: dark strokes inside it, spread over several lines.
+ *
  * Corners come back normalised to 0..1 of the analysed frame, in the order
  * top-left, top-right, bottom-right, bottom-left. Returns null when no
- * believable sheet is found (blank wall, paper on a white table, etc.).
+ * believable prescription is found.
  */
 
 const MIN_AREA = 0.08; // the sheet should cover at least 8% of the frame
 const MAX_AREA = 0.94; // ...and must not simply be the whole frame
 const MIN_FILL = 0.72; // region area vs. its quadrilateral: rectangles fill well
+const MAX_SATURATION = 0.35; // paper is white/off-white, even under warm light
+const EDGE_TOUCH = 0.12; // a side counts as touched when this share of it is the region
+const MIN_ANGLE = 50; // degrees: corners of a sheet seen at an angle
+const MAX_ANGLE = 130;
+const MAX_ASPECT = 2.6; // long side / short side
+const INK_CONTRAST = 22; // a pixel this much darker than the paper around it is ink
+const MIN_INK = 0.008; // share of the inside of the sheet covered by ink
+const MAX_INK = 0.4; // more than this is a dark picture, not writing on paper
+const INK_BANDS = 6; // the inside is split into horizontal bands...
+const MIN_INK_BANDS = 3; // ...and ink must show up in at least half of them (header, medicines, signature)
 
 function toLuminance(rgba, width, height) {
   const size = width * height;
@@ -183,10 +200,150 @@ export function detectDocument(rgba, width, height) {
   const fill = bestCount / quadArea;
   if (fill < MIN_FILL) return null;
 
+  if (!looksLikePaper(rgba, labels, bestLabel)) return null;
+  if (touchedSides(labels, bestLabel, width, height) >= 2) return null;
+  if (!paperShaped(corners)) return null;
+  const ink = inkInside(toLuminance(rgba, width, height), width, height, corners);
+  if (!ink) return null;
+
   return {
     corners: corners.map(([x, y]) => [x / width, y / height]),
     confidence: Math.min(1, fill),
+    ink,
   };
+}
+
+/** White or off-white: low average colour saturation over the region. */
+function looksLikePaper(rgba, labels, regionLabel) {
+  let total = 0;
+  let count = 0;
+  for (let i = 0, p = 0; i < labels.length; i += 1, p += 4) {
+    if (labels[i] !== regionLabel) continue;
+    const max = Math.max(rgba[p], rgba[p + 1], rgba[p + 2]);
+    const min = Math.min(rgba[p], rgba[p + 1], rgba[p + 2]);
+    total += max ? (max - min) / max : 0;
+    count += 1;
+  }
+  return count > 0 && total / count <= MAX_SATURATION;
+}
+
+/** How many sides of the picture the region runs off (a ceiling, a window, a wall). */
+function touchedSides(labels, regionLabel, width, height) {
+  const share = (length, at) => {
+    let hits = 0;
+    for (let i = 0; i < length; i += 1) if (labels[at(i)] === regionLabel) hits += 1;
+    return hits / length;
+  };
+  return [
+    share(width, (i) => i), // top
+    share(width, (i) => (height - 1) * width + i), // bottom
+    share(height, (i) => i * width), // left
+    share(height, (i) => i * width + width - 1), // right
+  ].filter((value) => value > EDGE_TOUCH).length;
+}
+
+/** Four sensible corners: convex, no very sharp or very flat angles, not a thin strip. */
+function paperShaped(corners) {
+  let sign = 0;
+  for (let i = 0; i < 4; i += 1) {
+    const [px, py] = corners[(i + 3) % 4];
+    const [cx, cy] = corners[i];
+    const [nx, ny] = corners[(i + 1) % 4];
+    const ax = px - cx;
+    const ay = py - cy;
+    const bx = nx - cx;
+    const by = ny - cy;
+    const lengths = Math.hypot(ax, ay) * Math.hypot(bx, by);
+    if (!lengths) return false;
+    const cross = ax * by - ay * bx;
+    if (cross === 0 || (sign && Math.sign(cross) !== sign)) return false; // not convex
+    sign = Math.sign(cross);
+    const angle = (Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by) / lengths))) * 180) / Math.PI;
+    if (angle < MIN_ANGLE || angle > MAX_ANGLE) return false;
+  }
+  const side = (a, b) => Math.hypot(corners[a][0] - corners[b][0], corners[a][1] - corners[b][1]);
+  const across = (side(0, 1) + side(2, 3)) / 2;
+  const down = (side(1, 2) + side(3, 0)) / 2;
+  const shortSide = Math.min(across, down);
+  return shortSide > 0 && Math.max(across, down) / shortSide <= MAX_ASPECT;
+}
+
+/**
+ * Writing on the sheet: inside it (away from its edges), pixels clearly darker
+ * than the brightest paper next to them. Gentle shadows don't count, because
+ * the paper around a shadowed pixel is shadowed too. Returns the share of ink,
+ * or 0 when there is too little, too much, or it sits in one blob.
+ */
+function inkInside(lum, width, height, corners) {
+  // Shrink the sheet toward its centre so its own edges aren't counted as ink.
+  const cx = corners.reduce((sum, c) => sum + c[0], 0) / 4;
+  const cy = corners.reduce((sum, c) => sum + c[1], 0) / 4;
+  const inner = corners.map(([x, y]) => [cx + (x - cx) * 0.8, cy + (y - cy) * 0.8]);
+  const inside = (x, y) => {
+    let sign = 0;
+    for (let i = 0; i < 4; i += 1) {
+      const [x1, y1] = inner[i];
+      const [x2, y2] = inner[(i + 1) % 4];
+      const cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
+      if (cross !== 0) {
+        if (sign && Math.sign(cross) !== sign) return false;
+        sign = Math.sign(cross);
+      }
+    }
+    return true;
+  };
+
+  const ys = inner.map((c) => c[1]);
+  const top = Math.max(2, Math.floor(Math.min(...ys)));
+  const bottom = Math.min(height - 3, Math.ceil(Math.max(...ys)));
+  const xs = inner.map((c) => c[0]);
+  const left = Math.max(2, Math.floor(Math.min(...xs)));
+  const right = Math.min(width - 3, Math.ceil(Math.max(...xs)));
+  if (bottom <= top || right <= left) return 0;
+
+  // Brightest pixel in each 5x5 neighbourhood = the paper around that pixel.
+  // Done in two passes (5 across, then 5 down) instead of 25 reads per pixel.
+  const boxW = right - left + 1;
+  const boxH = bottom - top + 5;
+  const across = new Uint8ClampedArray(boxW * boxH);
+  for (let row = 0; row < boxH; row += 1) {
+    const base = (top - 2 + row) * width;
+    for (let col = 0; col < boxW; col += 1) {
+      const at = base + left + col;
+      let max = lum[at - 2];
+      if (lum[at - 1] > max) max = lum[at - 1];
+      if (lum[at] > max) max = lum[at];
+      if (lum[at + 1] > max) max = lum[at + 1];
+      if (lum[at + 2] > max) max = lum[at + 2];
+      across[row * boxW + col] = max;
+    }
+  }
+
+  const bands = new Array(INK_BANDS).fill(0);
+  let pixels = 0;
+  let inkPixels = 0;
+  for (let y = top; y <= bottom; y += 1) {
+    const row = y - top + 2;
+    for (let x = left; x <= right; x += 1) {
+      if (!inside(x + 0.5, y + 0.5)) continue;
+      pixels += 1;
+      const col = x - left;
+      let paper = across[(row - 2) * boxW + col];
+      for (let d = -1; d <= 2; d += 1) {
+        const value = across[(row + d) * boxW + col];
+        if (value > paper) paper = value;
+      }
+      if (paper - lum[y * width + x] >= INK_CONTRAST) {
+        inkPixels += 1;
+        bands[Math.min(INK_BANDS - 1, Math.floor(((y - top) / (bottom - top + 1)) * INK_BANDS))] += 1;
+      }
+    }
+  }
+  if (!pixels) return 0;
+  const share = inkPixels / pixels;
+  if (share < MIN_INK || share > MAX_INK) return 0;
+  const bandsWithInk = bands.filter((count) => count >= Math.max(2, inkPixels * 0.04)).length;
+  return bandsWithInk >= MIN_INK_BANDS ? share : 0;
 }
 
 /** Axis-aligned bounds of normalised corners, padded and clamped to 0..1. */

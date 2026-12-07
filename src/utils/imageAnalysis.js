@@ -3,7 +3,8 @@ import decodeJpeg from 'jpeg-js/lib/decoder';
 import { detectDocument } from './documentDetector';
 import { BLUR_THRESHOLD, sharpnessScore } from './sharpness';
 
-const ANALYSIS_WIDTH = 120;
+// Wide enough to see handwriting strokes on the sheet, small enough to stay fast.
+export const ANALYSIS_WIDTH = 180;
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const B64_LOOKUP = (() => {
   const table = new Uint8Array(128);

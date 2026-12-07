@@ -2,13 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import { detectDocument, mapCoverCorners } from '../utils/documentDetector';
-import { detectDocumentInImage } from '../utils/imageAnalysis';
+import { ANALYSIS_WIDTH, detectDocumentInImage } from '../utils/imageAnalysis';
 
 const WEB_INTERVAL = 120; // ms between analysed video frames
 const NATIVE_GAP = 120; // ms pause between native snapshots
 const LOST_AFTER_MS = 900; // hide the outline after this long without a match
 const MAX_NATIVE_FAILURES = 3;
 const SMOOTHING = 0.35; // 0..1, higher follows faster
+const HITS_TO_SHOW = 2; // a prescription must be found this many times in a row first
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -28,6 +29,7 @@ export function useDocumentTracking({ enabled, cameraRef, containerRef, viewSize
   const targetRef = useRef(null);
   const currentRef = useRef(null);
   const lastSeenRef = useRef(0);
+  const hitsRef = useRef(0);
   const inFlightRef = useRef(null);
   const pausedRef = useRef(false);
   const viewSizeRef = useRef(viewSize);
@@ -39,10 +41,15 @@ export function useDocumentTracking({ enabled, cameraRef, containerRef, viewSize
     const { width, height } = viewSizeRef.current || {};
     if (!width || !height) return;
     if (found) {
+      // One lucky frame is not enough: show the outline (and allow auto-capture)
+      // only once the prescription has been found in a row, or is already shown.
+      hitsRef.current += 1;
+      if (hitsRef.current < HITS_TO_SHOW && !targetRef.current) return;
       targetRef.current = mapCoverCorners(found, sourceW, sourceH, width, height);
       lastSeenRef.current = Date.now();
-    } else if (Date.now() - lastSeenRef.current > LOST_AFTER_MS) {
-      targetRef.current = null;
+    } else {
+      hitsRef.current = 0;
+      if (Date.now() - lastSeenRef.current > LOST_AFTER_MS) targetRef.current = null;
     }
   }, []);
 
@@ -100,7 +107,7 @@ export function useDocumentTracking({ enabled, cameraRef, containerRef, viewSize
       const root = containerRef.current;
       const video = root && typeof root.querySelector === 'function' ? root.querySelector('video') : null;
       if (!video || video.readyState < 2 || !video.videoWidth) return;
-      const width = 120;
+      const width = ANALYSIS_WIDTH;
       const height = Math.max(8, Math.round((width * video.videoHeight) / video.videoWidth));
       canvas.width = width;
       canvas.height = height;

@@ -385,7 +385,7 @@ export default function UploadScreen({ navigation, route }) {
                 ? 'Hold steady · capturing…'
                 : 'Prescription found · hold steady'
               : 'Prescription found · tap to capture'
-            : 'Point the camera at the prescription';
+            : 'Show the whole prescription, with its writing in view';
     return (
       <View style={styles.cameraScreen}>
         {isFocused ? <StatusBar style="light" /> : null}
