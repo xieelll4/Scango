@@ -1706,8 +1706,8 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.md,
     },
-    checkRowVerified: { backgroundColor: colors.successBg },
-    checkRowFlagged: { backgroundColor: colors.redBg },
+    checkRowVerified: {},
+    checkRowFlagged: {},
     checkDivider: {
       height: layout.hairline,
       backgroundColor: colors.divider,
