@@ -259,11 +259,11 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       paddingHorizontal: layout.pagePadding,
       paddingTop: spacing.xs,
       paddingBottom: layout.scrollBottomPadding,
-      gap: spacing.lg,
+      gap: spacing.md,
     },
     controls: { gap: spacing.sm },
     sampleNote: {
-      marginTop: -spacing.sm,
+      marginTop: -spacing.xxs,
       fontSize: typography.size.caption,
       lineHeight: typography.lineHeight.caption,
       color: colors.muted,

@@ -607,7 +607,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       paddingHorizontal: layout.pagePadding,
       paddingTop: spacing.xxs,
       paddingBottom: layout.scrollBottomPadding,
-      gap: spacing.md + spacing.xxs,
+      gap: spacing.md,
     },
     errorBanner: {
       flexDirection: 'row',

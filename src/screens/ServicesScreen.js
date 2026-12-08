@@ -122,7 +122,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout, motion }) =
       paddingHorizontal: layout.pagePadding,
       paddingTop: spacing.xs,
       paddingBottom: layout.scrollBottomPadding,
-      gap: spacing.lg,
+      gap: spacing.md,
     },
     group: { gap: spacing.md },
     banner: {
