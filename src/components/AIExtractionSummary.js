@@ -61,7 +61,7 @@ export default function AIExtractionSummary({
 
 const createStyles = ({ colors, spacing, radius, typography }) =>
   StyleSheet.create({
-    card: { padding: spacing.md, gap: spacing.sm, backgroundColor: colors.surface, borderRadius: radius.card, marginBottom: spacing.lg },
+    card: { padding: spacing.md, gap: spacing.sm, backgroundColor: colors.surface, borderRadius: radius.card },
     top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     icon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
     copy: { flex: 1, gap: 1 },

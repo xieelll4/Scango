@@ -1511,7 +1511,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       paddingHorizontal: layout.pagePadding,
       paddingTop: spacing.xs,
       paddingBottom: layout.scrollBottomPadding,
-      gap: spacing.lg,
+      gap: spacing.md,
     },
     section: { gap: spacing.sm },
     // Same look as components/SectionHeader.
@@ -1622,7 +1622,6 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       padding: spacing.md,
       borderRadius: radius.tile,
       backgroundColor: colors.surface,
-      marginBottom: spacing.lg,
     },
     rxTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     rxWho: { flex: 1, gap: 2 },
