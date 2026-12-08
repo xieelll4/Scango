@@ -878,7 +878,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       color: colors.primary,
       fontWeight: typography.weight.semibold,
     },
-    footer: { paddingTop: spacing.lg },
+    footer: { paddingTop: spacing.xs },
     customRange: {
       flexDirection: 'row',
       gap: spacing.sm,

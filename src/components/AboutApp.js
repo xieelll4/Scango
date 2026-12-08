@@ -18,7 +18,7 @@ export default function AboutApp({ scanCount }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const t = useT();
-  const { tiles, accents } = theme.colors;
+  const { tiles } = theme.colors;
 
   const facts = [
     { key: 'checks', value: '4', label: t('about.checks'), body: t('about.checksBody'), Icon: ShieldCheck, tile: tiles.green },
@@ -36,7 +36,7 @@ export default function AboutApp({ scanCount }) {
       label: t('about.uploads'),
       body: t('about.uploadsBody'),
       Icon: Lock,
-      tile: { bg: accents.violet.bg, fg: accents.violet.fg, muted: accents.violet.fg },
+      tile: { bg: theme.colors.surface, fg: theme.colors.text, muted: theme.colors.textSecondary },
     },
   ];
 
