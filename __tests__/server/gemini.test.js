@@ -234,3 +234,23 @@ test('POST /api/scan passes rate-limit errors on with Retry-After, and is off wi
     expect((await post(port, '/api/scan', body, type)).status).toBe(503);
   });
 });
+
+test('falls back to the second model when the first is out of today\'s quota', async () => {
+  const daily = apiError(429, {
+    code: 429,
+    details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }],
+  });
+  const client = fakeClient([daily, answer(GOOD_ANSWER)]);
+  const recognizer = createGeminiRecognizer({ client, model: 'lite', fallbackModel: 'flash', thinkingLevel: 'MINIMAL', retry: noWait });
+  const { processing } = await recognizer.recognize([PAGE]);
+  expect(client.calls.map((call) => call.model)).toEqual(['lite', 'flash']);
+  expect(client.calls[0].config.thinkingConfig).toEqual({ thinkingLevel: 'MINIMAL' });
+  expect(processing.model).toBe('flash');
+});
+
+test('a bad image is not retried on the fallback model', async () => {
+  const client = fakeClient([apiError(400, { code: 400, message: 'bad image' })]);
+  const recognizer = createGeminiRecognizer({ client, model: 'lite', fallbackModel: 'flash', retry: noWait });
+  await expect(recognizer.recognize([PAGE])).rejects.toMatchObject({ code: 'AI_BAD_REQUEST' });
+  expect(client.calls).toHaveLength(1);
+});

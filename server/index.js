@@ -359,7 +359,7 @@ if (require.main === module) {
       provider === 'anthropic'
         ? `Claude text reading ON (${process.env.AI_MODEL || 'claude-opus-5-5'})`
         : provider === 'gemini'
-          ? `Gemini scanning ON (${(process.env.GEMINI_MODEL || 'gemini-3.5-flash').trim()}) - POST /api/scan`
+          ? `Gemini scanning ON (${(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim()}) - POST /api/scan`
           : 'text reading OFF (set AI_PROVIDER=gemini in server/.env to turn it on)';
     process.stdout.write(`Prescription AI server on http://${host}:${port} - ${mode}\n`);
     const warning = dataUseWarning();

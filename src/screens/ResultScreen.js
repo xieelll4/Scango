@@ -51,6 +51,7 @@ import Disclaimer from '../components/Disclaimer';
 import AIExtractionSummary from '../components/AIExtractionSummary';
 import AIUploadConsentCard from '../components/AIUploadConsentCard';
 import { Skeleton, SkeletonTiles } from '../components/Skeleton';
+import ExtractingState from '../components/ExtractingState';
 import { aiReviewService } from '../services/aiReviewService';
 import { ocrService, findDrugReference, parsePrescriptionText } from '../services/ocrService';
 import { recognizeImages } from '../services/onDeviceOcr';
@@ -137,6 +138,7 @@ export default function ResultScreen({ navigation, route }) {
   // Text the on-device reader found in the photo: { text, confidence }.
   const [ocrRead, setOcrRead] = useState(null);
   const [ocrProgress, setOcrProgress] = useState(null);
+  const [scanStage, setScanStage] = useState('preparing');
   // Set from the error card when the pharmacist asks for the demo sample.
   const [forceDemo, setForceDemo] = useState(false);
   const sourceText = pastedText || ocrRead?.text || record?.sourceText || '';
@@ -201,8 +203,10 @@ export default function ResultScreen({ navigation, route }) {
         }
         // Every medicine on the prescription (POST /api/scan). Nothing is confirmed
         // automatically: each medicine has to be checked by the user.
+        setScanStage('preparing');
         const result = await aiReviewService.scanPrescription(pages.length ? pages : imageUri, {
           consent: uploadConsent,
+          onStage: setScanStage,
         });
         const scanned = medicationsFromScan(result.prescription);
         setDemoMode(false);
@@ -672,15 +676,8 @@ export default function ResultScreen({ navigation, route }) {
     </View>
   );
 
-  const progressPercent = ocrProgress?.progress != null ? Math.round(ocrProgress.progress * 100) : null;
-  const loadingLabel = fromText
-    ? 'Reading pasted text'
-    : aiReviewService.isEnabled()
-      ? 'Extracting prescription fields'
-      : readingOnDevice
-        ? `${ocrProgress?.label || 'Preparing the photo'}${progressPercent != null ? ` · ${progressPercent}%` : ''}`
-        : 'Simulating AI review (demo only)';
 
+  const progressPercent = ocrProgress?.progress != null ? Math.round(ocrProgress.progress * 100) : null;
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
@@ -791,34 +788,30 @@ export default function ResultScreen({ navigation, route }) {
             onCancel={() => navigation.goBack()}
           />
         ) : loading ? (
-          <View>
-            <View
-              style={styles.analyzingNotice}
-              accessible
-              accessibilityRole={readingOnDevice ? 'progressbar' : undefined}
-              accessibilityLabel={loadingLabel}
-            >
-              <ActivityIndicator size="small" color={theme.colors.primaryDark} />
-              <Text style={styles.analyzingText}>{loadingLabel}…</Text>
-            </View>
-            {readingOnDevice ? (
-              <View style={styles.ocrStatus}>
-                <View style={styles.ocrTrack}>
-                  <View style={[styles.ocrFill, { width: `${Math.max(4, progressPercent ?? 4)}%` }]} />
-                </View>
-                <Text style={styles.ocrHint}>
-                  {ocrProgress?.label === 'Getting the text reader ready'
-                    ? 'The first time, the free text reader is downloaded (a few MB). The photo itself is not uploaded.'
-                    : 'Read on this phone. The photo is not uploaded.'}
-                </Text>
-              </View>
-            ) : null}
+          record ? (
             <View style={styles.loadingBody}>
               <Skeleton width="100%" height={220} radius={theme.radius.card + 4} />
               <Skeleton width="38%" height={16} />
               <SkeletonTiles count={6} columns={2} height={96} icon={false} />
             </View>
-          </View>
+          ) : (
+            <ExtractingState
+              imageUri={fromText ? null : shownImage}
+              mode={fromText ? 'text' : aiReviewService.isEnabled() ? 'ai' : readingOnDevice ? 'device' : 'demo'}
+              stage={scanStage}
+              progress={progressPercent}
+              label={ocrProgress?.label}
+              hint={
+                readingOnDevice
+                  ? ocrProgress?.label === 'Getting the text reader ready'
+                    ? 'The first time, the free text reader is downloaded (a few MB). The photo itself is not uploaded.'
+                    : 'Read on this phone. The photo is not uploaded.'
+                  : aiReviewService.isEnabled() && !fromText
+                    ? 'Keep the app open. Nothing is saved until you check the results.'
+                    : null
+              }
+            />
+          )
         ) : error ? (
           <View style={styles.errorCard}>
             <AlertTriangle size={20} color={theme.colors.error} strokeWidth={theme.icon.strokeWidth} />
@@ -1517,19 +1510,6 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       fontSize: typography.size.caption,
       color: colors.muted,
     },
-    analyzingNotice: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.sm,
-      paddingVertical: spacing.sm,
-      paddingHorizontal: spacing.xxs,
-      marginBottom: spacing.xs,
-    },
-    analyzingText: {
-      fontSize: typography.size.small,
-      fontWeight: typography.weight.medium,
-      color: colors.textSecondary,
-    },
     imageCard: {
       backgroundColor: colors.surface,
       borderRadius: radius.card,
@@ -1820,10 +1800,6 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
     errorAction: { flex: 0, alignSelf: 'stretch', gap: spacing.xs },
     demoLink: { marginTop: spacing.md, paddingVertical: spacing.xxs },
     demoLinkText: { fontSize: typography.size.small, fontWeight: typography.weight.semibold, color: colors.textSecondary },
-    ocrStatus: { gap: spacing.xs, paddingHorizontal: spacing.xxs, marginBottom: spacing.md },
-    ocrTrack: { height: 6, borderRadius: 3, overflow: 'hidden', backgroundColor: colors.surfaceMuted },
-    ocrFill: { height: '100%', borderRadius: 3, backgroundColor: colors.tiles.green.bg },
-    ocrHint: { fontSize: typography.size.caption, lineHeight: typography.lineHeight.caption, color: colors.muted },
     errorCard: {
       alignItems: 'center',
       padding: spacing.lg,

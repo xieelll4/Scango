@@ -64,7 +64,7 @@ function fetchOverHttp(port, seen) {
         }
       );
       req.on('error', reject);
-      req.end(Buffer.from(init.body));
+      req.end(init.body ? Buffer.from(init.body) : undefined);
     });
   });
 }
@@ -93,6 +93,7 @@ describe('scanning on a phone, end to end', () => {
 
   afterAll(async () => {
     global.fetch = realFetch;
+    server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
   });
 
@@ -101,11 +102,18 @@ describe('scanning on a phone, end to end', () => {
     global.fetch = fetchOverHttp(server.address().port, seen);
     const { aiReviewService } = require('../../src/services/aiReviewService');
 
-    const result = await aiReviewService.scanPrescription(['file:///photo/page-1.jpg', 'file:///photo/page-2.jpg'], { consent: true });
+    const stages = [];
+    const result = await aiReviewService.scanPrescription(['file:///photo/page-1.jpg', 'file:///photo/page-2.jpg'], {
+      consent: true,
+      onStage: (name) => stages.push(name),
+    });
+
+    // The server is woken (and waited for) before the photo is sent.
+    expect(seen.map((call) => call.url)).toEqual(['https://ai.example.test/health', 'https://ai.example.test/api/scan']);
+    expect(stages).toEqual(['preparing', 'waking', 'reading']);
 
     // What the phone sent: no FormData, a Uint8Array body with its own boundary, and the token.
-    const { url, init } = seen[0];
-    expect(url).toBe('https://ai.example.test/api/scan');
+    const { init } = seen[1];
     expect(init.body).toBeInstanceOf(Uint8Array);
     expect(init.headers['Content-Type']).toMatch(/^multipart\/form-data; boundary=/);
     expect(init.headers.Authorization).toBe('Bearer phone-token');

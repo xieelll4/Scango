@@ -3,14 +3,21 @@
  *
  * Settings come from server/.env, never from the app:
  *   GEMINI_API_KEY   required
- *   GEMINI_MODEL     default gemini-3.5-flash
+ *   GEMINI_MODEL     default gemini-3.5-flash-lite (fast, and a much larger free daily allowance)
+ *   GEMINI_FALLBACK_MODEL  default gemini-3.5-flash; used when the main model is out
+ *                    of today's quota or keeps failing. Set it to "" to turn it off.
+ *   GEMINI_THINKING_LEVEL  default MINIMAL (fastest; a stalled "thinking" reply was the
+ *                    usual cause of timeouts). Set it to "" for the model's own default.
  *   GEMINI_TEMPERATURE  default 0 (see the note in .env.example)
  */
 const { GoogleGenAI, ApiError, Type } = require('@google/genai');
 const { withRetry } = require('./retry');
 const { MEDICATION_FIELDS, RecognitionError, normalizePrescription } = require('./prescriptionShape');
 
-const DEFAULT_MODEL = 'gemini-3.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const DEFAULT_FALLBACK_MODEL = 'gemini-3.5-flash';
+// One stuck attempt is cut off after this, so there is time left to retry.
+const ATTEMPT_TIMEOUT_MS = 30_000;
 
 // ---- What we ask Gemini to return -------------------------------------------
 // "Structured output": Gemini must answer with JSON matching this schema, so we
@@ -106,6 +113,15 @@ function isRetryable(error) {
   return RETRYABLE_STATUS.has(error.status);
 }
 
+/**
+ * Worth trying the other model: today's quota for this model is used up, the
+ * model is unavailable, or it kept stalling or erroring on Google's side.
+ */
+function shouldFallBack(error) {
+  const code = toRecognitionError(error).code;
+  return ['AI_DAILY_LIMIT', 'AI_MODEL_NOT_FOUND', 'AI_TIMEOUT', 'AI_PROVIDER_UNAVAILABLE', 'AI_RATE_LIMITED'].includes(code);
+}
+
 /** Converts any failure into a RecognitionError with a message the app can show. */
 function toRecognitionError(error) {
   if (error instanceof RecognitionError) return error;
@@ -158,7 +174,9 @@ function createGeminiRecognizer({
   apiKey = process.env.GEMINI_API_KEY,
   model = (process.env.GEMINI_MODEL || DEFAULT_MODEL).trim(),
   temperature = Number(process.env.GEMINI_TEMPERATURE ?? 0),
-  budgetMs = 55_000, // the app waits ~60 s; leave room for the rest of the request
+  fallbackModel = (process.env.GEMINI_FALLBACK_MODEL ?? (client ? '' : DEFAULT_FALLBACK_MODEL)).trim(),
+  thinkingLevel = (process.env.GEMINI_THINKING_LEVEL ?? (client ? '' : 'MINIMAL')).trim().toUpperCase(),
+  budgetMs = 100_000, // the app waits 120 s for the scan; leave room for the upload
   retry = {},
 } = {}) {
   if (!client && !apiKey) {
@@ -166,7 +184,7 @@ function createGeminiRecognizer({
   }
   const ai = client || new GoogleGenAI({ apiKey });
 
-  async function callGemini(images, remainingMs) {
+  async function callGemini(images, remainingMs, modelName) {
     const parts = [];
     images.forEach((image, index) => {
       if (images.length > 1) parts.push({ text: `Page ${index + 1} of ${images.length}:` });
@@ -175,11 +193,11 @@ function createGeminiRecognizer({
     parts.push({ text: 'Read this prescription.' });
 
     // Our own timeout for this one attempt, so a stuck request can be retried.
-    const signal = AbortSignal.timeout(Math.max(5000, Math.min(remainingMs, 45_000)));
+    const signal = AbortSignal.timeout(Math.max(5000, Math.min(remainingMs, ATTEMPT_TIMEOUT_MS)));
     let response;
     try {
       response = await ai.models.generateContent({
-        model,
+        model: modelName,
         contents: [{ role: 'user', parts }],
         config: {
           systemInstruction: SYSTEM_PROMPT,
@@ -188,6 +206,7 @@ function createGeminiRecognizer({
           temperature, // 0 = the same image gives the same answer, no "creativity"
           maxOutputTokens: 8192, // stops a runaway answer
           abortSignal: signal,
+          ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
         },
       });
     } catch (error) {
@@ -215,14 +234,26 @@ function createGeminiRecognizer({
   /** @param {{ data: Buffer, mediaType: string }[]} images */
   async function recognize(images) {
     const pages = Array.isArray(images) ? images : [images];
-    let outcome;
-    try {
-      outcome = await withRetry(({ remainingMs }) => callGemini(pages, remainingMs), {
+    const startedAt = Date.now();
+    const attempt = (modelName, budget) =>
+      withRetry(({ remainingMs }) => callGemini(pages, remainingMs, modelName), {
         isRetryable,
         retryAfterMs,
-        budgetMs,
+        budgetMs: budget,
         ...retry,
       });
+    let outcome;
+    let usedModel = model;
+    try {
+      try {
+        outcome = await attempt(model, budgetMs);
+      } catch (error) {
+        const left = budgetMs - (Date.now() - startedAt);
+        if (!fallbackModel || fallbackModel === model || !shouldFallBack(error) || left < 10_000) throw error;
+        console.warn(`[gemini] ${model} failed (${toRecognitionError(error).code}); trying ${fallbackModel}`);
+        usedModel = fallbackModel;
+        outcome = await attempt(fallbackModel, left);
+      }
     } catch (error) {
       const mapped = toRecognitionError(error);
       if (error.retryAfterMs != null && mapped.status === 429) mapped.retryAfterMs = error.retryAfterMs;
@@ -233,7 +264,7 @@ function createGeminiRecognizer({
       prescription: normalizePrescription(outcome.value),
       processing: {
         provider: 'gemini',
-        model,
+        model: usedModel,
         attempts: outcome.attempts,
         completedAt: new Date().toISOString(),
       },

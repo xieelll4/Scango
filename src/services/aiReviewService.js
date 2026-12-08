@@ -40,7 +40,11 @@ const FIELD_KEYS = [
   'date',
 ];
 const MAX_RESPONSE_LENGTH = 64 * 1024;
-const REQUEST_TIMEOUT_MS = 60_000; // a real model reply can take a while
+// The scan itself (after the server is awake). Gemini usually answers in
+// 10-30 s, but the server may retry a stalled reply, so allow two minutes.
+const REQUEST_TIMEOUT_MS = 120_000;
+// A free Render server that has gone to sleep takes up to about a minute to start.
+const WAKE_TIMEOUT_MS = 75_000;
 const UPLOAD_MAX_WIDTH = 1600; // enough to read handwriting, small enough to upload fast
 const FIELD_LABELS = {
   patientName: 'Patient name',
@@ -286,7 +290,14 @@ async function createUploadBody(sourceUris) {
  * @param {string} path  relative endpoint path, e.g. 'api/scan'
  * @param {string | string[]} uriOrPages one image, or the pages of one prescription
  */
-async function uploadPages(path, uriOrPages, { consent = false } = {}) {
+async function uploadPages(path, uriOrPages, { consent = false, onStage } = {}) {
+  const stage = (name) => {
+    try {
+      onStage?.(name);
+    } catch {
+      // A progress display must never break the scan.
+    }
+  };
   if (!consent) throw new Error('Explicit consent is required before uploading a prescription image.');
   const uris = (Array.isArray(uriOrPages) ? uriOrPages : [uriOrPages]).filter(Boolean);
   if (!uris.length) throw new Error('No prescription image was provided.');
@@ -294,7 +305,12 @@ async function uploadPages(path, uriOrPages, { consent = false } = {}) {
   const configurationError = getConfigurationError();
   if (configurationError) throw new Error(configurationError);
 
+  stage('preparing');
   const upload = await createUploadBody(uris);
+  // Wake the server first, so the scan's own time limit is not used up by a cold start.
+  stage('waking');
+  await waitForServer();
+  stage('reading');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -356,7 +372,7 @@ async function uploadPages(path, uriOrPages, { consent = false } = {}) {
     return payload;
   } catch (error) {
     if (error.name === 'AbortError') {
-      throw new Error('Analysis timed out. The AI server may have been waking up; try again in a moment. No results were saved.');
+      throw new Error('Reading the prescription took too long. The AI service may be busy; tap Try again. No results were saved.');
     }
     throw error;
   } finally {
@@ -370,14 +386,46 @@ async function uploadPages(path, uriOrPages, { consent = false } = {}) {
  * the photo. No photo or token is sent. At most once every 5 minutes.
  */
 let lastWakeAt = 0;
+let awakeUntil = 0;
+
+function healthUrl() {
+  const base = resolveAiBaseUrl().replace(/\/?$/, '/');
+  return new URL('health', base).toString();
+}
+
+/**
+ * Waits until the server answers /health (it may be starting up), at most
+ * WAKE_TIMEOUT_MS. Never throws: if it is still not up, the scan itself reports it.
+ */
+async function waitForServer() {
+  if (Date.now() < awakeUntil) return true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), WAKE_TIMEOUT_MS);
+  try {
+    const response = await fetch(healthUrl(), { signal: controller.signal });
+    if (response.ok) {
+      awakeUntil = Date.now() + 5 * 60_000; // Render sleeps after 15 idle minutes
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function wakeServer() {
   if (!isEnabled() || getConfigurationError()) return;
   const now = Date.now();
   if (now - lastWakeAt < 5 * 60_000) return;
   lastWakeAt = now;
   try {
-    const base = resolveAiBaseUrl().replace(/\/?$/, '/');
-    fetch(new URL('health', base).toString()).catch(() => {});
+    fetch(healthUrl())
+      .then((response) => {
+        if (response.ok) awakeUntil = Date.now() + 5 * 60_000;
+      })
+      .catch(() => {});
   } catch {
     // Waking up is only a head start; the scan itself still works without it.
   }

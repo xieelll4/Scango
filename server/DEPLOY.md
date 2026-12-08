@@ -47,7 +47,9 @@ npm run apk:build
 |---|---|
 | `GEMINI_API_KEY` | Your key. Secret: set on Render only, never in the app or eas.json. |
 | `AI_PROVIDER` | `gemini` turns scanning on. |
-| `GEMINI_MODEL` | Defaults to `gemini-3.5-flash`. |
+| `GEMINI_MODEL` | Defaults to `gemini-3.5-flash-lite`: answers in about 5 s and has a much larger free daily allowance. |
+| `GEMINI_FALLBACK_MODEL` | Defaults to `gemini-3.5-flash`, used when the main model is out of today's quota or keeps failing. The free tier gives flash only about 20 scans a day. |
+| `GEMINI_THINKING_LEVEL` | `MINIMAL` (default) answers fastest. Long "thinking" replies caused app timeouts. |
 | `AI_SERVER_TOKEN` | The app must send it. Stops casual use of your Gemini quota. It is built into the APK, so it is a lock, not a password. |
 | `GEMINI_PAID_TIER` | Leave `false` until billing is on for the key (see below). |
 | `TRUST_PROXY` | `1`: the per-IP limit (`SCAN_RATE_LIMIT_PER_MIN`, default 10) uses Render's forwarded address. |

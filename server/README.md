@@ -12,7 +12,7 @@ mode and no image leaves the device.
    `.env` is in `.gitignore`. Never put the key in the app or in an
    `EXPO_PUBLIC_` variable, because anyone can read those.
 3. From the project folder: `npm install`, then `npm run ai:server`. It prints
-   `Gemini scanning ON (gemini-3.5-flash) - POST /api/scan`.
+   `Gemini scanning ON (gemini-3.5-flash-lite) - POST /api/scan`.
 4. Try it with the fake sample:
 
    ```bash
