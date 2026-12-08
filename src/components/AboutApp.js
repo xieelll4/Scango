@@ -95,7 +95,7 @@ export default function AboutApp({ scanCount }) {
 
 const createStyles = ({ colors, spacing, radius, typography }) =>
   StyleSheet.create({
-    wrap: { marginTop: spacing.sm, gap: spacing.sm },
+    wrap: { gap: spacing.sm },
     head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 2, marginBottom: 2 },
     headCopy: { flex: 1, minWidth: 0 },
     eyebrow: {

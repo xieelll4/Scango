@@ -307,12 +307,12 @@ const createStyles = ({ colors, spacing, radius, typography, layout, motion, sha
         Platform.OS === 'web'
           ? 'calc(112px + env(safe-area-inset-bottom))'
           : Math.max(layout.scrollBottomPadding, navBottomOffset(bottomInset, layout) + layout.bottomNavHeight + spacing.lg),
-      gap: spacing.lg,
+      gap: spacing.md,
     },
     greetingSection: {
       gap: spacing.xxs,
       // Pulls the greeting up under the header (the scroll gap alone is too loose).
-      marginTop: -spacing.sm,
+      marginTop: -spacing.xxs,
     },
     greeting: {
       fontSize: 30,

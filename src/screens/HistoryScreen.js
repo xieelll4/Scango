@@ -902,7 +902,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       ...typography.numeric,
     },
     sectionHeader: {
-      paddingTop: spacing.lg,
+      paddingTop: spacing.sm,
       paddingBottom: spacing.xs,
       backgroundColor: colors.background,
     },
