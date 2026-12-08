@@ -80,7 +80,7 @@ export default function HomeScreen({ navigation }) {
   const todayScans = useMemo(() => {
     const today = new Date();
     return scans.filter((item) => {
-      const timestamp = new Date(item.date || item.createdAt || 0);
+      const timestamp = new Date(item.createdAt || item.date || 0);
       return !Number.isNaN(timestamp.getTime()) && timestamp.toDateString() === today.toDateString();
     });
   }, [scans]);
@@ -264,7 +264,7 @@ export default function HomeScreen({ navigation }) {
                 <View key={item.id} style={styles.cardClip}>
                   <HistoryCard
                     item={item}
-                    timeLabel={formatRelativeTime(item.date || item.createdAt)}
+                    timeLabel={formatRelativeTime(item.createdAt || item.date)}
                     onPress={() => openResult(item)}
                   />
                 </View>

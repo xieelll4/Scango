@@ -505,7 +505,7 @@ export default function ResultScreen({ navigation, route }) {
     if (!medicinesConfirmed) {
       Alert.alert(
         'Check every medicine',
-        `Tick "I checked this medicine" on each medicine first (${confirmedCount(medications)} of ${medications.length} checked).`
+        `Tap "Mark as checked" on each medicine first (${confirmedCount(medications)} of ${medications.length} checked).`
       );
       return;
     }
@@ -1273,7 +1273,7 @@ export default function ResultScreen({ navigation, route }) {
 
                 {!medicinesConfirmed ? (
                   <Text style={[styles.tapHint, { color: theme.colors.amber }]}>
-                    {`Tick "I checked this medicine" on each medicine above to continue (${confirmedCount(medications)} of ${medications.length} checked).`}
+                    {`Tap "Mark as checked" on each medicine above to continue (${confirmedCount(medications)} of ${medications.length} checked).`}
                   </Text>
                 ) : null}
 

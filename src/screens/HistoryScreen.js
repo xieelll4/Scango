@@ -275,7 +275,7 @@ export default function HistoryScreen({ navigation, route }) {
     return history.filter((item) => {
       if (!matchesSearch(item, search)) return false;
       if (!effectiveRange.from && !effectiveRange.to) return true;
-      const timestamp = new Date(item.date || item.createdAt || 0).getTime();
+      const timestamp = new Date(item.createdAt || item.date || 0).getTime();
       if (Number.isNaN(timestamp)) return false;
       if (effectiveRange.from && timestamp < new Date(effectiveRange.from).getTime()) return false;
       if (effectiveRange.to && timestamp > new Date(effectiveRange.to).getTime() + 86400000) return false;
@@ -303,8 +303,8 @@ export default function HistoryScreen({ navigation, route }) {
     if (filters.sort === 'oldest') {
       return items.sort(
         (a, b) =>
-          new Date(a.date || a.createdAt || 0).getTime() -
-          new Date(b.date || b.createdAt || 0).getTime()
+          new Date(a.createdAt || a.date || 0).getTime() -
+          new Date(b.createdAt || b.date || 0).getTime()
       );
     }
     if (filters.sort === 'patient') {
@@ -316,15 +316,15 @@ export default function HistoryScreen({ navigation, route }) {
     }
     return items.sort(
       (a, b) =>
-        new Date(b.date || b.createdAt || 0).getTime() -
-        new Date(a.date || a.createdAt || 0).getTime()
+        new Date(b.createdAt || b.date || 0).getTime() -
+        new Date(a.createdAt || a.date || 0).getTime()
     );
   }, [filtered, filters.sort]);
 
   const sections = useMemo(() => {
     const groups = new Map();
     sorted.forEach((item) => {
-      const title = groupTitleFor(item.date || item.createdAt);
+      const title = groupTitleFor(item.createdAt || item.date);
       if (!groups.has(title)) groups.set(title, []);
       groups.get(title).push(item);
     });

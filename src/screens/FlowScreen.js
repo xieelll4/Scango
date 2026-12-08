@@ -14,7 +14,7 @@ import PillTabs from '../components/PillTabs';
 import { Skeleton } from '../components/Skeleton';
 
 const isToday = (item) => {
-  const date = new Date(item.date || item.createdAt || 0);
+  const date = new Date(item.createdAt || item.date || 0);
   return date.toDateString() === new Date().toDateString();
 };
 

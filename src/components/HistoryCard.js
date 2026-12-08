@@ -53,7 +53,7 @@ export default function HistoryCard({ item, onPress, timeLabel, title, subtitle,
 
   const patient = recordField(item, 'patientName') || 'Unknown patient';
   const prescriber = recordField(item, 'prescriber');
-  const time = timeLabel ?? formatTime(item.date || item.createdAt);
+  const time = timeLabel ?? formatTime(item.createdAt || item.date);
   const status = getStatusConfig(item.status || 'Needs Review', theme.colors);
   const look = STATUS_LOOK[item.status] || { tone: 'amber', icon: Clock };
   const tone = accents[look.tone];
