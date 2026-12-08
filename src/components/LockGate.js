@@ -146,7 +146,7 @@ export default function LockGate({ children, promptReady = true }) {
                 </Pressable>
                 {failed ? (
                   <Text style={styles.error} accessibilityRole="alert">
-                    Fingerprint not recognised. Try again.
+                    Not unlocked. Touch the fingerprint to try again.
                   </Text>
                 ) : null}
               </View>
