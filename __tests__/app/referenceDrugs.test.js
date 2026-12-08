@@ -9,7 +9,7 @@ const fields = (drugName, strength = '', frequency = '') => ({
 
 describe('reference medicine list', () => {
   test('has well over 100 medicines, each with a unique id and name', () => {
-    expect(SAMPLE_DRUGS.length).toBeGreaterThan(100);
+    expect(SAMPLE_DRUGS.length).toBeGreaterThan(180);
     expect(new Set(SAMPLE_DRUGS.map((d) => d.id)).size).toBe(SAMPLE_DRUGS.length);
     expect(new Set(SAMPLE_DRUGS.map((d) => d.genericName.toLowerCase())).size).toBe(SAMPLE_DRUGS.length);
   });
@@ -55,8 +55,26 @@ describe('finding the right medicine', () => {
     ['Chlorpheniramine', 'Chlorphenamine'],
     ['Solmux', 'Carbocisteine'],
     ['amox', 'Amoxicillin'],
+    ['Ibuprofen 400 mg', 'Ibuprofen'],
+    ['Alaxan FR', 'Ibuprofen + Paracetamol'],
+    ['Ascorbic Acid 500mg', 'Ascorbic Acid'],
+    ['Ascorbic Acid + Zinc', 'Ascorbic Acid + Zinc'],
+    ['Vildagliptin + Metformin', 'Vildagliptin + Metformin'],
+    ['Valsartan 80 mg', 'Valsartan'],
+    ['Erceflora', 'Bacillus Clausii'],
+    ['ORS', 'Oral Rehydration Salts'],
+    ['Glyburide 5 mg', 'Glibenclamide'],
+    ['Rifampicin 450mg', 'Rifampicin'],
+    ['Sinecod syrup', 'Butamirate'],
   ])('%s → %s', (written, expected) => {
     expect(findDrug(written)?.genericName).toBe(expected);
+  });
+
+  test('a newly added pair is flagged as an interaction', () => {
+    const now = Date.parse('2026-12-09T08:00:00Z');
+    const nitrate = { id: 'r1', createdAt: '2026-12-01T08:00:00Z', extracted: { drugName: { value: 'Isosorbide Mononitrate' } } };
+    const { results } = runSafetyChecks({ fields: fields('Sildenafil', '50 mg', 'once daily'), patientRecords: [nitrate], now });
+    expect(results.map((r) => r.title)).toContain('Interaction with Isosorbide Mononitrate');
   });
 
   test('a new medicine gets its own dose and interaction checks', () => {
