@@ -31,7 +31,7 @@ export default function Disclaimer({ compact = false, dismissible = true, messag
       accessible
       accessibilityLabel={`Verification notice: ${text}`}
     >
-      <Info size={16} color={theme.colors.amber} strokeWidth={theme.icon.strokeWidth} />
+      <Info size={16} color={theme.colors.text} strokeWidth={theme.icon.strokeWidth} />
       <Text style={[styles.text, compact && styles.compact]} numberOfLines={2}>
         {text}
       </Text>
@@ -58,7 +58,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       minHeight: 40,
       paddingLeft: spacing.sm,
       paddingVertical: spacing.xxs,
-      backgroundColor: colors.amberBg,
+      backgroundColor: colors.surface,
       borderRadius: radius.control,
     },
     compactContainer: {

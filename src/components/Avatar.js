@@ -31,7 +31,8 @@ function hashName(name) {
  */
 export default function Avatar({ name, size = 40 }) {
   const { colors, typography } = useAppTheme();
-  const tints = colors.avatarTints;
+  // Each name keeps one of the app's own colours: green, yellow or black.
+  const tints = [colors.pills.green, colors.pills.yellow, colors.pills.ink];
   const tint = tints[hashName(name) % tints.length];
 
   return (
