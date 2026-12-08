@@ -125,6 +125,7 @@ export default function FloatingNav({ state, navigation }) {
 
 const SCAN_SIZE = 56;
 const ICON_SIZE = 24;
+const TAB_SIZE = 48; // minimum touch width of an icon tab
 // The pill is dark in both themes, so its icons are light.
 const NAV_ACTIVE = '#FFFFFF';
 const NAV_IDLE = 'rgba(255,255,255,0.5)';
@@ -159,17 +160,19 @@ const createStyles = ({ colors, radius, layout, motion }) =>
       borderColor: 'rgba(255,255,255,0.08)',
       ...Shadow.nav,
     },
-    // Even spacing: every slot is its icon's width plus one equal share of
-    // the free space, and the two edges get half a share each. So the gap
-    // between any two neighbours, and at both ends, is the same, whether
-    // the neighbour is a 24 dp icon or the 56 dp Scan button.
-    edge: { flexGrow: 0.5, flexShrink: 1, flexBasis: 0 },
+    // Even spacing. Each icon tab starts at its 48 dp touch width (24 dp of
+    // that is padding around the icon); the Scan slot starts at the circle plus
+    // the same 24 dp; each end starts at half of it. Then every slot gets one
+    // equal share of the free space (the ends half a share). So the visible gap
+    // between any two neighbours, and at both ends, is the same, whether the
+    // neighbour is a 24 dp icon or the 56 dp Scan button.
+    edge: { flexGrow: 0.5, flexShrink: 1, flexBasis: (TAB_SIZE - ICON_SIZE) / 2 },
     // Icon tabs, with a small green dot under the active one.
     tab: {
       flexGrow: 1,
       flexShrink: 1,
-      flexBasis: ICON_SIZE,
-      minWidth: layout.touchTarget,
+      flexBasis: TAB_SIZE,
+      minWidth: TAB_SIZE,
       height: layout.bottomNavHeight - 8,
       alignItems: 'center',
       justifyContent: 'center',
@@ -186,13 +189,13 @@ const createStyles = ({ colors, radius, layout, motion }) =>
     tabPressed: { transform: [{ scale: 0.88 }] },
     dot: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: 'transparent' },
     dotActive: { backgroundColor: colors.tiles.green.bg },
-    // The round green Scan button sits in the middle of the pill. Its slot is
-    // wider than the circle by one share, so about 18 dp either side cannot be
-    // tapped, and Flow and History are not hit by mistake.
+    // The round green Scan button sits in the middle of the pill. Only the
+    // circle can be tapped; about 18 dp either side of it is a dead zone, so
+    // Flow and History are not hit by mistake.
     scanSlot: {
       flexGrow: 1,
       flexShrink: 1,
-      flexBasis: SCAN_SIZE,
+      flexBasis: SCAN_SIZE + TAB_SIZE - ICON_SIZE,
       height: '100%',
       alignItems: 'center',
       justifyContent: 'center',
