@@ -49,7 +49,7 @@ export function formatDose(mg) {
 function formIcon(form) {
   const name = form.toLowerCase();
   if (/inhaler|accuhaler|nebule/.test(name)) return Wind;
-  if (/injection|pen/.test(name)) return Syringe;
+  if (/injection|\bpen\b/.test(name)) return Syringe;
   if (/syrup|suspension|drops|solution/.test(name)) return Droplet;
   if (/cream|gel|ointment|spray/.test(name)) return SprayCan;
   if (/capsule/.test(name)) return Pill;
@@ -460,14 +460,14 @@ const createStyles = ({ colors, spacing, radius, typography }) =>
     statHint: { fontSize: 12 },
     section: { gap: spacing.xs },
     sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-    sectionTitle: { fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.text },
+    sectionTitle: { fontSize: typography.size.body, lineHeight: 22, fontWeight: typography.weight.bold, color: colors.text },
     sectionCount: {
       fontSize: 12,
       fontWeight: typography.weight.semibold,
       color: colors.muted,
       backgroundColor: colors.surface,
       paddingHorizontal: 8,
-      paddingVertical: 1,
+      lineHeight: 20,
       borderRadius: radius.full,
       overflow: 'hidden',
       ...typography.numeric,
