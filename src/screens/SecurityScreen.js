@@ -66,7 +66,7 @@ export default function SecurityScreen({ navigation }) {
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Header title="Security" onBack={() => navigation.goBack()} embedded />
-        <Text style={styles.lead}>Control who can sign off and open the app on this device.</Text>
+        <Text style={styles.lead}>Control who can sign off prescriptions on this device.</Text>
 
         <Card style={styles.listCard}>
           <View style={styles.row}>

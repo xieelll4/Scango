@@ -14,7 +14,7 @@ function runningLabel() {
     const reason = String(Updates.emergencyLaunchReason || '').slice(0, 120);
     return `Original version (the last update failed to start${reason ? `: ${reason}` : ''})`;
   }
-  if (Updates.isEmbeddedLaunch || !Updates.updateId) return 'Original version (no update installed yet)';
+  if (Updates.isEmbeddedLaunch || !Updates.updateId) return 'Built-in version (no newer update yet)';
   const when = Updates.createdAt
     ? Updates.createdAt.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
     : '';
