@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { KeyRound, ShieldCheck } from 'lucide-react-native';
+import { Fingerprint, KeyRound, ShieldCheck } from 'lucide-react-native';
 import { useAppTheme } from '../theme/colors';
 import Header from '../components/Header';
 import Card from '../components/Card';
@@ -12,8 +12,9 @@ import Toast from '../components/Toast';
 import { useProfile } from '../hooks/useProfile';
 import { sessionService } from '../services/sessionService';
 import { isEncryptionAvailable } from '../services/secureStorage';
+import { lockService } from '../services/lockService';
 
-/** Sign-off PIN and storage encryption, in one place. */
+/** Fingerprint lock, sign-off PIN and storage encryption, in one place. */
 export default function SecurityScreen({ navigation }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
@@ -22,16 +23,39 @@ export default function SecurityScreen({ navigation }) {
   const currentPinRef = useRef('');
   const [toast, setToast] = useState(null);
   const [encrypted, setEncrypted] = useState(null);
+  const [lockEnabled, setLockEnabled] = useState(false);
+  const [lockCapability, setLockCapability] = useState(null);
+  const [lockBusy, setLockBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
-    isEncryptionAvailable().then((isEncrypted) => {
-      if (active) setEncrypted(isEncrypted);
-    });
+    Promise.all([isEncryptionAvailable(), lockService.getSettings(), lockService.getCapability()]).then(
+      ([isEncrypted, settings, capability]) => {
+        if (!active) return;
+        setEncrypted(isEncrypted);
+        setLockEnabled(settings.lockEnabled);
+        setLockCapability(capability);
+      }
+    );
     return () => {
       active = false;
     };
   }, []);
+
+  const toggleLock = async (next) => {
+    setLockBusy(true);
+    try {
+      const changed = await lockService.setLockEnabled(next);
+      if (changed) {
+        setLockEnabled(next);
+        setToast({ id: Date.now(), message: next ? 'Fingerprint lock is on.' : 'Fingerprint lock is off.' });
+      }
+    } catch (error) {
+      setToast({ id: Date.now(), message: error?.message || 'Fingerprint lock could not be changed.' });
+    } finally {
+      setLockBusy(false);
+    }
+  };
 
   // PIN: set (new), change (current, then new) or remove (current).
   const startPin = (remove = false) => {
@@ -66,9 +90,32 @@ export default function SecurityScreen({ navigation }) {
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Header title="Security" onBack={() => navigation.goBack()} embedded />
-        <Text style={styles.lead}>Control who can sign off prescriptions on this device.</Text>
+        <Text style={styles.lead}>Control who can open the app and sign off prescriptions on this device.</Text>
 
         <Card style={styles.listCard}>
+          <View style={styles.row}>
+            <IconTile icon={Fingerprint} tone="green" />
+            <View style={styles.copy}>
+              <Text style={styles.title}>Fingerprint lock</Text>
+              <Text style={styles.subtitle}>
+                {lockCapability && !lockCapability.supported
+                  ? lockCapability.reason
+                  : lockEnabled
+                    ? 'On · fingerprint needed to open the app'
+                    : 'Off · anyone with this phone can open the app'}
+              </Text>
+            </View>
+            <Switch
+              value={lockEnabled && Boolean(lockCapability?.supported)}
+              onValueChange={(next) => void toggleLock(next)}
+              disabled={lockBusy || !lockCapability?.supported}
+              trackColor={{ true: theme.colors.primary, false: theme.colors.border }}
+              accessibilityLabel="Fingerprint lock"
+            />
+          </View>
+
+          <View style={styles.divider} />
+
           <View style={styles.row}>
             <IconTile icon={KeyRound} tone="violet" />
             <View style={styles.copy}>
@@ -99,7 +146,9 @@ export default function SecurityScreen({ navigation }) {
         </Card>
 
         <Text style={styles.note}>
-          The sign-off PIN is asked for each time a prescription is signed off, so only you can sign as you.
+          Fingerprint lock asks for your fingerprint when the app opens, and again after it has been in the background
+          for 30 seconds. If your finger is not recognised, you can use your phone PIN instead. The sign-off PIN is
+          asked for each time a prescription is signed off.
         </Text>
       </ScrollView>
 

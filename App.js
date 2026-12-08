@@ -12,6 +12,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { AppThemeProvider, useAppTheme, useThemeVariables } from './src/theme/colors';
 import FloatingNav from './src/components/FloatingNav';
 import ErrorBoundary from './src/components/ErrorBoundary';
+import LockGate from './src/components/LockGate';
 import LoadingScreen from './src/components/LoadingScreen';
 import OpeningScreen from './src/components/OpeningScreen';
 import { sessionService } from './src/services/sessionService';
@@ -192,6 +193,7 @@ function AppContent() {
       <SafeAreaProvider>
         <StatusBar style={theme.isDark ? 'light' : 'dark'} />
         <ErrorBoundary>
+          <LockGate promptReady={openingComplete}>
           <NavigationContainer
             theme={navigationTheme}
             linking={linking}
@@ -222,6 +224,7 @@ function AppContent() {
               <Stack.Screen name="NotFound" component={NotFoundScreen} />
             </Stack.Navigator>
           </NavigationContainer>
+          </LockGate>
         </ErrorBoundary>
       </SafeAreaProvider>
       {/* Hidden; reads prescription photos on the phone once a scan asks for it. */}
