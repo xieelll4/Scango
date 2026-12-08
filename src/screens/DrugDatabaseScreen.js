@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Modal,
   Platform,
   ScrollView,
   StyleSheet,
@@ -11,22 +10,22 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
-  AlertTriangle,
   ChevronRight,
   Download,
   FileUp,
   Pill as PillIcon,
   RotateCcw,
   Search as SearchIcon,
-  ShieldAlert,
   X,
 } from 'lucide-react-native';
-import { Shadow, useAppTheme } from '../theme/colors';
+import { useAppTheme } from '../theme/colors';
 import AppHeader from '../components/AppHeader';
 import Card from '../components/Card';
 import EmptyState from '../components/EmptyState';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Toast from '../components/Toast';
+import IconTile from '../components/IconTile';
+import DrugDetailSheet, { toneFor } from '../components/DrugDetailSheet';
 import {
   formularyToCsv,
   getCategories,
@@ -38,7 +37,6 @@ import {
   subscribeDrugs,
 } from '../data/drugRegistry';
 import { localDate, pickTextFile, saveTextFile } from '../utils/backupFiles';
-import { FILL } from '../theme/fill';
 
 export default function DrugDatabaseScreen({ navigation }) {
   const theme = useAppTheme();
@@ -46,7 +44,13 @@ export default function DrugDatabaseScreen({ navigation }) {
   const [search, setSearch] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [category, setCategory] = useState('All');
-  const [selectedDrug, setSelectedDrug] = useState(null);
+  // Opened drugs, newest last, so linked medicines can go back.
+  const [detailStack, setDetailStack] = useState([]);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const openDrug = (drug) => {
+    setDetailStack([drug]);
+    setDetailOpen(true);
+  };
   const [source, setSource] = useState(getSource);
   const [pendingImport, setPendingImport] = useState(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -239,11 +243,12 @@ export default function DrugDatabaseScreen({ navigation }) {
                 {index > 0 ? <View style={styles.divider} /> : null}
                 <TouchableOpacity
                   style={styles.row}
-                  onPress={() => setSelectedDrug(drug)}
+                  onPress={() => openDrug(drug)}
                   accessibilityRole="button"
                   accessibilityLabel={`${drug.genericName}, ${drug.brandName || 'generic'}`}
                   activeOpacity={0.6}
                 >
+                  <IconTile icon={PillIcon} tone={toneFor(drug.category)} size={40} />
                   <View style={styles.info}>
                     <Text style={styles.genericName} numberOfLines={1}>
                       {drug.genericName}
@@ -252,8 +257,8 @@ export default function DrugDatabaseScreen({ navigation }) {
                       {[drug.brandName, drug.strengths.join(' · ')].filter(Boolean).join(' · ')}
                     </Text>
                   </View>
-                  <View style={styles.categoryTag}>
-                    <Text style={styles.categoryLabel} numberOfLines={1}>
+                  <View style={[styles.categoryTag, { backgroundColor: theme.colors.accents[toneFor(drug.category)].bg }]}>
+                    <Text style={[styles.categoryLabel, { color: theme.colors.accents[toneFor(drug.category)].fg }]} numberOfLines={1}>
                       {drug.category}
                     </Text>
                   </View>
@@ -265,82 +270,16 @@ export default function DrugDatabaseScreen({ navigation }) {
         )}
       </ScrollView>
 
-      <Modal
-        visible={Boolean(selectedDrug)}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setSelectedDrug(null)}
-        accessibilityViewIsModal
-      >
-        <View style={styles.modalOverlay}>
-          <TouchableOpacity
-            style={styles.backdrop}
-            onPress={() => setSelectedDrug(null)}
-            accessibilityLabel="Close drug details"
-          />
-          <View style={styles.modal}>
-            <View style={styles.modalHeader}>
-              <View style={styles.modalTitleWrap}>
-                <Text style={styles.modalTitle} numberOfLines={2}>
-                  {selectedDrug?.genericName}
-                </Text>
-                {selectedDrug?.brandName || selectedDrug?.category ? (
-                  <Text style={styles.modalSubtitle} numberOfLines={1}>
-                    {[selectedDrug?.brandName, selectedDrug?.category].filter(Boolean).join(' · ')}
-                  </Text>
-                ) : null}
-              </View>
-              <TouchableOpacity
-                style={styles.closeButton}
-                onPress={() => setSelectedDrug(null)}
-                accessibilityRole="button"
-                accessibilityLabel="Close drug details"
-                activeOpacity={0.9}
-              >
-                <X size={theme.icon.size} color={theme.colors.muted} strokeWidth={theme.icon.strokeWidth} />
-              </TouchableOpacity>
-            </View>
-            <ScrollView contentContainerStyle={styles.modalContent} showsVerticalScrollIndicator={false}>
-              <Text style={[styles.detailLabel, styles.firstDetailLabel]}>Common dosages</Text>
-              <Text style={styles.detailValue}>
-                {(selectedDrug?.commonDosages || []).join('\n') || 'No dosages listed.'}
-              </Text>
-              <Text style={styles.detailLabel}>Available strengths</Text>
-              <Text style={styles.detailValue}>{(selectedDrug?.strengths || []).join(', ')}</Text>
-              <Text style={styles.detailLabel}>Dosage forms</Text>
-              <Text style={styles.detailValue}>{(selectedDrug?.dosageForms || []).join(', ')}</Text>
-
-              <View style={[styles.warningBlock, styles.warningAccent]}>
-                <View style={styles.warningHeader}>
-                  <AlertTriangle size={16} color={theme.colors.amber} strokeWidth={theme.icon.strokeWidth} />
-                  <Text style={[styles.warningTitle, styles.amberTitle]}>Possible interactions</Text>
-                </View>
-                {(selectedDrug?.interactions || []).map((warning) => (
-                  <Text key={warning} style={styles.warningItem}>
-                    • {warning}
-                  </Text>
-                ))}
-              </View>
-
-              <View style={[styles.warningBlock, styles.dangerAccent]}>
-                <View style={styles.warningHeader}>
-                  <ShieldAlert size={16} color={theme.colors.red} strokeWidth={theme.icon.strokeWidth} />
-                  <Text style={[styles.warningTitle, styles.dangerTitle]}>Allergy alerts</Text>
-                </View>
-                {(selectedDrug?.allergies || []).map((warning) => (
-                  <Text key={warning} style={styles.warningItem}>
-                    • {warning}
-                  </Text>
-                ))}
-              </View>
-
-              <Text style={styles.modalDisclaimer}>
-                Reference information only. Verify against current formularies and the patient record.
-              </Text>
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
+      <DrugDetailSheet
+        visible={detailOpen}
+        drug={detailStack[detailStack.length - 1] || null}
+        drugs={drugs}
+        canGoBack={detailStack.length > 1}
+        backLabel={detailStack[detailStack.length - 2]?.genericName}
+        onBack={() => setDetailStack((stack) => stack.slice(0, -1))}
+        onOpenDrug={(next) => setDetailStack((stack) => [...stack, next])}
+        onClose={() => setDetailOpen(false)}
+      />
       <ConfirmDialog
         visible={Boolean(pendingImport)}
         title="Use this formulary?"
@@ -507,98 +446,5 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       lineHeight: typography.lineHeight.caption,
       fontWeight: typography.weight.medium,
       color: colors.textSecondary,
-    },
-    modalOverlay: {
-      ...FILL,
-      backgroundColor: colors.overlay,
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: spacing.md,
-    },
-    backdrop: { ...FILL },
-    modal: {
-      width: '100%',
-      maxWidth: 420,
-      maxHeight: '86%',
-      backgroundColor: colors.elevated,
-      borderRadius: radius.sheet,
-      ...Shadow.nav,
-    },
-    modalHeader: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'flex-start',
-      paddingLeft: spacing.lg,
-      paddingRight: spacing.xs,
-      paddingTop: spacing.md,
-      paddingBottom: spacing.xs,
-    },
-    modalTitleWrap: { flex: 1, gap: 2, paddingTop: spacing.xs },
-    modalTitle: {
-      fontSize: 22,
-      lineHeight: 28,
-      fontWeight: typography.weight.bold,
-      letterSpacing: typography.tracking.snug,
-      color: colors.text,
-    },
-    modalSubtitle: {
-      fontSize: typography.size.small,
-      color: colors.muted,
-    },
-    closeButton: {
-      width: layout.touchTarget,
-      height: layout.touchTarget,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: radius.full,
-    },
-    modalContent: {
-      paddingHorizontal: spacing.lg,
-      paddingBottom: spacing.lg,
-    },
-    detailLabel: {
-      fontSize: typography.size.caption,
-      fontWeight: typography.weight.semibold,
-      color: colors.muted,
-      marginTop: spacing.md,
-      marginBottom: spacing.xxs,
-    },
-    firstDetailLabel: { marginTop: spacing.xs },
-    detailValue: {
-      fontSize: typography.size.body,
-      color: colors.text,
-      lineHeight: typography.lineHeight.body,
-    },
-    warningBlock: {
-      marginTop: spacing.md,
-      padding: spacing.sm,
-      borderRadius: radius.control,
-    },
-    warningAccent: { backgroundColor: colors.amberBg },
-    dangerAccent: { backgroundColor: colors.redBg },
-    warningHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs,
-      marginBottom: spacing.xxs,
-    },
-    warningTitle: {
-      fontSize: typography.size.small,
-      fontWeight: typography.weight.semibold,
-      color: colors.text,
-    },
-    amberTitle: { color: colors.amber },
-    dangerTitle: { color: colors.red },
-    warningItem: {
-      fontSize: typography.size.small,
-      color: colors.text,
-      lineHeight: typography.lineHeight.small,
-      marginTop: spacing.xxs,
-    },
-    modalDisclaimer: {
-      fontSize: typography.size.caption,
-      lineHeight: typography.lineHeight.caption,
-      color: colors.muted,
-      marginTop: spacing.md,
     },
   });
