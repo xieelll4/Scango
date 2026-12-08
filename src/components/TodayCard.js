@@ -1,87 +1,146 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { CalendarDays, CircleCheck, Clock, Flag } from 'lucide-react-native';
+import { ArrowUpRight, CircleCheck, Clock, Flag } from 'lucide-react-native';
 import { useAppTheme } from '../theme/colors';
 import { useT } from '../i18n';
+import { isPending } from '../utils/statusUtils';
+
+const DAYS = 7;
+const CHART_HEIGHT = 92;
+const MIN_BAR = 8;
+
+const dayKey = (date) => date.toDateString();
+
+/** The last seven days, oldest first, with each day's scans counted by status. */
+function lastWeek(scans) {
+  const days = [];
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  for (let back = DAYS - 1; back >= 0; back -= 1) {
+    const date = new Date(start);
+    date.setDate(start.getDate() - back);
+    days.push({ date, key: dayKey(date), Total: 0, Reviewed: 0, Pending: 0, Flagged: 0 });
+  }
+  const byKey = new Map(days.map((day) => [day.key, day]));
+  scans.forEach((item) => {
+    const when = new Date(item.createdAt || item.date || 0);
+    if (Number.isNaN(when.getTime())) return;
+    const day = byKey.get(dayKey(when));
+    if (!day) return;
+    day.Total += 1;
+    if (item.status === 'Reviewed') day.Reviewed += 1;
+    else if (item.status === 'Flagged') day.Flagged += 1;
+    else if (isPending(item)) day.Pending += 1;
+  });
+  return days;
+}
 
 /**
- * Today's scans on Home, in the same bento style as the tiles above it: the
- * total, a segmented bar, and one small tile per status that opens History
- * filtered to it.
+ * This week's scans on Home: one bar per day with today picked, the picked
+ * day's total, and its status pills, which open History filtered.
  *
  * @param {{
- *   counts: { Total: number; Reviewed: number; Pending: number; Flagged: number };
- *   onOpen: (status: 'Reviewed' | 'Pending' | 'Flagged') => void;
+ *   scans: Array<Record<string, any>>;
+ *   onOpen: (status: 'All' | 'Reviewed' | 'Pending' | 'Flagged') => void;
  * }} props
  */
-export default function TodayCard({ counts, onOpen }) {
+export default function TodayCard({ scans, onOpen }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const t = useT();
   const { accents, tiles } = theme.colors;
+  const days = useMemo(() => lastWeek(scans), [scans]);
+  const [picked, setPicked] = useState(DAYS - 1);
+  const day = days[picked] || days[DAYS - 1];
+  const isToday = picked === DAYS - 1;
+  const max = Math.max(1, ...days.map((item) => item.Total));
+  const weekTotal = days.reduce((sum, item) => sum + item.Total, 0);
 
-  const parts = [
-    { key: 'Reviewed', label: t('stats.reviewed'), Icon: CircleCheck, tone: accents.green, bar: accents.green.solid },
-    { key: 'Pending', label: t('stats.toReview'), Icon: Clock, tone: accents.yellow, bar: tiles.amber.bg },
-    { key: 'Flagged', label: t('stats.flagged'), Icon: Flag, tone: accents.rose, bar: accents.rose.solid },
+  const heading = isToday
+    ? t('stats.today')
+    : day.date.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+  const statuses = [
+    { key: 'Reviewed', label: t('stats.reviewed'), Icon: CircleCheck, tone: accents.green },
+    { key: 'Pending', label: t('stats.toReview'), Icon: Clock, tone: accents.yellow },
+    { key: 'Flagged', label: t('stats.flagged'), Icon: Flag, tone: accents.rose },
   ];
-  const done = counts.Total ? Math.round((counts.Reviewed / counts.Total) * 100) : 0;
-  const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 
   return (
     <View style={styles.card}>
-      <View
-        style={styles.head}
-        accessible
-        accessibilityLabel={`${t('stats.today')}: ${counts.Total} scanned, ${done}% reviewed`}
-      >
+      <View style={styles.head}>
         <View style={styles.headCopy}>
-          <Text style={styles.eyebrow}>{t('stats.today')}</Text>
+          <Text style={styles.eyebrow} numberOfLines={1}>
+            {heading}
+          </Text>
           <View style={styles.totalRow}>
-            <Text style={styles.total}>{counts.Total}</Text>
-            <Text style={styles.totalUnit}>{counts.Total === 1 ? 'prescription' : 'prescriptions'}</Text>
+            <Text style={styles.total}>{day.Total}</Text>
+            <Text style={styles.totalUnit}>scanned</Text>
           </View>
         </View>
-        <View style={styles.datePill}>
-          <CalendarDays size={14} color={tiles.ink.fg} strokeWidth={2.2} />
-          <Text style={styles.dateText}>{dateLabel}</Text>
-        </View>
+        <Pressable
+          style={({ pressed }) => [styles.open, pressed && styles.pressed]}
+          onPress={() => onOpen('All')}
+          accessibilityRole="button"
+          accessibilityLabel="Open History"
+        >
+          <ArrowUpRight size={18} color={tiles.ink.fg} strokeWidth={2.4} />
+        </Pressable>
       </View>
 
-      <View style={styles.barRow}>
-        <View style={styles.bar}>
-          {counts.Total ? (
-            parts
-              .filter((part) => counts[part.key] > 0)
-              .map((part) => (
-                <View key={part.key} style={[styles.segment, { flex: counts[part.key], backgroundColor: part.bar }]} />
-              ))
-          ) : (
-            <View style={styles.segmentEmpty} />
-          )}
-        </View>
-        <Text style={styles.percent}>{done}%</Text>
-      </View>
-
-      <View style={styles.tiles}>
-        {parts.map(({ key, label, Icon, tone }) => (
+      <View style={styles.pills}>
+        {statuses.map(({ key, label, Icon, tone }) => (
           <Pressable
             key={key}
-            style={({ pressed, hovered }) => [styles.tile, (pressed || hovered) && styles.pressed]}
+            style={({ pressed }) => [styles.pill, { backgroundColor: tone.bg }, pressed && styles.pressed]}
             onPress={() => onOpen(key)}
             accessibilityRole="button"
-            accessibilityLabel={`${counts[key]} ${label}`}
+            accessibilityLabel={`${day[key]} ${label}`}
             accessibilityHint="Opens History with this filter"
           >
-            <View style={[styles.tileIcon, { backgroundColor: tone.bg }]}>
-              <Icon size={16} color={tone.fg} strokeWidth={2.4} />
-            </View>
-            <Text style={styles.tileValue}>{counts[key]}</Text>
-            <Text style={styles.tileLabel} numberOfLines={1}>
+            <Icon size={13} color={tone.fg} strokeWidth={2.4} />
+            <Text style={[styles.pillValue, { color: tone.fg }]}>{day[key]}</Text>
+            <Text style={[styles.pillLabel, { color: tone.fg }]} numberOfLines={1}>
               {label}
             </Text>
           </Pressable>
         ))}
+      </View>
+
+      <View style={styles.chart} accessibilityLabel={`${weekTotal} scanned in the last 7 days`}>
+        {days.map((item, index) => {
+          const selected = index === picked;
+          const height = item.Total ? Math.max(MIN_BAR * 2, (item.Total / max) * CHART_HEIGHT) : MIN_BAR;
+          const weekday = item.date.toLocaleDateString(undefined, { weekday: 'short' });
+          return (
+            <Pressable
+              key={item.key}
+              style={styles.column}
+              onPress={() => setPicked(index)}
+              accessibilityRole="button"
+              accessibilityLabel={`${weekday}: ${item.Total} scanned`}
+              accessibilityState={{ selected }}
+            >
+              <View style={styles.plot}>
+                {selected ? (
+                  <View style={styles.bubble}>
+                    <Text style={styles.bubbleText}>{item.Total}</Text>
+                  </View>
+                ) : null}
+                <View
+                  style={[
+                    styles.bar,
+                    { height },
+                    item.Total ? { backgroundColor: accents.green.bg } : styles.barEmpty,
+                    selected && { backgroundColor: tiles.green.bg },
+                  ]}
+                />
+              </View>
+              <Text style={[styles.dayLabel, selected && styles.dayLabelSelected]} numberOfLines={1}>
+                {index === DAYS - 1 ? 'Today' : weekday.slice(0, 3)}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
@@ -106,62 +165,50 @@ const createStyles = ({ colors, spacing, radius, typography, motion }) =>
     },
     totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 2 },
     total: {
-      fontSize: 34,
-      lineHeight: 40,
+      fontSize: 40,
+      lineHeight: 46,
       fontWeight: typography.weight.bold,
-      letterSpacing: -1,
+      letterSpacing: -1.2,
       color: colors.text,
       ...typography.numeric,
     },
-    totalUnit: { fontSize: typography.size.small, fontWeight: typography.weight.semibold, color: colors.textSecondary },
-    datePill: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      height: 32,
-      paddingHorizontal: 12,
-      borderRadius: radius.full,
-      backgroundColor: colors.tiles.ink.bg,
-    },
-    dateText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.tiles.ink.fg },
-    barRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    bar: { flex: 1, flexDirection: 'row', gap: 4, height: 12 },
-    segment: { height: 12, borderRadius: 6 },
-    segmentEmpty: { flex: 1, height: 12, borderRadius: 6, backgroundColor: colors.surfaceMuted },
-    percent: {
-      minWidth: 40,
-      textAlign: 'right',
-      fontSize: typography.size.small,
-      fontWeight: typography.weight.bold,
-      color: colors.text,
-      ...typography.numeric,
-    },
-    tiles: { flexDirection: 'row', gap: spacing.xs },
-    tile: {
-      flex: 1,
-      minWidth: 0,
-      padding: spacing.sm,
-      gap: 2,
-      borderRadius: 18,
-      backgroundColor: colors.elevated,
-      ...(Platform.OS === 'web' ? motion.webTransition : null),
-    },
-    pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-    tileIcon: {
-      width: 30,
-      height: 30,
-      borderRadius: 10,
+    totalUnit: { fontSize: typography.size.body, fontWeight: typography.weight.semibold, color: colors.textSecondary },
+    open: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: spacing.xs,
+      backgroundColor: colors.tiles.ink.bg,
+      ...(Platform.OS === 'web' ? motion.webTransition : null),
     },
-    tileValue: {
-      fontSize: 22,
-      lineHeight: 26,
-      fontWeight: typography.weight.bold,
-      letterSpacing: -0.5,
-      color: colors.text,
-      ...typography.numeric,
+    pressed: { opacity: 0.8, transform: [{ scale: 0.97 }] },
+    pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -spacing.xs },
+    pill: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      height: 30,
+      paddingHorizontal: 10,
+      borderRadius: radius.full,
     },
-    tileLabel: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted },
+    pillValue: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, ...typography.numeric },
+    pillLabel: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold },
+    chart: { flexDirection: 'row', gap: 8, alignItems: 'flex-end' },
+    column: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6 },
+    plot: { width: '100%', height: CHART_HEIGHT + 30, justifyContent: 'flex-end', alignItems: 'center', gap: 6 },
+    bar: { width: '100%', maxWidth: 34, borderRadius: 10 },
+    barEmpty: { backgroundColor: colors.surfaceMuted },
+    bubble: {
+      minWidth: 26,
+      height: 24,
+      paddingHorizontal: 8,
+      borderRadius: 12,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.tiles.ink.bg,
+    },
+    bubbleText: { fontSize: 12, fontWeight: typography.weight.bold, color: colors.tiles.ink.fg, ...typography.numeric },
+    dayLabel: { fontSize: 12, fontWeight: typography.weight.medium, color: colors.muted },
+    dayLabelSelected: { fontWeight: typography.weight.bold, color: colors.text },
   });

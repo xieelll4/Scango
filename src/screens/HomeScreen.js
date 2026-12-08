@@ -162,7 +162,7 @@ export default function HomeScreen({ navigation }) {
           onReview={() => showHistory('Pending')}
         />
 
-        {!loading && todayCounts.Total > 0 ? <TodayCard counts={todayCounts} onOpen={showHistory} /> : null}
+        {!loading && scans.length > 0 ? <TodayCard scans={scans} onOpen={showHistory} /> : null}
 
         {refills.length ? (
           <View style={styles.section}>
