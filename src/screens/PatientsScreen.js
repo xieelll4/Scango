@@ -108,7 +108,7 @@ export default function PatientsScreen({ navigation }) {
     });
   }, [patients, query, view]);
 
-  const { accents } = theme.colors;
+  const { pills } = theme.colors;
   const viewOptions = [
     { value: 'all', label: 'All', count: patients?.length ?? 0 },
     { value: 'review', label: t('stats.toReview'), count: counts.review },
@@ -219,22 +219,22 @@ export default function PatientsScreen({ navigation }) {
                     </View>
                     <View style={styles.badges}>
                       {patient.toReview ? (
-                        <View style={[styles.badge, { backgroundColor: accents.amber.bg }]}>
-                          <Clock3 size={12} color={accents.amber.fg} strokeWidth={2.4} />
-                          <Text style={[styles.badgeText, { color: accents.amber.fg }]}>{patient.toReview} to review</Text>
+                        <View style={[styles.badge, { backgroundColor: pills.yellow.bg }]}>
+                          <Clock3 size={12} color={pills.yellow.fg} strokeWidth={2.4} />
+                          <Text style={[styles.badgeText, { color: pills.yellow.fg }]}>{patient.toReview} to review</Text>
                         </View>
                       ) : null}
                       {patient.alertCount ? (
-                        <View style={[styles.badge, { backgroundColor: accents.rose.bg }]}>
-                          <AlertTriangle size={12} color={accents.rose.fg} strokeWidth={2.4} />
-                          <Text style={[styles.badgeText, { color: accents.rose.fg }]}>
+                        <View style={[styles.badge, { backgroundColor: pills.ink.bg }]}>
+                          <AlertTriangle size={12} color={pills.ink.fg} strokeWidth={2.4} />
+                          <Text style={[styles.badgeText, { color: pills.ink.fg }]}>
                             {patient.alertCount} {patient.alertCount === 1 ? 'alert' : 'alerts'}
                           </Text>
                         </View>
                       ) : !patient.toReview ? (
-                        <View style={[styles.badge, { backgroundColor: accents.green.bg }]}>
-                          <CheckCircle2 size={12} color={accents.green.fg} strokeWidth={2.4} />
-                          <Text style={[styles.badgeText, { color: accents.green.fg }]}>All clear</Text>
+                        <View style={[styles.badge, { backgroundColor: pills.green.bg }]}>
+                          <CheckCircle2 size={12} color={pills.green.fg} strokeWidth={2.4} />
+                          <Text style={[styles.badgeText, { color: pills.green.fg }]}>All clear</Text>
                         </View>
                       ) : null}
                     </View>

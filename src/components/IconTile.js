@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useAppTheme } from '../theme/colors';
+import { pillFor, useAppTheme } from '../theme/colors';
 
 /**
  * A row icon on a small rounded, tinted tile (used in Settings and lists).
@@ -13,10 +13,8 @@ import { useAppTheme } from '../theme/colors';
  */
 export default function IconTile({ icon: Icon, tone = 'neutral', size = 36 }) {
   const { colors } = useAppTheme();
-  const pair =
-    tone === 'neutral'
-      ? { bg: colors.surfaceMuted, fg: colors.text }
-      : colors.accents[tone] || colors.accents.green;
+  // Solid app colours: green, yellow or black (neutral stays soft grey).
+  const pair = pillFor(colors, tone);
   return (
     <View
       style={{

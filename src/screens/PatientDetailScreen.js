@@ -19,7 +19,8 @@ import { getDrugs } from '../data/drugRegistry';
 import { refillInfo, refillLabel } from '../utils/refills';
 import { useT } from '../i18n';
 
-const MEDICINE_TONES = ['green', 'yellow', 'blue', 'violet', 'teal'];
+// The app's own colours, in turn: green, yellow, black.
+const MEDICINE_TONES = ['green', 'yellow', 'ink'];
 
 /** The latest record of each medicine, newest first. */
 function currentMedicines(records) {
@@ -100,7 +101,7 @@ export default function PatientDetailScreen({ navigation, route }) {
   };
 
   const name = patient?.name || fallbackName;
-  const { accents, tiles } = theme.colors;
+  const { accents, tiles, pills } = theme.colors;
   const hero = tiles.green;
   const importantAlerts = alerts.filter((alert) => alert.level === 'high').length;
   const medicines = useMemo(() => (patient ? currentMedicines(patient.records) : []), [patient]);
@@ -204,7 +205,7 @@ export default function PatientDetailScreen({ navigation, route }) {
                 contentContainerStyle={styles.medRow}
               >
                 {medicines.map((record, index) => {
-                  const tone = accents[MEDICINE_TONES[index % MEDICINE_TONES.length]];
+                  const tone = pills[MEDICINE_TONES[index % MEDICINE_TONES.length]];
                   const drug = recordField(record, 'drugName');
                   const detail = [recordField(record, 'strength'), recordField(record, 'dosageForm')].filter(Boolean).join(' · ');
                   const frequency = recordField(record, 'frequency');
@@ -213,18 +214,18 @@ export default function PatientDetailScreen({ navigation, route }) {
                   return (
                     <PressableScale
                       key={record.id}
-                      style={[styles.med, { backgroundColor: tone.bg }]}
+                      style={[styles.med, { backgroundColor: theme.colors.surface }]}
                       onPress={() => navigation.navigate('Result', { record })}
                       accessibilityRole="button"
                       accessibilityLabel={[drug, detail, frequency, refill ? refillLabel(t, refill.daysLeft) : null]
                         .filter(Boolean)
                         .join(', ')}
                     >
-                      <View style={[styles.medIcon, { backgroundColor: tone.solid }]}>
-                        <Pill size={18} color="#FFFFFF" strokeWidth={2.2} />
+                      <View style={[styles.medIcon, { backgroundColor: tone.bg }]}>
+                        <Pill size={18} color={tone.fg} strokeWidth={2.2} />
                       </View>
                       <View style={styles.medCopy}>
-                        <Text style={[styles.medName, { color: tone.fg }]} numberOfLines={1}>
+                        <Text style={[styles.medName, { color: theme.colors.text }]} numberOfLines={1}>
                           {drug}
                         </Text>
                         {detail ? (
@@ -244,7 +245,7 @@ export default function PatientDetailScreen({ navigation, route }) {
                             <View
                               style={[
                                 styles.fill,
-                                { width: `${Math.max(6, left * 100)}%`, backgroundColor: refill.due ? accents.rose.solid : tone.solid },
+                                { width: `${Math.max(6, left * 100)}%`, backgroundColor: refill.due ? accents.rose.solid : tiles.green.bg },
                               ]}
                             />
                           </View>
@@ -298,8 +299,8 @@ export default function PatientDetailScreen({ navigation, route }) {
                   </>
                 ) : (
                   <View style={styles.allergyRow}>
-                    <View style={[styles.allergyIcon, { backgroundColor: allergies.length ? accents.rose.bg : accents.green.bg }]}>
-                      <ShieldAlert size={20} color={allergies.length ? accents.rose.fg : accents.green.fg} strokeWidth={2} />
+                    <View style={[styles.allergyIcon, { backgroundColor: allergies.length ? pills.ink.bg : pills.green.bg }]}>
+                      <ShieldAlert size={20} color={allergies.length ? pills.ink.fg : pills.green.fg} strokeWidth={2} />
                     </View>
                     {allergies.length ? (
                       <View style={styles.chips}>
@@ -340,8 +341,8 @@ export default function PatientDetailScreen({ navigation, route }) {
                         subtitle={[recordField(record, 'dosageForm'), prescriber].filter(Boolean).join(' · ')}
                         timeLabel={shortDay(recordTime(record))}
                         leading={
-                          <View style={[styles.pillIcon, { backgroundColor: accents.teal.bg }]}>
-                            <Pill size={20} color={accents.teal.fg} strokeWidth={2} />
+                          <View style={[styles.pillIcon, { backgroundColor: pills.green.bg }]}>
+                            <Pill size={20} color={pills.green.fg} strokeWidth={2} />
                           </View>
                         }
                         onPress={() => navigation.navigate('Result', { record })}
@@ -487,9 +488,9 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       paddingHorizontal: spacing.sm,
       paddingVertical: 6,
       borderRadius: radius.full,
-      backgroundColor: colors.redBg,
+      backgroundColor: colors.pills.ink.bg,
     },
-    chipText: { color: colors.red, fontWeight: typography.weight.semibold, fontSize: typography.size.small },
+    chipText: { color: colors.pills.ink.fg, fontWeight: typography.weight.semibold, fontSize: typography.size.small },
     empty: { fontSize: typography.size.caption, lineHeight: typography.lineHeight.caption, color: colors.muted },
     cards: { gap: spacing.sm },
     cardClip: { borderRadius: radius.card, overflow: 'hidden' },

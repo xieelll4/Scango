@@ -19,7 +19,8 @@ const CONFIDENCE_LABEL = { high: 'Clear', medium: 'Check', low: 'Unsure' };
  * }} props
  */
 // Each medicine gets its own colour, in this order, so they are easy to tell apart.
-const TINTS = ['green', 'blue', 'violet', 'amber', 'teal', 'rose'];
+// The app's own colours, in turn: green, yellow, black.
+const TINTS = ['green', 'yellow', 'ink'];
 // The rows under the name; strength and form are shown in the subtitle instead.
 const ROW_FIELDS = MED_FIELDS.filter(({ key }) => key !== 'strength' && key !== 'dosageForm');
 
@@ -29,16 +30,16 @@ export default function MedicationList({ medications, onEdit, onToggleConfirmed,
   const { colors } = theme;
 
   const confidenceTone = {
-    high: colors.accents.green,
-    medium: colors.accents.yellow,
-    low: colors.accents.rose,
+    high: colors.pills.green,
+    medium: colors.pills.yellow,
+    low: colors.pills.ink,
   };
 
   return (
     <View style={styles.list}>
       {medications.map((med, index) => {
         const tone = confidenceTone[med.confidence] || confidenceTone.low;
-        const tint = colors.accents[TINTS[index % TINTS.length]];
+        const tint = colors.pills[TINTS[index % TINTS.length]];
         const source = knownMedicineSource(med.drugName);
         const nameAttention = needsAttention(med, 'drugName') || !source;
         const showRaw = med.rawText && med.rawText.toLowerCase() !== med.drugName.toLowerCase();

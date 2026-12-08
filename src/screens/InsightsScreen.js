@@ -79,14 +79,14 @@ export default function InsightsScreen({ navigation }) {
       Icon: ScanLine,
       tone: { bg: solid.green.bg, fg: solid.green.fg, text: solid.green.fg, muted: solid.green.muted },
     },
-    { label: t('insights.avgReview'), value: formatDuration(data.medianReview), Icon: Clock3, tone: accents.green },
+    { label: t('insights.avgReview'), value: formatDuration(data.medianReview), Icon: Clock3, tone: { bg: solid.ink.bg, fg: solid.ink.fg, text: solid.ink.fg, muted: solid.ink.muted } },
     {
       label: t('insights.corrections'),
       value: data.correctionRate === null ? '—' : `${Math.round(data.correctionRate * 100)}%`,
       Icon: PencilLine,
-      tone: accents.yellow,
+      tone: { bg: solid.amber.bg, fg: solid.amber.fg, text: solid.amber.fg, muted: solid.amber.muted },
     },
-    { label: t('insights.alerts'), value: String(data.alerts), Icon: ShieldAlert, tone: accents.rose },
+    { label: t('insights.alerts'), value: String(data.alerts), Icon: ShieldAlert, tone: { bg: theme.colors.surface, fg: theme.colors.text, text: theme.colors.text, muted: theme.colors.muted } },
   ];
   const topMax = Math.max(1, ...data.topMedicines.map((item) => item.count));
 

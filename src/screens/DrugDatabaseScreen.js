@@ -257,8 +257,8 @@ export default function DrugDatabaseScreen({ navigation }) {
                       {[drug.brandName, drug.strengths.join(' · ')].filter(Boolean).join(' · ')}
                     </Text>
                   </View>
-                  <View style={[styles.categoryTag, { backgroundColor: theme.colors.accents[toneFor(drug.category)].bg }]}>
-                    <Text style={[styles.categoryLabel, { color: theme.colors.accents[toneFor(drug.category)].fg }]} numberOfLines={1}>
+                  <View style={styles.categoryTag}>
+                    <Text style={styles.categoryLabel} numberOfLines={1}>
                       {drug.category}
                     </Text>
                   </View>

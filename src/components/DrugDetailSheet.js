@@ -16,7 +16,7 @@ import {
   Wind,
   X,
 } from 'lucide-react-native';
-import { Shadow, useAppTheme } from '../theme/colors';
+import { pillFor, Shadow, useAppTheme } from '../theme/colors';
 import { useModalTransition } from '../hooks/useModalTransition';
 import { FILL } from '../theme/fill';
 
@@ -103,7 +103,7 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
 
   if (!drug) return null;
 
-  const tone = colors.accents[toneFor(drug.category)];
+  const tone = pillFor(colors, toneFor(drug.category));
   const maxDose = formatDose(drug.maxDailyMg);
   const strengths = drug.strengths || [];
   const forms = drug.dosageForms || [];
@@ -146,9 +146,9 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
                 </Text>
               </Pressable>
             ) : (
-              <View style={[styles.categoryPill, { backgroundColor: tone.bg }]}>
-                <View style={[styles.categoryDot, { backgroundColor: tone.solid }]} />
-                <Text style={[styles.categoryPillText, { color: tone.fg }]}>{drug.category || 'Medicine'}</Text>
+              <View style={[styles.categoryPill, { backgroundColor: colors.pills.ink.bg }]}>
+                <View style={[styles.categoryDot, { backgroundColor: colors.tiles.green.bg }]} />
+                <Text style={[styles.categoryPillText, { color: colors.pills.ink.fg }]}>{drug.category || 'Medicine'}</Text>
               </View>
             )}
             <Pressable style={styles.close} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close drug details">
@@ -185,26 +185,26 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
 
             {/* Stat tiles */}
             <View style={styles.stats}>
-              <View style={[styles.stat, styles.statWide, { backgroundColor: colors.tiles.ink.bg }]}>
-                <Text style={[styles.statLabel, { color: colors.tiles.ink.muted }]}>Max per day</Text>
-                <Text style={[styles.statValue, { color: colors.tiles.ink.fg }]} numberOfLines={1} adjustsFontSizeToFit>
+              <View style={[styles.stat, styles.statWide, { backgroundColor: colors.tiles.green.bg }]}>
+                <Text style={[styles.statLabel, { color: colors.tiles.green.muted }]}>Max per day</Text>
+                <Text style={[styles.statValue, { color: colors.tiles.green.fg }]} numberOfLines={1} adjustsFontSizeToFit>
                   {maxDose || 'By doctor'}
                 </Text>
-                <Text style={[styles.statHint, { color: colors.tiles.ink.muted }]} numberOfLines={1}>
+                <Text style={[styles.statHint, { color: colors.tiles.green.muted }]} numberOfLines={1}>
                   {maxDose ? 'usual adult limit' : 'individualised'}
                 </Text>
               </View>
-              <View style={[styles.stat, { backgroundColor: colors.accents.amber.bg }]}>
-                <Text style={[styles.statLabel, { color: colors.accents.amber.fg }]}>Interacts</Text>
-                <Text style={[styles.statValue, { color: colors.accents.amber.fg }]}>{related.length}</Text>
-                <Text style={[styles.statHint, { color: colors.accents.amber.fg }]} numberOfLines={1}>
+              <View style={[styles.stat, { backgroundColor: colors.tiles.amber.bg }]}>
+                <Text style={[styles.statLabel, { color: colors.tiles.amber.muted }]}>Interacts</Text>
+                <Text style={[styles.statValue, { color: colors.tiles.amber.fg }]}>{related.length}</Text>
+                <Text style={[styles.statHint, { color: colors.tiles.amber.muted }]} numberOfLines={1}>
                   {related.length === 1 ? 'medicine' : 'medicines'}
                 </Text>
               </View>
-              <View style={[styles.stat, { backgroundColor: colors.accents.rose.bg }]}>
-                <Text style={[styles.statLabel, { color: colors.accents.rose.fg }]}>Allergy</Text>
-                <Text style={[styles.statValue, { color: colors.accents.rose.fg }]}>{allergies.length}</Text>
-                <Text style={[styles.statHint, { color: colors.accents.rose.fg }]} numberOfLines={1}>
+              <View style={[styles.stat, { backgroundColor: colors.tiles.ink.bg }]}>
+                <Text style={[styles.statLabel, { color: colors.tiles.ink.muted }]}>Allergy</Text>
+                <Text style={[styles.statValue, { color: colors.tiles.ink.fg }]}>{allergies.length}</Text>
+                <Text style={[styles.statHint, { color: colors.tiles.ink.muted }]} numberOfLines={1}>
                   {allergies.length === 1 ? 'alert' : 'alerts'}
                 </Text>
               </View>
@@ -232,7 +232,7 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
                     const Icon = formIcon(form);
                     return (
                       <View key={form} style={styles.formChip}>
-                        <Icon size={15} color={tone.fg} strokeWidth={2} />
+                        <Icon size={15} color={colors.text} strokeWidth={2} />
                         <Text style={styles.formText}>{form}</Text>
                       </View>
                     );
@@ -263,10 +263,10 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
 
             {/* Interactions */}
             <Section title="Interactions" styles={styles}>
-              <View style={[styles.toneCard, { backgroundColor: colors.amberBg }]}>
+              <View style={styles.toneCard}>
                 <View style={styles.toneHeader}>
                   <AlertTriangle size={16} color={colors.accents.amber.fg} strokeWidth={2.2} />
-                  <Text style={[styles.toneTitle, { color: colors.accents.amber.fg }]}>Take care when combining</Text>
+                  <Text style={styles.toneTitle}>Take care when combining</Text>
                 </View>
                 {interactions.length ? (
                   interactions.map((note) => (
@@ -308,10 +308,10 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
 
             {/* Allergies */}
             <Section title="Allergy alerts" styles={styles}>
-              <View style={[styles.toneCard, { backgroundColor: colors.redBg }]}>
+              <View style={styles.toneCard}>
                 <View style={styles.toneHeader}>
                   <ShieldAlert size={16} color={colors.accents.rose.fg} strokeWidth={2.2} />
-                  <Text style={[styles.toneTitle, { color: colors.accents.rose.fg }]}>Avoid if allergic to</Text>
+                  <Text style={styles.toneTitle}>Avoid if allergic to</Text>
                 </View>
                 {allergies.length ? (
                   allergies.map((note) => (
@@ -327,7 +327,7 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
                   <View style={[styles.chips, styles.groupChips]}>
                     {allergyGroups.map((group) => (
                       <View key={group} style={styles.groupChip}>
-                        <Text style={[styles.groupText, { color: colors.accents.rose.fg }]}>{group} group</Text>
+                        <Text style={styles.groupText}>{group} group</Text>
                       </View>
                     ))}
                   </View>
@@ -340,8 +340,8 @@ export default function DrugDetailSheet({ visible, drug, drugs, canGoBack, backL
               <View style={styles.listCard}>
                 {checks.map((check, index) => (
                   <View key={check} style={[styles.doseRow, index > 0 && styles.doseRowDivider]}>
-                    <View style={[styles.doseIcon, { backgroundColor: colors.accents.green.bg }]}>
-                      <ShieldCheck size={14} color={colors.accents.green.fg} strokeWidth={2.2} />
+                    <View style={[styles.doseIcon, { backgroundColor: colors.pills.green.bg }]}>
+                      <ShieldCheck size={14} color={colors.pills.green.fg} strokeWidth={2.2} />
                     </View>
                     <Text style={styles.doseText}>{check}</Text>
                   </View>
@@ -506,9 +506,9 @@ const createStyles = ({ colors, spacing, radius, typography }) =>
       color: colors.text,
       paddingTop: 4,
     },
-    toneCard: { borderRadius: radius.card, padding: spacing.md, gap: 8 },
+    toneCard: { borderRadius: radius.card, padding: spacing.md, gap: 8, backgroundColor: colors.surface },
     toneHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
-    toneTitle: { fontSize: typography.size.small, fontWeight: typography.weight.bold },
+    toneTitle: { fontSize: typography.size.small, fontWeight: typography.weight.bold, color: colors.text },
     bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
     bullet: { width: 6, height: 6, borderRadius: 3, marginTop: 7 },
     bulletText: { flex: 1, fontSize: typography.size.small, lineHeight: 20, color: colors.text },
@@ -535,9 +535,9 @@ const createStyles = ({ colors, spacing, radius, typography }) =>
       paddingHorizontal: 10,
       paddingVertical: 4,
       borderRadius: radius.full,
-      backgroundColor: colors.elevated,
+      backgroundColor: colors.pills.ink.bg,
     },
-    groupText: { fontSize: 12, fontWeight: typography.weight.semibold, textTransform: 'capitalize' },
+    groupText: { fontSize: 12, fontWeight: typography.weight.semibold, textTransform: 'capitalize', color: colors.pills.ink.fg },
     empty: { fontSize: typography.size.small, color: colors.muted },
     disclaimer: {
       fontSize: 12,

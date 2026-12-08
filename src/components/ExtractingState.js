@@ -171,14 +171,14 @@ export default function ExtractingState({ imageUri, mode = 'ai', stage, progress
           {AI_STEPS.map((step, index) => {
             const done = index < activeIndex;
             const active = index === activeIndex;
-            const tint = colors.accents[step.tint];
+            const tint = colors.pills[step.tint === 'green' ? 'green' : step.tint === 'blue' ? 'yellow' : 'ink'];
             const StepIcon = step.icon;
             return (
               <View key={step.key} style={styles.stepRow}>
                 <View
                   style={[
                     styles.stepIcon,
-                    { backgroundColor: done ? colors.accents.green.bg : active ? tint.bg : colors.surfaceMuted },
+                    { backgroundColor: done ? colors.pills.green.bg : active ? tint.bg : colors.surfaceMuted },
                   ]}
                 >
                   {done ? (

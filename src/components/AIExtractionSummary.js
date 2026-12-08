@@ -20,7 +20,7 @@ export default function AIExtractionSummary({
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const needsChecking = fieldsToVerifyCount > 0;
-  const tone = needsChecking ? theme.colors.accents.yellow : theme.colors.accents.green;
+  const tone = needsChecking ? theme.colors.pills.yellow : theme.colors.pills.green;
   const Icon = needsChecking ? CircleAlert : CircleCheck;
 
   return (

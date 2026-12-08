@@ -177,6 +177,36 @@ const DarkColors = {
   },
 };
 
+/**
+ * Labels, tags and status pills use the app's own solid colours (the bright
+ * green and yellow of the Home tiles, and black) instead of pale tints.
+ */
+function makePills(colors) {
+  return {
+    green: { bg: colors.tiles.green.bg, fg: colors.tiles.green.fg },
+    yellow: { bg: colors.tiles.amber.bg, fg: colors.tiles.amber.fg },
+    ink: { bg: colors.tiles.ink.bg, fg: colors.tiles.ink.fg },
+    neutral: { bg: colors.surfaceMuted, fg: colors.text },
+  };
+}
+Colors.pills = makePills(Colors);
+DarkColors.pills = makePills(DarkColors);
+
+const PILL_FOR_TONE = { green: 'green', teal: 'green', yellow: 'yellow', amber: 'yellow', rose: 'ink', blue: 'ink', violet: 'ink' };
+
+/** The pill colours for an accent tone name (green, amber, rose…) or a pill name. */
+export function pillFor(colors, tone) {
+  return colors.pills[tone] || colors.pills[PILL_FOR_TONE[tone]] || colors.pills.neutral;
+}
+
+/** Status pills: reviewed is green, waiting is yellow, flagged is black. */
+export function statusPill(colors, status) {
+  if (status === 'Reviewed') return colors.pills.green;
+  if (status === 'Flagged') return colors.pills.ink;
+  if (status === 'Processing' || status === 'Example') return colors.pills.neutral;
+  return colors.pills.yellow;
+}
+
 const THEME_MODE_KEY = '@prescription_reader:theme_mode';
 const THEME_MODES = ['system', 'light', 'dark'];
 export const AppThemeContext = createContext(null);

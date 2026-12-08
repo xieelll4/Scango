@@ -46,7 +46,7 @@ import CopyablePhoto from '../components/CopyablePhoto';
 import PinPrompt from '../components/PinPrompt';
 import { useLanguage, useT } from '../i18n';
 import { getDrugs } from '../data/drugRegistry';
-import { useAppTheme } from '../theme/colors';
+import { pillFor, useAppTheme } from '../theme/colors';
 import {
   getConfidenceLabel,
   isLowConfidence,
@@ -989,7 +989,7 @@ export default function ResultScreen({ navigation, route }) {
                   const missing = !field.value.trim();
                   const attention = (low || missing) && !field.edited;
                   const look = DETAIL_LOOK[key] || DETAIL_LOOK.default;
-                  const tint = theme.colors.accents[look.tint];
+                  const tint = pillFor(theme.colors, look.tint);
                   const DetailIcon = look.icon;
                   return (
                     <Pressable
@@ -1015,13 +1015,13 @@ export default function ResultScreen({ navigation, route }) {
                         </Text>
                       </View>
                       {field.edited ? (
-                        <View style={[styles.detailTag, { backgroundColor: theme.colors.accents.green.bg }]}>
-                          <Check size={12} color={theme.colors.accents.green.fg} strokeWidth={3} />
-                          <Text style={[styles.detailTagText, { color: theme.colors.accents.green.fg }]}>Edited</Text>
+                        <View style={[styles.detailTag, { backgroundColor: theme.colors.pills.green.bg }]}>
+                          <Check size={12} color={theme.colors.pills.green.fg} strokeWidth={3} />
+                          <Text style={[styles.detailTagText, { color: theme.colors.pills.green.fg }]}>Edited</Text>
                         </View>
                       ) : attention ? (
-                        <View style={[styles.detailTag, { backgroundColor: theme.colors.accents.yellow.bg }]}>
-                          <Text style={[styles.detailTagText, { color: theme.colors.accents.yellow.fg }]}>
+                        <View style={[styles.detailTag, { backgroundColor: theme.colors.pills.yellow.bg }]}>
+                          <Text style={[styles.detailTagText, { color: theme.colors.pills.yellow.fg }]}>
                             {missing ? 'Add' : 'Check'}
                           </Text>
                         </View>
@@ -1471,9 +1471,9 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       padding: spacing.xs,
       paddingLeft: spacing.md,
       borderRadius: radius.full,
-      backgroundColor: colors.accents.rose.bg,
+      backgroundColor: colors.pills.ink.bg,
     },
-    sheetChoiceLabel: { flex: 1, fontSize: typography.size.small, color: colors.accents.rose.fg, fontWeight: typography.weight.semibold },
+    sheetChoiceLabel: { flex: 1, fontSize: typography.size.small, color: colors.pills.ink.fg, fontWeight: typography.weight.semibold },
     sheetOption: {
       minHeight: 38,
       paddingHorizontal: spacing.md,
@@ -1492,10 +1492,10 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       paddingHorizontal: spacing.sm,
       paddingVertical: 6,
       borderRadius: radius.full,
-      backgroundColor: colors.accents.amber.bg,
+      backgroundColor: colors.pills.yellow.bg,
     },
-    demoDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accents.amber.solid },
-    demoChipText: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.accents.amber.fg },
+    demoDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.pills.yellow.fg },
+    demoChipText: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.pills.yellow.fg },
     toolText: {
       fontSize: typography.size.body,
       fontWeight: typography.weight.bold,

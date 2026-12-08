@@ -48,7 +48,7 @@ export default function TodayCard({ scans, onOpen }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const t = useT();
-  const { accents, tiles } = theme.colors;
+  const { pills, tiles } = theme.colors;
   const days = useMemo(() => lastWeek(scans), [scans]);
   const [picked, setPicked] = useState(DAYS - 1);
   const day = days[picked] || days[DAYS - 1];
@@ -60,9 +60,9 @@ export default function TodayCard({ scans, onOpen }) {
     ? t('stats.today')
     : day.date.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
   const statuses = [
-    { key: 'Reviewed', label: t('stats.reviewed'), Icon: CircleCheck, tone: accents.green },
-    { key: 'Pending', label: t('stats.toReview'), Icon: Clock, tone: accents.yellow },
-    { key: 'Flagged', label: t('stats.flagged'), Icon: Flag, tone: accents.rose },
+    { key: 'Reviewed', label: t('stats.reviewed'), Icon: CircleCheck, tone: pills.green },
+    { key: 'Pending', label: t('stats.toReview'), Icon: Clock, tone: pills.yellow },
+    { key: 'Flagged', label: t('stats.flagged'), Icon: Flag, tone: pills.ink },
   ];
 
   return (
@@ -130,7 +130,7 @@ export default function TodayCard({ scans, onOpen }) {
                   style={[
                     styles.bar,
                     { height },
-                    item.Total ? { backgroundColor: accents.green.bg } : styles.barEmpty,
+                    item.Total ? styles.barFilled : styles.barEmpty,
                     selected && { backgroundColor: tiles.green.bg },
                   ]}
                 />
@@ -202,6 +202,7 @@ const createStyles = ({ colors, spacing, radius, typography, motion }) =>
     column: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6 },
     plot: { width: '100%', height: CHART_HEIGHT + 30, justifyContent: 'flex-end', alignItems: 'center', gap: 6 },
     bar: { width: '100%', maxWidth: 34, borderRadius: 10 },
+    barFilled: { backgroundColor: colors.borderStrong },
     barEmpty: { backgroundColor: colors.surfaceMuted },
     bubble: {
       minWidth: 26,

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AlertTriangle, Bell, BellCheck, Check, CheckCheck, Clock3, FileDown, FileText, Flag } from 'lucide-react-native';
-import { useAppTheme } from '../theme/colors';
+import { pillFor, useAppTheme } from '../theme/colors';
 import AppHeader from '../components/AppHeader';
 import EmptyState from '../components/EmptyState';
 import Disclaimer from '../components/Disclaimer';
@@ -105,8 +105,8 @@ export default function NotificationsScreen({ navigation }) {
                           accessibilityLabel={`${item.read ? '' : 'Unread. '}${item.title}. ${item.message}. ${item.time}`}
                           accessibilityHint={item.read ? undefined : 'Marks it as read'}
                         >
-                          <View style={[styles.icon, { backgroundColor: kind.tone.bg }]}>
-                            <kind.Icon size={20} color={kind.tone.fg} strokeWidth={2.2} />
+                          <View style={[styles.icon, { backgroundColor: pillFor(theme.colors, kind.pill).bg }]}>
+                            <kind.Icon size={20} color={pillFor(theme.colors, kind.pill).fg} strokeWidth={2.2} />
                           </View>
                           <View style={styles.cardContent}>
                             <View style={styles.cardTop}>
@@ -119,8 +119,8 @@ export default function NotificationsScreen({ navigation }) {
                               {item.message}
                             </Text>
                             <View style={styles.cardFooter}>
-                              <View style={[styles.tag, { backgroundColor: kind.tone.bg }]}>
-                                <Text style={[styles.tagText, { color: kind.tone.fg }]}>{kind.label}</Text>
+                              <View style={[styles.tag, { backgroundColor: pillFor(theme.colors, kind.pill).bg }]}>
+                                <Text style={[styles.tagText, { color: pillFor(theme.colors, kind.pill).fg }]}>{kind.label}</Text>
                               </View>
                               <Text style={styles.cardTime} numberOfLines={1}>
                                 {item.time}
@@ -146,15 +146,15 @@ export default function NotificationsScreen({ navigation }) {
 function notificationKind(item, colors) {
   const { accents } = colors;
   if (item.type === NOTIFICATION_TYPES.REVIEWED || item.icon === 'check') {
-    return { Icon: Check, tone: accents.green, label: 'Reviewed' };
+    return { Icon: Check, tone: accents.green, pill: 'green', label: 'Reviewed' };
   }
-  if (item.type === NOTIFICATION_TYPES.FLAGGED) return { Icon: Flag, tone: accents.rose, label: 'Flagged' };
+  if (item.type === NOTIFICATION_TYPES.FLAGGED) return { Icon: Flag, tone: accents.rose, pill: 'ink', label: 'Flagged' };
   if (item.type === NOTIFICATION_TYPES.LOW_CONFIDENCE || item.icon === 'warning') {
-    return { Icon: AlertTriangle, tone: accents.yellow, label: 'Low confidence' };
+    return { Icon: AlertTriangle, tone: accents.yellow, pill: 'yellow', label: 'Low confidence' };
   }
-  if (item.type === NOTIFICATION_TYPES.AWAITING_REVIEW) return { Icon: Clock3, tone: accents.amber, label: 'To review' };
-  if (item.type === NOTIFICATION_TYPES.EXPORT) return { Icon: FileDown, tone: accents.blue, label: 'Export' };
-  return { Icon: FileText, tone: accents.violet, label: 'Update' };
+  if (item.type === NOTIFICATION_TYPES.AWAITING_REVIEW) return { Icon: Clock3, tone: accents.amber, pill: 'yellow', label: 'To review' };
+  if (item.type === NOTIFICATION_TYPES.EXPORT) return { Icon: FileDown, tone: accents.blue, pill: 'neutral', label: 'Export' };
+  return { Icon: FileText, tone: accents.violet, pill: 'neutral', label: 'Update' };
 }
 
 const createStyles = ({ colors, spacing, radius, typography, layout }) =>

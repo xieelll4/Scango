@@ -1,21 +1,21 @@
 import React, { useMemo } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ArrowUpRight, CircleCheck, Clock, Flag, Pencil, Pill, ScanSearch } from 'lucide-react-native';
-import { useAppTheme } from '../theme/colors';
+import { statusPill, useAppTheme } from '../theme/colors';
 import { formatTime, isLowConfidence } from '../utils/confidenceUtils';
 import { getStatusConfig } from '../utils/statusUtils';
 import { recordField } from '../utils/patients';
 import Avatar from './Avatar';
 import { averageConfidence, fieldsFromRecord } from '../utils/recordFields';
 
-const STATUS_LOOK = {
-  Reviewed: { tone: 'green', icon: CircleCheck },
-  Flagged: { tone: 'rose', icon: Flag },
-  Processing: { tone: 'blue', icon: ScanSearch },
-  Example: { tone: 'blue', icon: ScanSearch },
+const STATUS_ICON = {
+  Reviewed: CircleCheck,
+  Flagged: Flag,
+  Processing: ScanSearch,
+  Example: ScanSearch,
 };
 // Same order as the medicine cards on the Results screen.
-const TINTS = ['green', 'blue', 'violet', 'amber', 'teal', 'rose'];
+const TINTS = ['green', 'yellow', 'ink'];
 const MAX_LINES = 3;
 
 /** The medicines on a saved prescription: its list, or the one medicine of an older record. */
@@ -49,15 +49,14 @@ function medicineLines(item) {
 export default function HistoryCard({ item, onPress, timeLabel, title, subtitle, leading }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
-  const { accents, tiles } = theme.colors;
+  const { pills, tiles } = theme.colors;
 
   const patient = recordField(item, 'patientName') || 'Unknown patient';
   const prescriber = recordField(item, 'prescriber');
   const time = timeLabel ?? formatTime(item.createdAt || item.date);
   const status = getStatusConfig(item.status || 'Needs Review', theme.colors);
-  const look = STATUS_LOOK[item.status] || { tone: 'amber', icon: Clock };
-  const tone = accents[look.tone];
-  const StatusIcon = look.icon;
+  const tone = statusPill(theme.colors, item.status);
+  const StatusIcon = STATUS_ICON[item.status] || Clock;
   const fields = fieldsFromRecord(item);
   const confidence = averageConfidence(fields);
   const low = isLowConfidence(confidence);
@@ -107,7 +106,7 @@ export default function HistoryCard({ item, onPress, timeLabel, title, subtitle,
       {showLines ? (
         <View style={styles.lines}>
           {lines.slice(0, MAX_LINES).map((line, index) => {
-            const tint = accents[TINTS[index % TINTS.length]];
+            const tint = pills[TINTS[index % TINTS.length]];
             return (
               <View key={`${index}-${line.name}`} style={[styles.line, index > 0 && styles.lineDivider]}>
                 <View style={[styles.lineIcon, { backgroundColor: tint.bg }]}>
