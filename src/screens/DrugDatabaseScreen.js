@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Platform,
   ScrollView,
@@ -25,6 +25,7 @@ import EmptyState from '../components/EmptyState';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Toast from '../components/Toast';
 import IconTile from '../components/IconTile';
+import Pager from '../components/Pager';
 import DrugDetailSheet, { toneFor } from '../components/DrugDetailSheet';
 import {
   formularyToCsv,
@@ -37,6 +38,8 @@ import {
   subscribeDrugs,
 } from '../data/drugRegistry';
 import { localDate, pickTextFile, saveTextFile } from '../utils/backupFiles';
+
+const PAGE_SIZE = 8;
 
 export default function DrugDatabaseScreen({ navigation }) {
   const theme = useAppTheme();
@@ -116,9 +119,23 @@ export default function DrugDatabaseScreen({ navigation }) {
     });
   }, [search, category, drugs]);
 
+  // 8 medicines a page. A new search, category or list starts again at page 1.
+  const filterKey = `${search.trim().toLowerCase()}|${category}|${source?.name || ''}|${drugs.length}`;
+  const [paging, setPaging] = useState({ key: filterKey, page: 0 });
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = paging.key === filterKey ? Math.min(paging.page, pageCount - 1) : 0;
+  const pageItems = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  const scrollRef = useRef(null);
+  const listTop = useRef(0);
+  const goToPage = (next) => {
+    setPaging({ key: filterKey, page: next });
+    scrollRef.current?.scrollTo({ y: Math.max(0, listTop.current - 8), animated: true });
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -219,10 +236,22 @@ export default function DrugDatabaseScreen({ navigation }) {
           </View>
         </View>
 
-        <Text style={styles.resultCount} accessibilityRole="header">
-          {filtered.length} {filtered.length === 1 ? 'drug' : 'drugs'}
-          {category !== 'All' ? ` in ${category}` : ''}
-        </Text>
+        <View
+          style={styles.countRow}
+          onLayout={(event) => {
+            listTop.current = event.nativeEvent.layout.y;
+          }}
+        >
+          <Text style={styles.resultCount} accessibilityRole="header">
+            {filtered.length} {filtered.length === 1 ? 'drug' : 'drugs'}
+            {category !== 'All' ? ` in ${category}` : ''}
+          </Text>
+          {pageCount > 1 ? (
+            <Text style={styles.pageNote}>
+              {page * PAGE_SIZE + 1}–{page * PAGE_SIZE + pageItems.length} · page {page + 1} of {pageCount}
+            </Text>
+          ) : null}
+        </View>
 
         {filtered.length === 0 ? (
           <EmptyState
@@ -238,7 +267,7 @@ export default function DrugDatabaseScreen({ navigation }) {
           />
         ) : (
           <Card style={styles.listCard}>
-            {filtered.map((drug, index) => (
+            {pageItems.map((drug, index) => (
               <View key={drug.id}>
                 {index > 0 ? <View style={styles.divider} /> : null}
                 <TouchableOpacity
@@ -268,6 +297,7 @@ export default function DrugDatabaseScreen({ navigation }) {
             ))}
           </Card>
         )}
+        <Pager page={page} pageCount={pageCount} onChange={goToPage} />
       </ScrollView>
 
       <DrugDetailSheet
@@ -398,6 +428,8 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       color: colors.background,
       fontWeight: typography.weight.semibold,
     },
+    countRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: spacing.sm },
+    pageNote: { fontSize: typography.size.caption, color: colors.muted, ...typography.numeric },
     resultCount: {
       marginTop: spacing.xs,
       fontSize: typography.size.small,
