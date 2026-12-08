@@ -1,4 +1,4 @@
-import { getDrugs } from '../data/drugRegistry';
+import { bestDrugMatch, getDrugs } from '../data/drugRegistry';
 import { findDrug } from '../utils/safetyChecks';
 import { findOfficialMedicine, getOfficialMedicineNames } from '../data/phMedicines';
 
@@ -151,11 +151,7 @@ export function parsePrescriptionText(rawText, options = {}) {
 
   // 1. The reviewed reference list (it has dose and interaction data).
   const drugs = getDrugs();
-  const exactDrug = drugs.find(
-    (drug) =>
-      text.toLowerCase().includes(drug.genericName.toLowerCase()) ||
-      (drug.brandName && text.toLowerCase().includes(drug.brandName.toLowerCase()))
-  );
+  const exactDrug = bestDrugMatch(text, drugs);
   // 2. Official DOH/FDA names written out in full (recognition only).
   const official = exactDrug ? null : findOfficialMedicine(text);
   // 3. A name one or two letters off (misread handwriting), from either list.

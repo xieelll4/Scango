@@ -12,6 +12,7 @@
  * - allergyGroups: allergy classes; matched against a patient's recorded allergies
  * - aliases: other names the drug is written as
  */
+import { COMMON_DRUGS } from './commonDrugs';
 
 export const DRUG_CATEGORIES = [
   'All',
@@ -23,6 +24,8 @@ export const DRUG_CATEGORIES = [
   'Gastrointestinal',
   'Respiratory',
   'Vitamins',
+  'Anti-infectives',
+  'Mental health',
   'Other',
 ];
 
@@ -35,7 +38,7 @@ const drug = (id, data) => ({
   ...data,
 });
 
-export const SAMPLE_DRUGS = [
+const CORE_DRUGS = [
   drug('d1', {
     genericName: 'Amoxicillin',
     brandName: 'Amoxil',
@@ -350,3 +353,6 @@ export const SAMPLE_DRUGS = [
     maxDailyMg: 16,
   }),
 ];
+
+// The first 26, then more common Philippine prescriptions (commonDrugs.js).
+export const SAMPLE_DRUGS = [...CORE_DRUGS, ...COMMON_DRUGS];

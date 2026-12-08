@@ -4,7 +4,7 @@
  * These are prompts for the pharmacist, not clinical decisions: every result
  * says what was compared so it can be checked by hand.
  */
-import { getDrugs } from '../data/drugRegistry';
+import { bestDrugMatch, getDrugs } from '../data/drugRegistry';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DUPLICATE_WINDOW_DAYS = 30;
@@ -12,20 +12,9 @@ const INTERACTION_WINDOW_DAYS = 90;
 
 const norm = (value) => String(value || '').trim().toLowerCase();
 
-/** Finds a drug by generic name, brand name or alias anywhere in the text. */
+/** Finds the reference drug written in the text (generic, brand or alias; the most specific match wins). */
 export function findDrug(name) {
-  const text = norm(name);
-  if (!text) return null;
-  return (
-    getDrugs().find((drug) =>
-      [drug.genericName, drug.brandName, ...(drug.aliases || [])]
-        .filter(Boolean)
-        .some((candidate) => {
-          const value = norm(candidate);
-          return text.includes(value) || (text.length >= 4 && value.startsWith(text));
-        })
-    ) || null
-  );
+  return bestDrugMatch(name, getDrugs(), { allowPrefix: true });
 }
 
 /** "500 mg" → 500, "1 g" → 1000, "250mcg" → 0.25. Returns null when unclear. */

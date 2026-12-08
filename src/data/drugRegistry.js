@@ -49,6 +49,44 @@ export function getSource() {
     : { kind: 'sample', name: 'Sample reference list', count: SAMPLE_DRUGS.length };
 }
 
+const lower = (value) => String(value || '').trim().toLowerCase();
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Is `name` written in `text` as a whole word? ("cetirizine" is not in "levocetirizine"; digits may follow: "amoxicillin500mg".) */
+function containsName(text, name) {
+  return new RegExp(`(^|[^a-z])${escapeRegExp(name)}(?![a-z])`).test(text);
+}
+
+/**
+ * The reference medicine that best matches a written name or line of text.
+ * Every name of a medicine found in the text adds its length to that
+ * medicine's score, so the most specific one wins: "Esomeprazole" is not
+ * Omeprazole, and "Amoxicillin + Clavulanic acid" is Co-Amoxiclav, not
+ * Amoxicillin. Ties go to the earlier entry (single medicines come before
+ * combinations). With allowPrefix, a partly typed name ("amox") also counts.
+ */
+export function bestDrugMatch(text, drugs = getDrugs(), { allowPrefix = false } = {}) {
+  const value = lower(text);
+  if (!value) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const drug of drugs) {
+    const names = [...new Set([drug.genericName, drug.brandName, ...(drug.aliases || [])].map(lower).filter(Boolean))];
+    let written = 0; // names written out in full
+    let typed = 0; // a partly typed name, used only when nothing matched in full
+    for (const name of names) {
+      if (containsName(value, name)) written += name.length;
+      else if (allowPrefix && value.length >= 4 && name.startsWith(value)) typed = value.length;
+    }
+    const score = written || typed;
+    if (score > bestScore) {
+      best = drug;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
 export function getCategories() {
   const seen = [...new Set(getDrugs().map((drug) => drug.category).filter(Boolean))].sort();
   return ['All', ...seen];

@@ -18,6 +18,11 @@ const CONFIDENCE_LABEL = { high: 'Clear', medium: 'Check', low: 'Unsure' };
  *   readOnly?: boolean;
  * }} props
  */
+// Each medicine gets its own colour, in this order, so they are easy to tell apart.
+const TINTS = ['green', 'blue', 'violet', 'amber', 'teal', 'rose'];
+// The rows under the name; strength and form are shown in the subtitle instead.
+const ROW_FIELDS = MED_FIELDS.filter(({ key }) => key !== 'strength' && key !== 'dosageForm');
+
 export default function MedicationList({ medications, onEdit, onToggleConfirmed, readOnly = false }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
@@ -33,14 +38,60 @@ export default function MedicationList({ medications, onEdit, onToggleConfirmed,
     <View style={styles.list}>
       {medications.map((med, index) => {
         const tone = confidenceTone[med.confidence] || confidenceTone.low;
+        const tint = colors.accents[TINTS[index % TINTS.length]];
         const source = knownMedicineSource(med.drugName);
         const nameAttention = needsAttention(med, 'drugName') || !source;
         const showRaw = med.rawText && med.rawText.toLowerCase() !== med.drugName.toLowerCase();
+        const dose = [med.strength, med.dosageForm].filter(Boolean).join(' · ');
         return (
-          <View key={med.id || index} style={[styles.card, med.confirmed && styles.cardConfirmed]}>
+          <View key={med.id || index} style={styles.card}>
             <View style={styles.header}>
-              <View style={styles.number}>
-                <Text style={styles.numberText}>{index + 1}</Text>
+              <View style={[styles.icon, { backgroundColor: tint.bg }]}>
+                <Pill size={22} color={tint.fg} strokeWidth={2.2} />
+                {med.confirmed ? (
+                  <View style={styles.iconCheck}>
+                    <Check size={10} color="#FFFFFF" strokeWidth={3.5} />
+                  </View>
+                ) : null}
+              </View>
+              <View style={styles.titleBlock}>
+                <Pressable
+                  style={({ pressed }) => [styles.nameRow, nameAttention && styles.nameAttention, pressed && styles.pressed]}
+                  onPress={() => !readOnly && onEdit(index, 'drugName')}
+                  disabled={readOnly}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Medicine ${index + 1}: ${med.drugName || 'name not read'}. Tap to edit.`}
+                >
+                  <Text style={[styles.name, !med.drugName && styles.missing]} numberOfLines={2}>
+                    {med.drugName || 'Name not read'}
+                  </Text>
+                  {!readOnly ? <Pencil size={14} color={colors.gray} strokeWidth={2.2} /> : null}
+                </Pressable>
+                {dose ? (
+                  <View style={styles.doseRow}>
+                    {[
+                      ['strength', 'Strength'],
+                      ['dosageForm', 'Form'],
+                    ]
+                      .filter(([key]) => med[key])
+                      .map(([key, label], partIndex) => (
+                        <Pressable
+                          key={key}
+                          onPress={() => !readOnly && onEdit(index, key)}
+                          disabled={readOnly}
+                          hitSlop={6}
+                          accessibilityRole="button"
+                          accessibilityLabel={`${label}: ${med[key]}. Tap to edit.`}
+                        >
+                          <Text style={[styles.dose, needsAttention(med, key) && styles.doseAttention]} numberOfLines={1}>
+                            {partIndex > 0 ? ` · ${med[key]}` : med[key]}
+                          </Text>
+                        </Pressable>
+                      ))}
+                  </View>
+                ) : (
+                  <Text style={[styles.dose, styles.missing]}>Strength not written</Text>
+                )}
               </View>
               <View style={[styles.confidence, { backgroundColor: tone.bg }]}>
                 <Text style={[styles.confidenceText, { color: tone.fg }]}>
@@ -49,77 +100,76 @@ export default function MedicationList({ medications, onEdit, onToggleConfirmed,
               </View>
             </View>
 
-            <Pressable
-              style={({ pressed }) => [styles.nameRow, nameAttention && styles.attention, pressed && styles.pressed]}
-              onPress={() => !readOnly && onEdit(index, 'drugName')}
-              disabled={readOnly}
-              accessibilityRole="button"
-              accessibilityLabel={`Medicine ${index + 1}: ${med.drugName || 'name not read'}. Tap to edit.`}
-            >
-              <Pill size={18} color={colors.text} strokeWidth={2.2} />
-              <Text style={[styles.name, !med.drugName && styles.missing]} numberOfLines={2}>
-                {med.drugName || 'Name not read'}
-              </Text>
-              {!readOnly ? <Pencil size={13} color={colors.textSecondary} strokeWidth={2.2} /> : null}
-            </Pressable>
-            {showRaw ? <Text style={styles.raw}>As written: “{med.rawText}”</Text> : null}
-            {med.drugName ? (
-              source ? (
-                <View style={styles.sourceRow}>
-                  <BadgeCheck size={13} color={colors.accents.green.fg} strokeWidth={2.4} />
-                  <Text style={[styles.sourceText, { color: colors.accents.green.fg }]}>
-                    {source === 'reference' ? 'In the reference list' : 'On the DOH/FDA medicine list'}
-                  </Text>
-                </View>
-              ) : (
-                <View style={styles.sourceRow}>
-                  <AlertTriangle size={13} color={colors.accents.amber.fg} strokeWidth={2.4} />
-                  <Text style={[styles.sourceText, { color: colors.accents.amber.fg }]}>
-                    Not found in the DOH/FDA list — check the spelling against the slip
-                  </Text>
-                </View>
-              )
+            {showRaw || med.drugName ? (
+              <View style={styles.sourceRow}>
+                {med.drugName ? (
+                  source ? (
+                    <BadgeCheck size={14} color={colors.accents.green.fg} strokeWidth={2.4} />
+                  ) : (
+                    <AlertTriangle size={14} color={colors.accents.amber.fg} strokeWidth={2.4} />
+                  )
+                ) : null}
+                <Text style={styles.sourceText}>
+                  {med.drugName ? (
+                    <Text style={{ color: source ? colors.accents.green.fg : colors.accents.amber.fg }}>
+                      {source === 'reference'
+                        ? 'In the reference list'
+                        : source
+                          ? 'On the DOH/FDA list'
+                          : 'Not on the DOH/FDA list, check the spelling'}
+                    </Text>
+                  ) : null}
+                  {showRaw ? <Text>{`${med.drugName ? ' · ' : ''}written “${med.rawText}”`}</Text> : null}
+                </Text>
+              </View>
             ) : null}
 
-            <View style={styles.grid}>
-              {MED_FIELDS.map(({ key, label }) => {
-                const value = med[key];
-                const attention = needsAttention(med, key);
-                return (
-                  <Pressable
-                    key={key}
-                    style={({ pressed }) => [styles.tile, attention && styles.attention, pressed && styles.pressed]}
-                    onPress={() => !readOnly && onEdit(index, key)}
-                    disabled={readOnly}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${label}: ${value || 'not written'}${attention ? ', check this' : ''}${med.edited?.[key] ? ', edited' : ''}. Tap to edit.`}
-                  >
-                    <Text style={styles.label}>{label}</Text>
-                    <Text style={[styles.value, !value && styles.missing]} numberOfLines={2}>
-                      {value || 'Not written'}
-                    </Text>
-                    {med.edited?.[key] ? (
-                      <Text style={styles.edited}>Edited by you</Text>
-                    ) : attention ? (
-                      <Text style={styles.check}>Check this</Text>
-                    ) : null}
-                  </Pressable>
-                );
-              })}
+            <View style={styles.rows}>
+              {[...ROW_FIELDS, ...(med.strength ? [] : [{ key: 'strength', label: 'Strength' }]), ...(med.dosageForm ? [] : [{ key: 'dosageForm', label: 'Form' }])].map(
+                ({ key, label }, rowIndex) => {
+                  const value = med[key];
+                  const attention = needsAttention(med, key);
+                  return (
+                    <Pressable
+                      key={key}
+                      style={({ pressed }) => [styles.row, rowIndex > 0 && styles.rowDivider, pressed && styles.pressed]}
+                      onPress={() => !readOnly && onEdit(index, key)}
+                      disabled={readOnly}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${label}: ${value || 'not written'}${attention ? ', check this' : ''}${med.edited?.[key] ? ', edited' : ''}. Tap to edit.`}
+                    >
+                      <Text style={styles.label}>{label}</Text>
+                      <Text
+                        style={[styles.value, attention && styles.valueAttention, !value && styles.missing]}
+                        numberOfLines={2}
+                      >
+                        {value || 'Not written'}
+                      </Text>
+                      {med.edited?.[key] ? (
+                        <Check size={14} color={colors.accents.green.fg} strokeWidth={3} />
+                      ) : attention ? (
+                        <View style={styles.checkDot} />
+                      ) : null}
+                    </Pressable>
+                  );
+                }
+              )}
             </View>
 
             {!readOnly ? (
               <Pressable
-                style={({ pressed }) => [styles.confirmRow, med.confirmed && styles.confirmRowOn, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.confirm, med.confirmed && styles.confirmOn, pressed && styles.pressed]}
                 onPress={() => onToggleConfirmed(index)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: med.confirmed }}
                 accessibilityLabel={`I checked medicine ${index + 1} against the prescription`}
               >
-                <View style={[styles.checkbox, med.confirmed && styles.checkboxOn]}>
-                  {med.confirmed ? <Check size={14} color="#FFFFFF" strokeWidth={3} /> : null}
+                <View style={[styles.confirmBox, med.confirmed && styles.confirmBoxOn]}>
+                  {med.confirmed ? <Check size={13} color={colors.tiles.green.fg} strokeWidth={3.5} /> : null}
                 </View>
-                <Text style={styles.confirmText}>I checked this medicine against the prescription</Text>
+                <Text style={[styles.confirmText, med.confirmed && styles.confirmTextOn]}>
+                  {med.confirmed ? 'Checked against the prescription' : 'Mark as checked'}
+                </Text>
               </Pressable>
             ) : med.confirmed ? (
               <View style={styles.sourceRow}>
@@ -137,81 +187,69 @@ export default function MedicationList({ medications, onEdit, onToggleConfirmed,
 const createStyles = ({ colors, spacing, radius, typography }) =>
   StyleSheet.create({
     list: { gap: spacing.sm },
-    card: {
-      borderRadius: radius.card,
-      backgroundColor: colors.surface,
-      padding: spacing.md,
-      gap: spacing.xs,
-      borderWidth: 1.5,
-      borderColor: 'transparent',
-    },
-    cardConfirmed: { borderColor: colors.success },
-    header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    number: {
-      width: 26,
-      height: 26,
-      borderRadius: 13,
-      backgroundColor: colors.surfaceMuted,
+    card: { borderRadius: radius.tile, backgroundColor: colors.surface, padding: spacing.md, gap: spacing.sm },
+    header: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+    icon: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+    iconCheck: {
+      position: 'absolute',
+      right: -3,
+      bottom: -3,
+      width: 18,
+      height: 18,
+      borderRadius: 9,
+      borderWidth: 2,
+      borderColor: colors.surface,
+      backgroundColor: colors.success,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    numberText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.text },
-    confidence: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.full },
-    confidenceText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold },
-    nameRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs,
-      borderRadius: radius.md ?? 10,
-      paddingVertical: 6,
-      paddingHorizontal: 8,
-      marginHorizontal: -8,
-    },
+    titleBlock: { flex: 1, gap: 2 },
+    nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderRadius: 8 },
+    nameAttention: { backgroundColor: colors.accents.yellow.bg, paddingHorizontal: 6, marginHorizontal: -6 },
     name: {
-      flex: 1,
-      fontSize: typography.size.title ?? 20,
+      flexShrink: 1,
+      fontSize: typography.size.subtitle + 2,
+      lineHeight: typography.lineHeight.subtitle + 2,
       fontWeight: typography.weight.bold,
+      letterSpacing: typography.tracking.snug,
       color: colors.text,
     },
-    raw: { fontSize: typography.size.small, color: colors.textSecondary, fontStyle: 'italic' },
+    doseRow: { flexDirection: 'row', flexWrap: 'wrap' },
+    dose: { fontSize: typography.size.small, fontWeight: typography.weight.semibold, color: colors.textSecondary },
+    doseAttention: { color: colors.amber },
+    confidence: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.full },
+    confidenceText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold },
     sourceRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    sourceText: { flex: 1, fontSize: typography.size.caption, fontWeight: typography.weight.semibold },
-    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xs },
-    tile: {
-      flexGrow: 1,
-      flexBasis: '45%',
-      minHeight: 64,
-      borderRadius: radius.md ?? 10,
-      padding: spacing.sm,
-      gap: 2,
-      backgroundColor: colors.surfaceMuted,
-    },
-    attention: { backgroundColor: colors.accents.yellow.bg },
-    pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-    label: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted },
-    value: { fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.text },
-    missing: { color: colors.gray, fontWeight: typography.weight.medium, fontStyle: 'italic' },
-    edited: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.accents.green.fg },
-    check: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.amber },
-    confirmRow: {
+    sourceText: { flex: 1, fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted },
+    rows: { borderRadius: radius.lg, backgroundColor: colors.elevated, paddingHorizontal: spacing.sm },
+    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 46, paddingVertical: spacing.xs },
+    rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.divider },
+    pressed: { opacity: 0.7 },
+    label: { width: 88, fontSize: typography.size.small, fontWeight: typography.weight.medium, color: colors.muted },
+    value: { flex: 1, fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.text },
+    valueAttention: { color: colors.amber },
+    missing: { color: colors.gray, fontWeight: typography.weight.medium },
+    checkDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accents.yellow.solid },
+    confirm: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing.sm,
-      marginTop: spacing.xs,
-      padding: spacing.sm,
-      borderRadius: radius.md ?? 10,
-      backgroundColor: colors.surfaceMuted,
+      justifyContent: 'center',
+      gap: spacing.xs,
+      minHeight: 48,
+      borderRadius: radius.full,
+      backgroundColor: colors.primaryAction,
     },
-    confirmRowOn: { backgroundColor: colors.accents.green.bg },
-    checkbox: {
-      width: 22,
-      height: 22,
-      borderRadius: 6,
-      borderWidth: 1.5,
-      borderColor: colors.borderStrong,
+    confirmOn: { backgroundColor: colors.tiles.green.bg },
+    confirmBox: {
+      width: 20,
+      height: 20,
+      borderRadius: 10,
+      borderWidth: 2,
+      borderColor: 'rgba(255,255,255,0.6)',
       alignItems: 'center',
       justifyContent: 'center',
     },
-    checkboxOn: { backgroundColor: colors.success, borderColor: colors.success },
-    confirmText: { flex: 1, fontSize: typography.size.small, fontWeight: typography.weight.semibold, color: colors.text },
+    confirmBoxOn: { borderColor: colors.tiles.green.fg, backgroundColor: 'rgba(255,255,255,0.55)' },
+    confirmText: { fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.onPrimary },
+    confirmTextOn: { color: colors.tiles.green.fg },
   });

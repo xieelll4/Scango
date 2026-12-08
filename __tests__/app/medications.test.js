@@ -110,7 +110,8 @@ describe('medicine list', () => {
   test('medicine names are checked against the reference and DOH/FDA lists', () => {
     expect(knownMedicineSource('Amoxicillin')).toBe('reference');
     expect(knownMedicineSource('Baclofen')).toBe('official');
-    expect(knownMedicineSource('Gabapentin (Neurontin)')).toBe('official');
+    expect(knownMedicineSource('Gabapentin (Neurontin)')).toBe('reference');
+    expect(knownMedicineSource('Carbamazepine (Tegretol)')).toBe('official');
     expect(knownMedicineSource('Amoxicilin')).toBeNull(); // misspelt: the card asks the user to check it
   });
 

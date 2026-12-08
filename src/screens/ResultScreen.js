@@ -15,6 +15,13 @@ import { useFocusEffect } from '@react-navigation/native';
 import {
   AlertTriangle,
   Barcode,
+  ChevronRight,
+  Clock,
+  FlaskConical,
+  Hash,
+  Pill,
+  Tablets,
+  User,
   Camera,
   Check,
   FileHeart,
@@ -41,7 +48,6 @@ import { useLanguage, useT } from '../i18n';
 import { getDrugs } from '../data/drugRegistry';
 import { useAppTheme } from '../theme/colors';
 import {
-  getConfidenceColor,
   getConfidenceLabel,
   isLowConfidence,
 } from '../utils/confidenceUtils';
@@ -92,7 +98,18 @@ const AUDIT_LABELS = {
 
 
 // Patient and medicine get a full-width tile; the rest pair up.
-const WIDE_FIELDS = new Set(['patientName', 'drugName']);
+// Icon and colour for each row of "Extracted details".
+const DETAIL_LOOK = {
+  patientName: { icon: User, tint: 'blue' },
+  prescriber: { icon: Stethoscope, tint: 'violet' },
+  date: { icon: CalendarDays, tint: 'teal' },
+  drugName: { icon: Pill, tint: 'green' },
+  strength: { icon: FlaskConical, tint: 'amber' },
+  dosageForm: { icon: Tablets, tint: 'rose' },
+  frequency: { icon: Clock, tint: 'yellow' },
+  quantity: { icon: Hash, tint: 'blue' },
+  default: { icon: Pencil, tint: 'green' },
+};
 
 /** Shows a stored ISO timestamp as a readable date; anything else as typed. */
 const displayValue = (key, value) => {
@@ -857,80 +874,90 @@ export default function ResultScreen({ navigation, route }) {
               const badge = !record
                 ? STATUS_BADGES.new
                 : STATUS_BADGES[record.status] || STATUS_BADGES.review;
-              const detail = [value('strength'), value('dosageForm')].filter(Boolean).join(' · ');
-              const confidenceColor = lowConfidenceCount > 0 ? '#FFD84D' : '#3DDC7E';
+              const medCount = hasMedicationList ? medications.length : value('drugName') ? 1 : 0;
+              const checked = hasMedicationList ? confirmedCount(medications) : verified ? 1 : 0;
+              const allChecked = medCount > 0 && checked >= medCount;
+              const alertTile = highAlerts
+                ? { bg: theme.colors.accents.rose.solid, fg: '#FFFFFF', muted: 'rgba(255,255,255,0.8)' }
+                : theme.colors.tiles.ink;
+              const checkedTile = allChecked ? theme.colors.tiles.green : theme.colors.tiles.amber;
+              const stats = [
+                { key: 'meds', tile: { bg: theme.colors.accents.blue.bg, fg: theme.colors.accents.blue.fg, muted: theme.colors.accents.blue.fg }, value: String(medCount), label: medCount === 1 ? 'Medicine' : 'Medicines' },
+                { key: 'checked', tile: checkedTile, value: `${checked}/${medCount}`, label: 'Checked' },
+                { key: 'alerts', tile: alertTile, value: String(safety.length), label: safety.length === 1 ? 'Alert' : 'Alerts' },
+              ];
               return (
                 <View
-                  style={styles.summary}
+                  style={styles.rxCard}
                   accessible
                   accessibilityLabel={[
-                    value('drugName') || 'Unknown medicine',
-                    detail,
-                    value('frequency'),
-                    patientNameValue && `for ${patientNameValue}`,
+                    patientNameValue ? `Prescription for ${patientNameValue}` : 'Prescription, patient not read',
+                    value('prescriber') && `from ${value('prescriber')}`,
+                    value('date'),
                     badge.label,
-                    `${overallConfidence} percent confidence`,
+                    `${medCount} ${medCount === 1 ? 'medicine' : 'medicines'}, ${checked} checked, ${safety.length} safety alerts`,
+                    `${overallConfidence} percent read confidence`,
                   ]
                     .filter(Boolean)
                     .join(', ')}
                 >
-                  <View style={styles.summaryTop}>
-                    <View style={styles.summaryBadge}>
-                      <View style={[styles.summaryDot, { backgroundColor: badge.dot }]} />
-                      <Text style={styles.summaryBadgeText}>{badge.label}</Text>
-                    </View>
-                    <View style={styles.summaryScore}>
-                      <Text style={styles.summaryScoreValue}>{overallConfidence}%</Text>
-                      <Text style={styles.summaryScoreLabel}>confidence</Text>
-                    </View>
-                  </View>
-                  <View style={styles.summaryCopy}>
-                    <Text style={styles.summaryDrug} numberOfLines={2}>
-                      {value('drugName') || 'Unknown medicine'}
-                    </Text>
-                    {medications.length > 1 ? (
-                      <Text style={styles.summaryDetail}>
-                        {`+ ${medications.length - 1} more ${medications.length === 2 ? 'medicine' : 'medicines'} below`}
+                  <View style={styles.rxTop}>
+                    <Avatar name={patientNameValue || '?'} size={52} />
+                    <View style={styles.rxWho}>
+                      <Text style={styles.rxEyebrow}>Prescription for</Text>
+                      <Text style={[styles.rxPatient, !patientNameValue && styles.rxPatientMissing]} numberOfLines={2}>
+                        {patientNameValue || 'Patient not read'}
                       </Text>
-                    ) : null}
-                    {detail ? <Text style={styles.summaryDetail}>{detail}</Text> : null}
-                    {value('frequency') ? <Text style={styles.summaryDetail}>{value('frequency')}</Text> : null}
-                  </View>
-                  <View style={styles.summaryTrack}>
-                    <View style={[styles.summaryFill, { width: `${overallConfidence}%`, backgroundColor: confidenceColor }]} />
-                  </View>
-                  <View style={styles.summaryFooter}>
-                    <View style={styles.summaryPerson}>
-                      <Avatar name={patientNameValue || '?'} size={32} />
-                      <View style={styles.summaryPersonCopy}>
-                        <Text style={styles.summaryPersonName} numberOfLines={1}>
-                          {patientNameValue || 'Unknown patient'}
-                        </Text>
-                        {value('quantity') ? (
-                          <Text style={styles.summaryMeta} numberOfLines={1}>
-                            Qty {value('quantity')}
-                          </Text>
-                        ) : null}
-                      </View>
                     </View>
-                    <View style={styles.summaryFacts}>
+                    <View style={styles.rxStatus}>
+                      <View style={[styles.rxStatusDot, { backgroundColor: badge.dot }]} />
+                      <Text style={styles.rxStatusText}>{badge.label}</Text>
+                    </View>
+                  </View>
+
+                  {value('prescriber') || value('date') ? (
+                    <View style={styles.rxMeta}>
                       {value('prescriber') ? (
-                        <View style={styles.summaryFact}>
-                          <Stethoscope size={12} color="rgba(255,255,255,0.7)" strokeWidth={2} />
-                          <Text style={styles.summaryMeta} numberOfLines={1}>
+                        <View style={styles.rxMetaItem}>
+                          <Stethoscope size={15} color={theme.colors.muted} strokeWidth={2} />
+                          <Text style={styles.rxMetaText} numberOfLines={1}>
                             {value('prescriber')}
                           </Text>
                         </View>
                       ) : null}
                       {value('date') ? (
-                        <View style={styles.summaryFact}>
-                          <CalendarDays size={12} color="rgba(255,255,255,0.7)" strokeWidth={2} />
-                          <Text style={styles.summaryMeta} numberOfLines={1}>
+                        <View style={styles.rxMetaItem}>
+                          <CalendarDays size={15} color={theme.colors.muted} strokeWidth={2} />
+                          <Text style={styles.rxMetaText} numberOfLines={1}>
                             {value('date')}
                           </Text>
                         </View>
                       ) : null}
                     </View>
+                  ) : null}
+
+                  <View style={styles.rxStats}>
+                    {stats.map((stat) => (
+                      <View key={stat.key} style={[styles.rxStat, { backgroundColor: stat.tile.bg }]}>
+                        <Text style={[styles.rxStatValue, { color: stat.tile.fg }]}>{stat.value}</Text>
+                        <Text style={[styles.rxStatLabel, { color: stat.tile.muted }]}>{stat.label}</Text>
+                      </View>
+                    ))}
+                  </View>
+
+                  <View style={styles.rxConfidence}>
+                    <View style={styles.rxConfidenceTrack}>
+                      <View
+                        style={[
+                          styles.rxConfidenceFill,
+                          {
+                            width: `${Math.max(4, overallConfidence)}%`,
+                            backgroundColor: lowConfidenceCount > 0 ? theme.colors.accents.yellow.solid : theme.colors.accents.green.solid,
+                          },
+                        ]}
+                      />
+                    </View>
+                    <Text style={styles.rxConfidenceText}>{overallConfidence}% read confidence</Text>
                   </View>
                 </View>
               );
@@ -955,55 +982,51 @@ export default function ResultScreen({ navigation, route }) {
                 </Text>
               </View>
 
-              <View style={styles.fieldGrid}>
-                {FIELDS.filter(({ key }) => detailKeys.includes(key)).map(({ key, label }) => {
+              <View style={styles.detailList}>
+                {FIELDS.filter(({ key }) => detailKeys.includes(key)).map(({ key, label }, index) => {
                   const field = fields[key];
                   const low = isLowConfidence(field.confidence);
                   const missing = !field.value.trim();
                   const attention = (low || missing) && !field.edited;
-                  const color = getConfidenceColor(field.confidence, theme.colors);
+                  const look = DETAIL_LOOK[key] || DETAIL_LOOK.default;
+                  const tint = theme.colors.accents[look.tint];
+                  const DetailIcon = look.icon;
                   return (
                     <Pressable
                       key={key}
                       style={({ pressed, hovered }) => [
-                        styles.fieldTile,
-                        WIDE_FIELDS.has(key) && styles.fieldTileWide,
-                        attention && styles.fieldTileAttention,
-                        hovered && styles.fieldTileHovered,
-                        pressed && styles.fieldTilePressed,
+                        styles.detailRow,
+                        index > 0 && styles.detailRowDivider,
+                        (hovered || pressed) && styles.detailRowPressed,
                       ]}
                       onPress={() => setEditKey(key)}
                       accessibilityRole="button"
                       accessibilityLabel={`Edit ${label}: ${field.value || 'not detected'}. Confidence ${field.confidence} percent, ${getConfidenceLabel(field.confidence)}${low ? ', verify' : ''}${field.edited ? ', edited' : ''}`}
                     >
-                      <View style={styles.fieldTop}>
-                        <Text style={styles.fieldLabel} numberOfLines={1}>
+                      <View style={[styles.detailIcon, { backgroundColor: tint.bg }]}>
+                        <DetailIcon size={18} color={tint.fg} strokeWidth={2.2} />
+                      </View>
+                      <View style={styles.detailCopy}>
+                        <Text style={styles.detailLabel} numberOfLines={1}>
                           {label}
                         </Text>
-                        <View style={styles.fieldEdit}>
-                          <Pencil size={12} color={theme.colors.textSecondary} strokeWidth={2.2} />
-                        </View>
+                        <Text style={[styles.detailValue, missing && styles.detailValueMissing]} numberOfLines={2}>
+                          {displayValue(key, field.value) || 'Not read, tap to add'}
+                        </Text>
                       </View>
-                      <Text style={[styles.fieldValue, missing && styles.fieldValueMissing]} numberOfLines={2}>
-                        {displayValue(key, field.value) || 'Not detected'}
-                      </Text>
                       {field.edited ? (
-                        <View style={styles.editedTag}>
-                          <Check size={11} color={theme.colors.accents.green.fg} strokeWidth={3} />
-                          <Text style={styles.editedText}>Edited by you</Text>
+                        <View style={[styles.detailTag, { backgroundColor: theme.colors.accents.green.bg }]}>
+                          <Check size={12} color={theme.colors.accents.green.fg} strokeWidth={3} />
+                          <Text style={[styles.detailTagText, { color: theme.colors.accents.green.fg }]}>Edited</Text>
                         </View>
-                      ) : missing ? (
-                        <Text style={styles.addHint}>Tap to add</Text>
-                      ) : (
-                        <View style={styles.confRow}>
-                          <View style={styles.confTrack}>
-                            <View
-                              style={[styles.confFill, { width: `${Math.max(4, field.confidence)}%`, backgroundColor: color }]}
-                            />
-                          </View>
-                          <Text style={[styles.confText, attention && { color }]}>{field.confidence}%</Text>
+                      ) : attention ? (
+                        <View style={[styles.detailTag, { backgroundColor: theme.colors.accents.yellow.bg }]}>
+                          <Text style={[styles.detailTagText, { color: theme.colors.accents.yellow.fg }]}>
+                            {missing ? 'Add' : 'Check'}
+                          </Text>
                         </View>
-                      )}
+                      ) : null}
+                      <ChevronRight size={18} color={theme.colors.gray} strokeWidth={2} />
                     </Pressable>
                   );
                 })}
@@ -1558,65 +1581,30 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       lineHeight: typography.lineHeight.caption,
       color: colors.muted,
     },
-    fieldGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
-    fieldTile: {
-      flexGrow: 1,
-      flexBasis: '45%',
-      minHeight: 96,
-      borderRadius: radius.card,
-      padding: spacing.md,
-      paddingRight: spacing.sm,
-      gap: spacing.xs,
-      justifyContent: 'space-between',
-      backgroundColor: colors.surface,
-    },
-    fieldTileWide: { flexBasis: '100%' },
-    fieldTileAttention: { backgroundColor: colors.accents.yellow.bg },
-    fieldTileHovered: { backgroundColor: colors.surfaceMuted },
-    fieldTilePressed: { transform: [{ scale: 0.97 }], opacity: 0.9 },
-    fieldTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
-    fieldLabel: {
-      flex: 1,
-      fontSize: typography.size.caption,
-      lineHeight: typography.lineHeight.caption,
-      fontWeight: typography.weight.semibold,
-      color: colors.muted,
-    },
-    fieldEdit: {
-      width: 26,
-      height: 26,
-      borderRadius: 13,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.background,
-    },
-    fieldValue: {
-      fontSize: typography.size.subtitle,
-      lineHeight: typography.lineHeight.subtitle,
+    // "Extracted details": one soft card, one row per detail.
+    detailList: { borderRadius: radius.card, backgroundColor: colors.surface, paddingHorizontal: spacing.md },
+    detailRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm, minHeight: 64 },
+    detailRowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.divider },
+    detailRowPressed: { opacity: 0.7 },
+    detailIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+    detailCopy: { flex: 1, gap: 1 },
+    detailLabel: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted },
+    detailValue: {
+      fontSize: typography.size.body,
+      lineHeight: typography.lineHeight.body,
       fontWeight: typography.weight.bold,
       color: colors.text,
     },
-    fieldValueMissing: {
-      color: colors.gray,
-      fontWeight: typography.weight.medium,
-      fontStyle: 'italic',
-    },
-    confRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingRight: spacing.xs },
-    confTrack: { flex: 1, height: 4, borderRadius: 2, backgroundColor: 'rgba(127,127,127,0.18)', overflow: 'hidden' },
-    confFill: { height: 4, borderRadius: 2 },
-    confText: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted, ...typography.numeric },
-    addHint: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.amber },
-    editedTag: {
-      alignSelf: 'flex-start',
+    detailValueMissing: { color: colors.gray, fontWeight: typography.weight.medium },
+    detailTag: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 4,
-      paddingHorizontal: 8,
-      paddingVertical: 2,
+      gap: 3,
+      paddingHorizontal: 9,
+      paddingVertical: 3,
       borderRadius: radius.full,
-      backgroundColor: colors.accents.green.bg,
     },
-    editedText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.accents.green.fg },
+    detailTagText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold },
     loadingBody: { gap: spacing.md, marginTop: spacing.sm },
     sourceCard: { borderRadius: radius.card, padding: spacing.md, gap: spacing.xs, backgroundColor: colors.surface },
     sourceText: {
@@ -1626,51 +1614,54 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       fontFamily: Platform.OS === 'ios' ? 'Menlo' : Platform.OS === 'android' ? 'monospace' : 'ui-monospace, Menlo, monospace',
     },
     sourceToggle: { fontSize: typography.size.small, fontWeight: typography.weight.bold, color: colors.primary },
-    summary: {
-      borderRadius: radius.card + 4,
-      padding: spacing.lg,
+    // Prescription header: who it is for, from whom, and three bento counts.
+    rxCard: {
       gap: spacing.md,
-      backgroundColor: colors.tiles.ink.bg,
+      padding: spacing.md,
+      borderRadius: radius.tile,
+      backgroundColor: colors.surface,
+      marginBottom: spacing.lg,
     },
-    summaryTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: spacing.sm },
-    summaryBadge: {
+    rxTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    rxWho: { flex: 1, gap: 2 },
+    rxEyebrow: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted },
+    rxPatient: {
+      fontSize: typography.size.title,
+      lineHeight: typography.lineHeight.title,
+      fontWeight: typography.weight.bold,
+      letterSpacing: typography.tracking.tight,
+      color: colors.text,
+    },
+    rxPatientMissing: { color: colors.gray },
+    rxStatus: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 6,
-      paddingHorizontal: spacing.sm,
+      alignSelf: 'flex-start',
+      paddingHorizontal: 10,
       paddingVertical: 5,
       borderRadius: radius.full,
-      backgroundColor: 'rgba(255,255,255,0.1)',
+      backgroundColor: colors.elevated,
     },
-    summaryDot: { width: 8, height: 8, borderRadius: 4 },
-    summaryBadgeText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: '#FFFFFF' },
-    summaryScore: { alignItems: 'flex-end' },
-    summaryScoreValue: {
-      fontSize: 24,
-      lineHeight: 28,
-      fontWeight: typography.weight.bold,
-      color: '#FFFFFF',
-      ...typography.numeric,
-    },
-    summaryScoreLabel: { fontSize: typography.size.caption, color: 'rgba(255,255,255,0.6)' },
-    summaryCopy: { gap: 2 },
-    summaryDrug: {
-      fontSize: 30,
-      lineHeight: 36,
+    rxStatusDot: { width: 7, height: 7, borderRadius: 4 },
+    rxStatusText: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.text },
+    rxMeta: { gap: 6 },
+    rxMetaItem: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    rxMetaText: { flex: 1, fontSize: typography.size.small, fontWeight: typography.weight.medium, color: colors.textSecondary },
+    rxStats: { flexDirection: 'row', gap: spacing.xs },
+    rxStat: { flex: 1, borderRadius: radius.lg, paddingVertical: spacing.sm, paddingHorizontal: spacing.sm, gap: 2 },
+    rxStatValue: {
+      fontSize: typography.size.display - 4,
+      lineHeight: typography.lineHeight.display - 4,
       fontWeight: typography.weight.bold,
       letterSpacing: typography.tracking.tight,
-      color: '#FFFFFF',
+      ...typography.numeric,
     },
-    summaryDetail: { fontSize: typography.size.body, lineHeight: typography.lineHeight.body, color: 'rgba(255,255,255,0.72)' },
-    summaryTrack: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' },
-    summaryFill: { height: 6, borderRadius: 3 },
-    summaryFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
-    summaryPerson: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-    summaryPersonCopy: { flex: 1, minWidth: 0 },
-    summaryPersonName: { fontSize: typography.size.small, fontWeight: typography.weight.bold, color: '#FFFFFF' },
-    summaryFacts: { alignItems: 'flex-end', gap: 2, flexShrink: 1, maxWidth: '50%' },
-    summaryFact: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    summaryMeta: { fontSize: typography.size.caption, color: 'rgba(255,255,255,0.7)', ...typography.numeric },
+    rxStatLabel: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold },
+    rxConfidence: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    rxConfidenceTrack: { flex: 1, height: 6, borderRadius: 3, overflow: 'hidden', backgroundColor: colors.surfaceMuted },
+    rxConfidenceFill: { height: '100%', borderRadius: 3 },
+    rxConfidenceText: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted, ...typography.numeric },
     demoReferenceNote: {
       fontSize: typography.size.caption,
       lineHeight: typography.lineHeight.caption,

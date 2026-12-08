@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Pencil } from 'lucide-react-native';
+import { ChevronRight, CircleCheck, Clock, Flag, Pencil, ScanSearch } from 'lucide-react-native';
 import { useAppTheme } from '../theme/colors';
 import { formatTime, isLowConfidence } from '../utils/confidenceUtils';
 import { getStatusConfig } from '../utils/statusUtils';
@@ -8,14 +8,34 @@ import { recordField } from '../utils/patients';
 import Avatar from './Avatar';
 import { averageConfidence, fieldsFromRecord } from '../utils/recordFields';
 
-const STATUS_TONES = { Reviewed: 'green', Flagged: 'rose', Processing: 'blue', Example: 'blue' };
+const STATUS_LOOK = {
+  Reviewed: { tone: 'green', icon: CircleCheck },
+  Flagged: { tone: 'rose', icon: Flag },
+  Processing: { tone: 'blue', icon: ScanSearch },
+  Example: { tone: 'blue', icon: ScanSearch },
+};
+// Same order as the medicine cards on the Results screen.
+const TINTS = ['green', 'blue', 'violet', 'amber', 'teal', 'rose'];
+const MAX_LINES = 3;
+
+/** The medicines on a saved prescription: its list, or the one medicine of an older record. */
+function medicineLines(item) {
+  if (Array.isArray(item.medications) && item.medications.length) {
+    return item.medications.map((med) => ({
+      name: [med.drugName || 'Name not read', med.strength].filter(Boolean).join(' '),
+      how: med.frequency || '',
+    }));
+  }
+  const name = recordField(item, 'drugName');
+  return name ? [{ name: [name, recordField(item, 'strength')].filter(Boolean).join(' '), how: recordField(item, 'frequency') }] : [];
+}
 
 /**
- * A prescription on the History screen, as its own card: patient and medicine
- * on top, dose chips, then the status and how sure the reading was.
+ * A saved prescription, laid out like the slip itself: who it is for and from,
+ * then one line per medicine, then where it stands.
  *
  * On a patient's page the patient is already known, so `title`, `subtitle` and
- * `leading` let the card lead with the medicine instead.
+ * `leading` let the card lead with the medicine instead (and skip the lines).
  *
  * @param {{
  *   item: Record<string, any>;
@@ -32,22 +52,20 @@ export default function HistoryCard({ item, onPress, timeLabel, title, subtitle,
   const { accents } = theme.colors;
 
   const patient = recordField(item, 'patientName') || 'Unknown patient';
-  const extraMedicines = Array.isArray(item.medications) ? item.medications.length - 1 : 0;
-  const medicine =
-    [recordField(item, 'drugName') || 'Unknown medicine', recordField(item, 'strength')].filter(Boolean).join(' ') +
-    (extraMedicines > 0 ? ` + ${extraMedicines} more` : '');
-  const frequency = recordField(item, 'frequency');
-  const quantity = recordField(item, 'quantity');
+  const prescriber = recordField(item, 'prescriber');
   const time = timeLabel ?? formatTime(item.date || item.createdAt);
   const status = getStatusConfig(item.status || 'Needs Review', theme.colors);
-  const tone = accents[STATUS_TONES[item.status] || 'amber'];
+  const look = STATUS_LOOK[item.status] || { tone: 'amber', icon: Clock };
+  const tone = accents[look.tone];
+  const StatusIcon = look.icon;
   const fields = fieldsFromRecord(item);
   const confidence = averageConfidence(fields);
   const low = isLowConfidence(confidence);
   const edited = Object.values(fields).some((field) => field.edited);
-  const chips = [frequency, quantity ? `Qty ${quantity}` : ''].filter(Boolean);
+  const lines = medicineLines(item);
   const heading = title || patient;
-  const detail = subtitle ?? medicine;
+  const detail = title ? subtitle : prescriber;
+  const showLines = !title && lines.length > 0;
 
   return (
     <Pressable
@@ -57,10 +75,10 @@ export default function HistoryCard({ item, onPress, timeLabel, title, subtitle,
       accessibilityLabel={[
         heading,
         detail,
-        frequency,
+        ...(showLines ? lines.map((line) => [line.name, line.how].filter(Boolean).join(', ')) : []),
         time,
         status.label,
-        `${confidence} percent confidence`,
+        low ? 'reading needs checking' : null,
         edited ? 'edited' : null,
       ]
         .filter(Boolean)
@@ -68,13 +86,13 @@ export default function HistoryCard({ item, onPress, timeLabel, title, subtitle,
       accessibilityHint="Opens prescription details"
     >
       <View style={styles.top}>
-        {leading || <Avatar name={patient} size={44} />}
+        {leading || <Avatar name={patient} size={42} />}
         <View style={styles.head}>
           <Text style={styles.name} numberOfLines={1}>
             {heading}
           </Text>
           {detail ? (
-            <Text style={styles.medicine} numberOfLines={1}>
+            <Text style={styles.detail} numberOfLines={1}>
               {detail}
             </Text>
           ) : null}
@@ -82,48 +100,53 @@ export default function HistoryCard({ item, onPress, timeLabel, title, subtitle,
         {time ? <Text style={styles.time}>{time}</Text> : null}
       </View>
 
-      {chips.length ? (
-        <View style={styles.chips}>
-          {chips.map((chip) => (
-            <View key={chip} style={styles.chip}>
-              <Text style={styles.chipText} numberOfLines={1}>
-                {chip}
+      {showLines ? (
+        <View style={styles.lines}>
+          {lines.slice(0, MAX_LINES).map((line, index) => (
+            <View key={`${index}-${line.name}`} style={styles.line}>
+              <View style={[styles.lineDot, { backgroundColor: accents[TINTS[index % TINTS.length]].solid }]} />
+              <Text style={styles.lineName} numberOfLines={1}>
+                {line.name}
               </Text>
+              {line.how ? (
+                <Text style={styles.lineHow} numberOfLines={1}>
+                  {line.how}
+                </Text>
+              ) : null}
             </View>
           ))}
+          {lines.length > MAX_LINES ? (
+            <Text style={styles.more}>+ {lines.length - MAX_LINES} more</Text>
+          ) : null}
         </View>
       ) : null}
 
       <View style={styles.footer}>
-        <View style={[styles.status, { backgroundColor: tone.bg }]}>
-          <View style={[styles.dot, { backgroundColor: tone.solid }]} />
+        <View style={styles.status}>
+          <StatusIcon size={15} color={tone.fg} strokeWidth={2.4} />
           <Text style={[styles.statusText, { color: tone.fg }]}>{status.label}</Text>
-        </View>
-        <View style={styles.extras}>
+          {low && item.status !== 'Reviewed' ? <Text style={styles.note}>· reading unclear</Text> : null}
           {edited ? (
             <View style={styles.edited}>
               <Pencil size={11} color={theme.colors.muted} strokeWidth={2.2} />
-              <Text style={styles.extraText}>Edited</Text>
+              <Text style={styles.note}>Edited</Text>
             </View>
           ) : null}
-          <View style={styles.confidence}>
-              <View style={styles.track}>
-                <View
-                  style={[
-                    styles.fill,
-                    { width: `${confidence}%`, backgroundColor: low ? accents.amber.solid : accents.green.solid },
-                  ]}
-                />
-              </View>
-              <Text style={[styles.extraText, low && { color: accents.amber.fg }]}>{confidence}%</Text>
-            </View>
+        </View>
+        <View style={styles.open}>
+          {showLines ? (
+            <Text style={styles.count}>
+              {lines.length} {lines.length === 1 ? 'medicine' : 'medicines'}
+            </Text>
+          ) : null}
+          <ChevronRight size={18} color={theme.colors.gray} strokeWidth={2} />
         </View>
       </View>
     </Pressable>
   );
 }
 
-const createStyles = ({ colors, spacing, radius, typography, layout, motion }) =>
+const createStyles = ({ colors, spacing, radius, typography, motion }) =>
   StyleSheet.create({
     card: {
       padding: spacing.md,
@@ -134,58 +157,46 @@ const createStyles = ({ colors, spacing, radius, typography, layout, motion }) =
     hovered: { backgroundColor: colors.surfaceMuted },
     pressed: { opacity: 0.85 },
     top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    head: { flex: 1, minWidth: 0, gap: 2 },
+    head: { flex: 1, minWidth: 0, gap: 1 },
     name: {
       fontSize: typography.size.subtitle,
       lineHeight: typography.lineHeight.subtitle,
       fontWeight: typography.weight.bold,
+      letterSpacing: typography.tracking.snug,
       color: colors.text,
     },
-    medicine: { fontSize: typography.size.small, lineHeight: typography.lineHeight.small, color: colors.textSecondary },
+    detail: { fontSize: typography.size.small, lineHeight: typography.lineHeight.small, color: colors.muted },
     time: {
       alignSelf: 'flex-start',
-      fontSize: typography.size.caption,
-      lineHeight: typography.lineHeight.caption,
-      color: colors.muted,
-      ...typography.numeric,
-    },
-    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, paddingLeft: 44 + spacing.sm },
-    chip: {
-      maxWidth: '100%',
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 5,
-      borderRadius: radius.full,
-      backgroundColor: colors.background,
-    },
-    chipText: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.textSecondary },
-    footer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: spacing.sm,
-      paddingTop: spacing.sm,
-      borderTopWidth: layout.hairline,
-      borderTopColor: colors.divider,
-    },
-    status: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      paddingHorizontal: 10,
-      paddingVertical: 4,
-      borderRadius: radius.full,
-    },
-    dot: { width: 7, height: 7, borderRadius: 4 },
-    statusText: { fontSize: typography.size.caption, fontWeight: typography.weight.bold },
-    extras: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexShrink: 1 },
-    edited: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    confidence: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    track: { width: 44, height: 4, borderRadius: 2, backgroundColor: 'rgba(127,127,127,0.18)', overflow: 'hidden' },
-    fill: { height: 4, borderRadius: 2 },
-    extraText: {
+      paddingTop: 2,
       fontSize: typography.size.caption,
       fontWeight: typography.weight.semibold,
       color: colors.muted,
       ...typography.numeric,
     },
+    // The medicines, on a white strip like the slip itself.
+    lines: {
+      gap: 8,
+      paddingVertical: spacing.sm,
+      paddingHorizontal: spacing.sm,
+      borderRadius: radius.md,
+      backgroundColor: colors.elevated,
+    },
+    line: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    lineDot: { width: 8, height: 8, borderRadius: 4 },
+    lineName: { flexShrink: 1, fontSize: typography.size.small, fontWeight: typography.weight.semibold, color: colors.text },
+    lineHow: {
+      flex: 1,
+      textAlign: 'right',
+      fontSize: typography.size.caption,
+      color: colors.muted,
+    },
+    more: { paddingLeft: 16, fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted },
+    footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+    status: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, flexWrap: 'wrap' },
+    statusText: { fontSize: typography.size.small, fontWeight: typography.weight.bold },
+    note: { fontSize: typography.size.caption, fontWeight: typography.weight.medium, color: colors.muted },
+    edited: { flexDirection: 'row', alignItems: 'center', gap: 3, marginLeft: 4 },
+    open: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+    count: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold, color: colors.muted, ...typography.numeric },
   });

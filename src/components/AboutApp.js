@@ -1,15 +1,16 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Lock, Pill, ShieldCheck } from 'lucide-react-native';
+import { History as HistoryIcon, Lock, Pill, ShieldCheck } from 'lucide-react-native';
 import { useAppTheme } from '../theme/colors';
 import { useT } from '../i18n';
 import { getDrugs } from '../data/drugRegistry';
 import LogoMark from './LogoMark';
 
 /**
- * "About" block at the bottom of Home. Deliberately quieter than the coloured
- * action tiles at the top: one plain card with the scan count, a row of three
- * facts and the privacy promise. Every figure comes from the app itself.
+ * "About" block at the bottom of Home, in the same bento style as the action
+ * tiles at the top: a dark tile with the scan count, three coloured tiles with
+ * what the app checks, and the privacy promise. Every figure comes from the
+ * app itself.
  *
  * @param {{ scanCount: number }} props
  */
@@ -17,25 +18,32 @@ export default function AboutApp({ scanCount }) {
   const theme = useAppTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const t = useT();
-  const { accents } = theme.colors;
+  const { tiles, accents } = theme.colors;
 
   const facts = [
-    { key: 'checks', value: '4', label: t('about.checks'), body: t('about.checksBody'), Icon: ShieldCheck, tone: accents.green },
+    { key: 'checks', value: '4', label: t('about.checks'), body: t('about.checksBody'), Icon: ShieldCheck, tile: tiles.green },
     {
       key: 'drugs',
       value: String(getDrugs().length),
       label: t('about.drugs'),
       body: t('about.drugsBody'),
       Icon: Pill,
-      tone: accents.blue,
+      tile: tiles.amber,
     },
-    { key: 'uploads', value: '0', label: t('about.uploads'), body: t('about.uploadsBody'), Icon: Lock, tone: accents.violet },
+    {
+      key: 'uploads',
+      value: '0',
+      label: t('about.uploads'),
+      body: t('about.uploadsBody'),
+      Icon: Lock,
+      tile: { bg: accents.violet.bg, fg: accents.violet.fg, muted: accents.violet.fg },
+    },
   ];
 
   return (
-    <View style={styles.card}>
+    <View style={styles.wrap}>
       <View style={styles.head}>
-        <LogoMark size={28} />
+        <LogoMark size={30} />
         <View style={styles.headCopy}>
           <Text style={styles.eyebrow}>{t('about.eyebrow')}</Text>
           <Text style={styles.brand} accessibilityRole="header">
@@ -45,32 +53,32 @@ export default function AboutApp({ scanCount }) {
       </View>
 
       <View
-        style={styles.scans}
+        style={styles.hero}
         accessible
         accessibilityLabel={`${scanCount} ${t('about.scans')}. ${t('about.scansBody')}`}
       >
-        <Text style={styles.scansValue}>{scanCount}</Text>
-        <View style={styles.scansCopy}>
-          <Text style={styles.scansLabel}>{t('about.scans')}</Text>
-          <Text style={styles.body}>{t('about.scansBody')}</Text>
+        <View style={styles.heroGlow} pointerEvents="none" />
+        <View style={styles.heroIcon}>
+          <HistoryIcon size={20} color={tiles.ink.fg} strokeWidth={2.2} />
         </View>
+        <Text style={styles.heroValue}>{scanCount}</Text>
+        <Text style={styles.heroLabel}>{t('about.scans')}</Text>
+        <Text style={styles.heroBody}>{t('about.scansBody')}</Text>
       </View>
 
-      <View style={styles.divider} />
-
       <View style={styles.facts}>
-        {facts.map((fact, index) => (
+        {facts.map((fact) => (
           <View
             key={fact.key}
-            style={[styles.fact, index > 0 && styles.factDivided]}
+            style={[styles.fact, { backgroundColor: fact.tile.bg }]}
             accessible
             accessibilityLabel={`${fact.value} ${fact.label}. ${fact.body}`}
           >
-            <View style={[styles.factIcon, { borderColor: fact.tone.solid }]}>
-              <fact.Icon size={15} color={fact.tone.solid} strokeWidth={2.2} />
+            <View style={styles.factIcon}>
+              <fact.Icon size={16} color={fact.tile.fg} strokeWidth={2.2} />
             </View>
-            <Text style={styles.factValue}>{fact.value}</Text>
-            <Text style={styles.factLabel} numberOfLines={3}>
+            <Text style={[styles.factValue, { color: fact.tile.fg }]}>{fact.value}</Text>
+            <Text style={[styles.factLabel, { color: fact.tile.muted }]} numberOfLines={3}>
               {fact.label}
             </Text>
           </View>
@@ -78,25 +86,17 @@ export default function AboutApp({ scanCount }) {
       </View>
 
       <View style={styles.note}>
-        <Lock size={13} color={theme.colors.muted} strokeWidth={2.2} />
+        <Lock size={14} color={theme.colors.muted} strokeWidth={2.2} />
         <Text style={styles.noteText}>{t('about.uploadsBody')}</Text>
       </View>
     </View>
   );
 }
 
-const createStyles = ({ colors, spacing, radius, typography, layout }) =>
+const createStyles = ({ colors, spacing, radius, typography }) =>
   StyleSheet.create({
-    card: {
-      marginTop: spacing.sm,
-      padding: spacing.md,
-      gap: spacing.md,
-      borderRadius: radius.card,
-      borderWidth: layout.hairline,
-      borderColor: colors.border,
-      backgroundColor: colors.background,
-    },
-    head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    wrap: { marginTop: spacing.sm, gap: spacing.sm },
+    head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 2, marginBottom: 2 },
     headCopy: { flex: 1, minWidth: 0 },
     eyebrow: {
       fontSize: typography.size.caption,
@@ -111,48 +111,70 @@ const createStyles = ({ colors, spacing, radius, typography, layout }) =>
       fontWeight: typography.weight.bold,
       color: colors.text,
     },
-    scans: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    scansValue: {
-      fontSize: 40,
-      lineHeight: 46,
+    hero: {
+      overflow: 'hidden',
+      padding: spacing.md,
+      paddingTop: spacing.md,
+      gap: 2,
+      borderRadius: radius.tile,
+      backgroundColor: colors.tiles.ink.bg,
+    },
+    // A soft circle in the corner, like the Scan tile at the top of Home.
+    heroGlow: {
+      position: 'absolute',
+      right: -50,
+      top: -60,
+      width: 180,
+      height: 180,
+      borderRadius: 90,
+      backgroundColor: 'rgba(61,220,126,0.16)',
+    },
+    heroIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 14,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(255,255,255,0.12)',
+      marginBottom: spacing.sm,
+    },
+    heroValue: {
+      fontSize: 44,
+      lineHeight: 50,
       fontWeight: typography.weight.bold,
-      letterSpacing: -1.2,
-      color: colors.text,
+      letterSpacing: -1.4,
+      color: colors.tiles.ink.fg,
       ...typography.numeric,
     },
-    scansCopy: { flex: 1, minWidth: 0, gap: 2 },
-    scansLabel: { fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.text },
-    body: { fontSize: typography.size.caption, lineHeight: typography.lineHeight.caption, color: colors.muted },
-    divider: { height: layout.hairline, backgroundColor: colors.divider },
-    facts: { flexDirection: 'row' },
-    fact: { flex: 1, minWidth: 0, alignItems: 'center', gap: 4, paddingHorizontal: spacing.xs },
-    factDivided: { borderLeftWidth: layout.hairline, borderLeftColor: colors.divider },
+    heroLabel: { fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.tiles.ink.fg },
+    heroBody: {
+      fontSize: typography.size.caption,
+      lineHeight: typography.lineHeight.caption,
+      color: colors.tiles.ink.muted,
+    },
+    facts: { flexDirection: 'row', gap: spacing.sm },
+    fact: { flex: 1, minWidth: 0, minHeight: 132, padding: spacing.sm, gap: 2, borderRadius: radius.tile - 4 },
     factIcon: {
       width: 30,
       height: 30,
-      borderRadius: 15,
-      borderWidth: 1.5,
+      borderRadius: 10,
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: 2,
+      backgroundColor: 'rgba(255,255,255,0.45)',
+      marginBottom: spacing.xs,
     },
     factValue: {
-      fontSize: 22,
-      lineHeight: 26,
+      fontSize: 26,
+      lineHeight: 30,
       fontWeight: typography.weight.bold,
-      color: colors.text,
+      letterSpacing: -0.6,
       ...typography.numeric,
     },
-    factLabel: {
-      fontSize: typography.size.caption,
-      lineHeight: typography.lineHeight.caption,
-      color: colors.muted,
-      textAlign: 'center',
-    },
+    factLabel: { fontSize: typography.size.caption, lineHeight: 16, fontWeight: typography.weight.semibold },
     note: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: 6,
+      gap: spacing.xs,
       padding: spacing.sm,
       borderRadius: radius.control,
       backgroundColor: colors.surface,
