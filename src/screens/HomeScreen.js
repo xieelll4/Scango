@@ -25,6 +25,7 @@ import SectionHeader from '../components/SectionHeader';
 import HistoryCard from '../components/HistoryCard';
 import PressableScale from '../components/PressableScale';
 import HomeBento from '../components/HomeBento';
+import TodayCard from '../components/TodayCard';
 import Disclaimer from '../components/Disclaimer';
 import { navBottomOffset } from '../utils/navLayout';
 
@@ -161,48 +162,7 @@ export default function HomeScreen({ navigation }) {
           onReview={() => showHistory('Pending')}
         />
 
-        {!loading && todayCounts.Total > 0 ? (
-          <View
-            style={styles.today}
-            accessible
-            accessibilityLabel={`Today: ${todayCounts.Total} scanned, ${todayCounts.Reviewed} reviewed, ${
-              todayCounts.Pending
-            } to review, ${todayCounts.Flagged} flagged`}
-          >
-            <View style={styles.todayHead}>
-              <Text style={styles.todayTitle}>Today</Text>
-              <Text style={styles.todayTotal}>
-                <Text style={styles.todayTotalValue}>{todayCounts.Total}</Text> scanned
-              </Text>
-            </View>
-            <View style={styles.todayBar}>
-              {[
-                { key: 'Reviewed', color: theme.colors.accents.green.solid },
-                { key: 'Pending', color: theme.colors.tiles.amber.bg },
-                { key: 'Flagged', color: theme.colors.accents.rose.solid },
-              ]
-                .filter((part) => todayCounts[part.key] > 0)
-                .map((part) => (
-                  <View key={part.key} style={[styles.todaySegment, { flex: todayCounts[part.key], backgroundColor: part.color }]} />
-                ))}
-            </View>
-            <View style={styles.todayLegend}>
-              {[
-                { key: 'Reviewed', label: t('stats.reviewed'), color: theme.colors.accents.green.solid },
-                { key: 'Pending', label: t('stats.toReview'), color: theme.colors.tiles.amber.bg },
-                { key: 'Flagged', label: t('stats.flagged'), color: theme.colors.accents.rose.solid },
-              ].map((part) => (
-                <View key={part.key} style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: part.color }]} />
-                  <Text style={styles.legendValue}>{todayCounts[part.key]}</Text>
-                  <Text style={styles.legendLabel} numberOfLines={1}>
-                    {part.label}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          </View>
-        ) : null}
+        {!loading && todayCounts.Total > 0 ? <TodayCard counts={todayCounts} onOpen={showHistory} /> : null}
 
         {refills.length ? (
           <View style={styles.section}>
@@ -294,25 +254,6 @@ export default function HomeScreen({ navigation }) {
 
 const createStyles = ({ colors, spacing, radius, typography, layout, motion, shadow }, bottomInset) =>
   StyleSheet.create({
-    today: { backgroundColor: colors.surface, borderRadius: radius.tile, padding: spacing.md, gap: spacing.sm },
-    todayHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-    todayTitle: { fontSize: typography.size.subtitle, fontWeight: typography.weight.bold, color: colors.text },
-    todayTotal: { fontSize: typography.size.small, color: colors.muted },
-    todayTotalValue: { fontWeight: typography.weight.bold, color: colors.text, ...typography.numeric },
-    todayBar: {
-      flexDirection: 'row',
-      gap: 3,
-      height: 10,
-      borderRadius: 5,
-      overflow: 'hidden',
-      backgroundColor: colors.background,
-    },
-    todaySegment: { height: 10 },
-    todayLegend: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.xs },
-    legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 1 },
-    legendDot: { width: 8, height: 8, borderRadius: 4 },
-    legendValue: { fontSize: typography.size.small, fontWeight: typography.weight.bold, color: colors.text, ...typography.numeric },
-    legendLabel: { flexShrink: 1, fontSize: typography.size.caption, color: colors.muted },
     refillScroll: { marginHorizontal: -layout.pagePadding, flexGrow: 0 },
     refillRow: { gap: spacing.sm, paddingHorizontal: layout.pagePadding },
     refillRowSingle: { flexGrow: 1 },

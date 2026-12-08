@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { History as HistoryIcon, Lock, Pill, ShieldCheck } from 'lucide-react-native';
+import { Lock, Pill, ScanText, ShieldCheck } from 'lucide-react-native';
 import { useAppTheme } from '../theme/colors';
 import { useT } from '../i18n';
 import { getDrugs } from '../data/drugRegistry';
@@ -59,7 +59,7 @@ export default function AboutApp({ scanCount }) {
       >
         <View style={styles.heroGlow} pointerEvents="none" />
         <View style={styles.heroIcon}>
-          <HistoryIcon size={20} color={tiles.ink.fg} strokeWidth={2.2} />
+          <ScanText size={22} color={tiles.green.fg} strokeWidth={2.2} />
         </View>
         <Text style={styles.heroValue}>{scanCount}</Text>
         <Text style={styles.heroLabel}>{t('about.scans')}</Text>
@@ -129,13 +129,14 @@ const createStyles = ({ colors, spacing, radius, typography }) =>
       borderRadius: 90,
       backgroundColor: 'rgba(61,220,126,0.16)',
     },
+    // Green like the Scan tile, so the count reads as "your scans".
     heroIcon: {
-      width: 40,
-      height: 40,
-      borderRadius: 14,
+      width: 44,
+      height: 44,
+      borderRadius: 15,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: 'rgba(255,255,255,0.12)',
+      backgroundColor: colors.tiles.green.bg,
       marginBottom: spacing.sm,
     },
     heroValue: {
