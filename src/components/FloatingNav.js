@@ -53,6 +53,7 @@ export default function FloatingNav({ state, navigation }) {
       accessibilityLabel="Primary navigation"
     >
       <View style={styles.container}>
+        <View style={styles.edge} />
         {TABS.map(({ name, labelKey, Icon }) => {
           const label = t(labelKey);
           const focused = activeRoute.name === name;
@@ -70,7 +71,7 @@ export default function FloatingNav({ state, navigation }) {
           };
 
           if (name === 'Scan') {
-            // Only the green circle is tappable. The space either side of it
+            // Only the green circle is tappable. Half a gap either side of it
             // is a dead zone, so a tap meant for Scan doesn't open Flow or
             // History, and the other way round.
             return (
@@ -106,7 +107,7 @@ export default function FloatingNav({ state, navigation }) {
               {({ pressed }) => (
                 <View style={[styles.tabInner, pressed && styles.tabPressed]}>
                   <Icon
-                    size={24}
+                    size={ICON_SIZE}
                     color={focused || pressed ? NAV_ACTIVE : NAV_IDLE}
                     strokeWidth={focused ? 2.4 : 2}
                   />
@@ -116,12 +117,14 @@ export default function FloatingNav({ state, navigation }) {
             </Pressable>
           );
         })}
+        <View style={styles.edge} />
       </View>
     </View>
   );
 }
 
 const SCAN_SIZE = 56;
+const ICON_SIZE = 24;
 // The pill is dark in both themes, so its icons are light.
 const NAV_ACTIVE = '#FFFFFF';
 const NAV_IDLE = 'rgba(255,255,255,0.5)';
@@ -149,17 +152,23 @@ const createStyles = ({ colors, radius, layout, motion }) =>
       height: layout.bottomNavHeight,
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingHorizontal: 10,
+      paddingHorizontal: 4,
       borderRadius: radius.full,
       backgroundColor: colors.tiles.ink.bg,
       borderWidth: layout.hairline,
       borderColor: 'rgba(255,255,255,0.08)',
       ...Shadow.nav,
     },
+    // Even spacing: every slot is its icon's width plus one equal share of
+    // the free space, and the two edges get half a share each. So the gap
+    // between any two neighbours, and at both ends, is the same, whether
+    // the neighbour is a 24 dp icon or the 56 dp Scan button.
+    edge: { flexGrow: 0.5, flexShrink: 1, flexBasis: 0 },
     // Icon tabs, with a small green dot under the active one.
     tab: {
-      flex: 1,
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: ICON_SIZE,
       minWidth: layout.touchTarget,
       height: layout.bottomNavHeight - 8,
       alignItems: 'center',
@@ -177,11 +186,13 @@ const createStyles = ({ colors, radius, layout, motion }) =>
     tabPressed: { transform: [{ scale: 0.88 }] },
     dot: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: 'transparent' },
     dotActive: { backgroundColor: colors.tiles.green.bg },
-    // The round green Scan button sits in the middle of the pill, in a wider
-    // slot: on a phone that leaves about 20 dp of untappable space on each
-    // side, so Flow and History are not hit by mistake.
+    // The round green Scan button sits in the middle of the pill. Its slot is
+    // wider than the circle by one share, so about 18 dp either side cannot be
+    // tapped, and Flow and History are not hit by mistake.
     scanSlot: {
-      flex: 1.7,
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: SCAN_SIZE,
       height: '100%',
       alignItems: 'center',
       justifyContent: 'center',

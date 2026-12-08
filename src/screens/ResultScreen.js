@@ -717,7 +717,8 @@ export default function ResultScreen({ navigation, route }) {
 
         {sourceText && !imageUri ? sourceCard : null}
 
-        {imageUri ? (
+        {/* While reading, the extracting screen shows the photo itself. */}
+        {imageUri && !(loading && !record && !fromText) ? (
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.sectionLabel} accessibilityRole="header">
