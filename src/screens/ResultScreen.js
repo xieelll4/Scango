@@ -882,7 +882,7 @@ export default function ResultScreen({ navigation, route }) {
                 : theme.colors.tiles.ink;
               const checkedTile = allChecked ? theme.colors.tiles.green : theme.colors.tiles.amber;
               const stats = [
-                { key: 'meds', tile: { bg: theme.colors.accents.blue.bg, fg: theme.colors.accents.blue.fg, muted: theme.colors.accents.blue.fg }, value: String(medCount), label: medCount === 1 ? 'Medicine' : 'Medicines' },
+                { key: 'meds', tile: { bg: theme.colors.elevated, fg: theme.colors.text, muted: theme.colors.muted }, value: String(medCount), label: medCount === 1 ? 'Medicine' : 'Medicines' },
                 { key: 'checked', tile: checkedTile, value: `${checked}/${medCount}`, label: 'Checked' },
                 { key: 'alerts', tile: alertTile, value: String(safety.length), label: safety.length === 1 ? 'Alert' : 'Alerts' },
               ];
