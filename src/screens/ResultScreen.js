@@ -1127,23 +1127,23 @@ export default function ResultScreen({ navigation, route }) {
 
             <View style={styles.toolGrid}>
               <Pressable
-                style={({ pressed }) => [styles.toolTile, { backgroundColor: theme.colors.accents.green.bg }, pressed && styles.tilePressed]}
+                style={({ pressed }) => [styles.toolTile, { backgroundColor: theme.colors.tiles.green.bg }, pressed && styles.tilePressed]}
                 onPress={exportPdf}
                 disabled={exporting}
                 accessibilityRole="button"
                 accessibilityLabel="Create a PDF summary"
               >
-                <View style={[styles.toolIcon, { backgroundColor: theme.colors.accents.green.solid }]}>
-                  {exporting ? <ActivityIndicator size="small" color="#FFFFFF" /> : <FileDown size={18} color="#FFFFFF" strokeWidth={2.2} />}
+                <View style={[styles.toolIcon, styles.toolIconLight]}>
+                  {exporting ? <ActivityIndicator size="small" color={theme.colors.tiles.green.fg} /> : <FileDown size={18} color={theme.colors.tiles.green.fg} strokeWidth={2.2} />}
                 </View>
-                <Text style={[styles.toolText, { color: theme.colors.accents.green.fg }]} numberOfLines={1}>
+                <Text style={[styles.toolText, { color: theme.colors.tiles.green.fg }]} numberOfLines={1}>
                   {t('result.pdf')}
                 </Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
                   styles.toolTile,
-                  { backgroundColor: theme.colors.accents.rose.bg },
+                  { backgroundColor: theme.colors.tiles.amber.bg },
                   sheetOpen && styles.toolTileOpen,
                   pressed && styles.tilePressed,
                 ]}
@@ -1152,31 +1152,31 @@ export default function ResultScreen({ navigation, route }) {
                 accessibilityState={{ expanded: sheetOpen }}
                 accessibilityLabel={t('result.instructions')}
               >
-                <View style={[styles.toolIcon, { backgroundColor: theme.colors.accents.rose.solid }]}>
-                  <FileHeart size={18} color="#FFFFFF" strokeWidth={2.2} />
+                <View style={[styles.toolIcon, styles.toolIconLight]}>
+                  <FileHeart size={18} color={theme.colors.tiles.amber.fg} strokeWidth={2.2} />
                 </View>
-                <Text style={[styles.toolText, { color: theme.colors.accents.rose.fg }]} numberOfLines={1}>
+                <Text style={[styles.toolText, { color: theme.colors.tiles.amber.fg }]} numberOfLines={1}>
                   {t('result.instructions')}
                 </Text>
               </Pressable>
               {savedRecord ? (
                 <Pressable
-                  style={({ pressed }) => [styles.toolTile, { backgroundColor: theme.colors.accents.violet.bg }, pressed && styles.tilePressed]}
+                  style={({ pressed }) => [styles.toolTile, { backgroundColor: theme.colors.tiles.ink.bg }, pressed && styles.tilePressed]}
                   onPress={() => navigation.navigate('DispenseCheck', { recordId: record.id })}
                   accessibilityRole="button"
                   accessibilityLabel={t('result.boxCheck')}
                 >
-                  <View style={[styles.toolIcon, { backgroundColor: theme.colors.accents.violet.solid }]}>
-                    <Barcode size={18} color="#FFFFFF" strokeWidth={2.2} />
+                  <View style={[styles.toolIcon, styles.toolIconDark]}>
+                    <Barcode size={18} color={theme.colors.tiles.ink.fg} strokeWidth={2.2} />
                   </View>
-                  <Text style={[styles.toolText, { color: theme.colors.accents.violet.fg }]} numberOfLines={1}>
+                  <Text style={[styles.toolText, { color: theme.colors.tiles.ink.fg }]} numberOfLines={1}>
                     {t('result.boxCheck')}
                   </Text>
                 </Pressable>
               ) : null}
               {currentPatientKey && (savedRecord || isSample) ? (
                 <Pressable
-                  style={({ pressed }) => [styles.toolTile, { backgroundColor: theme.colors.accents.blue.bg }, pressed && styles.tilePressed]}
+                  style={({ pressed }) => [styles.toolTile, { backgroundColor: theme.colors.surface }, pressed && styles.tilePressed]}
                   onPress={() =>
                     navigation.navigate('PatientDetail', { key: currentPatientKey, name: patientNameValue, sample: isSample })
                   }
@@ -1185,9 +1185,9 @@ export default function ResultScreen({ navigation, route }) {
                 >
                   <View style={styles.toolTileTop}>
                     <Avatar name={patientNameValue} size={36} />
-                    <ArrowUpRight size={16} color={theme.colors.accents.blue.fg} strokeWidth={2.2} />
+                    <ArrowUpRight size={16} color={theme.colors.text} strokeWidth={2.2} />
                   </View>
-                  <Text style={[styles.toolText, { color: theme.colors.accents.blue.fg }]} numberOfLines={1}>
+                  <Text style={[styles.toolText, { color: theme.colors.text }]} numberOfLines={1}>
                     {t('result.patient')}
                   </Text>
                 </Pressable>
@@ -1460,7 +1460,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       borderColor: 'transparent',
     },
     toolTileTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-    toolTileOpen: { borderColor: colors.accents.rose.solid },
+    toolTileOpen: { borderColor: colors.text },
     toolIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
     tilePressed: { transform: [{ scale: 0.97 }], opacity: 0.9 },
     toolPressed: { backgroundColor: colors.surfaceMuted },
@@ -1473,6 +1473,8 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       borderRadius: radius.full,
       backgroundColor: colors.pills.ink.bg,
     },
+    toolIconLight: { backgroundColor: 'rgba(255,255,255,0.45)' },
+    toolIconDark: { backgroundColor: 'rgba(255,255,255,0.12)' },
     sheetChoiceLabel: { flex: 1, fontSize: typography.size.small, color: colors.pills.ink.fg, fontWeight: typography.weight.semibold },
     sheetOption: {
       minHeight: 38,
@@ -1482,7 +1484,7 @@ const createStyles = ({ colors, spacing, radius, typography, layout, shadow }) =
       justifyContent: 'center',
       backgroundColor: colors.surface,
     },
-    sheetOptionPreferred: { borderWidth: 1, borderColor: colors.accents.rose.fg },
+    sheetOptionPreferred: { borderWidth: 1, borderColor: colors.text },
     sheetOptionText: { fontSize: typography.size.small, fontWeight: typography.weight.semibold, color: colors.text },
     demoChip: {
       alignSelf: 'flex-start',
