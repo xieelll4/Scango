@@ -97,7 +97,7 @@ export default function TodayCard({ scans, onOpen }) {
             accessibilityLabel={`${day[key]} ${label}`}
             accessibilityHint="Opens History with this filter"
           >
-            <Icon size={13} color={tone.fg} strokeWidth={2.4} />
+            <Icon size={12} color={tone.fg} strokeWidth={2.4} />
             <Text style={[styles.pillValue, { color: tone.fg }]}>{day[key]}</Text>
             <Text style={[styles.pillLabel, { color: tone.fg }]} numberOfLines={1}>
               {label}
@@ -183,17 +183,21 @@ const createStyles = ({ colors, spacing, radius, typography, motion }) =>
       ...(Platform.OS === 'web' ? motion.webTransition : null),
     },
     pressed: { opacity: 0.8, transform: [{ scale: 0.97 }] },
-    pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -spacing.xs },
+    // One row: each pill takes a third and its label shrinks before wrapping.
+    pills: { flexDirection: 'row', gap: 6, marginTop: -spacing.xs },
     pill: {
+      flex: 1,
+      minWidth: 0,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 5,
+      justifyContent: 'center',
+      gap: 4,
       height: 30,
-      paddingHorizontal: 10,
+      paddingHorizontal: 6,
       borderRadius: radius.full,
     },
-    pillValue: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, ...typography.numeric },
-    pillLabel: { fontSize: typography.size.caption, fontWeight: typography.weight.semibold },
+    pillValue: { fontSize: 12, fontWeight: typography.weight.bold, ...typography.numeric },
+    pillLabel: { flexShrink: 1, fontSize: 12, fontWeight: typography.weight.semibold },
     chart: { flexDirection: 'row', gap: 8, alignItems: 'flex-end' },
     column: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6 },
     plot: { width: '100%', height: CHART_HEIGHT + 30, justifyContent: 'flex-end', alignItems: 'center', gap: 6 },
